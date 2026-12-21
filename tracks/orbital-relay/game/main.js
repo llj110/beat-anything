@@ -1,4 +1,4 @@
-import { BeatSDK } from '/harness/core/sdk/BeatSDK.js';
+import { BeatSDK } from '../../../harness/core/sdk/BeatSDK.js';
 import { Flight, angleOf, beatAt, clamp, gap, point, rad, radii } from './orbit.js';
 import { Draft } from './draft.js';
 

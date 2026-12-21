@@ -1,4 +1,4 @@
-import { BeatSDK } from '/harness/core/sdk/BeatSDK.js';
+import { BeatSDK } from '../../../harness/core/sdk/BeatSDK.js';
 import { makeDungeon, LUNGE } from './dungeon.js';
 import { createScene } from './scene.js';
 import { g, box, line, jewel, star, glow, stamp, amber, ivory, ink, gold, teal } from './art.js';

@@ -1,4 +1,4 @@
-import {BeatSDK} from '/harness/core/sdk/BeatSDK.js'
+import {BeatSDK} from '../../../harness/core/sdk/BeatSDK.js'
 import {use,group,logo,sleeve,glint,red,blue,ink,paper,gold,shade,tau,
   dots,path,box,oval,line,burst,music,dancer,vinyl} from './art.js'
 import {beatAt,Kitchen} from './kitchen.js'

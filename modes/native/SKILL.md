@@ -5,10 +5,10 @@ description: Standalone rhythm game builder powered by BeatSDK and BeatAudioFX.
 
 # Beat-Anything Game Builder (`ba-native-v2`)
 
-Build a standalone HTML5 rhythm game inside `tracks/<id>/game/index.html` and `tracks/<id>/game/main.js` using `/harness/core/sdk/BeatSDK.js`.
+Build a standalone HTML5 rhythm game inside `tracks/<id>/game/index.html` and `tracks/<id>/game/main.js` using `../../../harness/core/sdk/BeatSDK.js`.
 
 ## Requirements
-1. **Self-Contained UI**: Own `100vw × 100vh`. Match the chosen Style Pack (`modes/style-packs/*.json`) with minimal corner controls (Auto-Play, Pause, Restart, Back to `/beathub/`) and in-world health/progress indicators.
+1. **Self-Contained UI**: Own `100vw × 100vh`. Match the chosen Style Pack (`modes/style-packs/*.json`) with minimal corner controls (Auto-Play, Pause, Restart, Back link `href="../../../beathub/"`) and in-world health/progress indicators.
 2. **Original Gameplay**: Avoid 4-lane highway templates and converging click-circle QTEs. Music should drive physics, spatial hazards, movement, or combat directly.
 3. **Depth & Progression**:
    - At least 3 interlocking player actions/systems and 3+ escalating hazard/enemy archetypes.

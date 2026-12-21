@@ -1,4 +1,4 @@
-import { BeatSDK } from '/harness/core/sdk/BeatSDK.js';
+import { BeatSDK } from '../../../harness/core/sdk/BeatSDK.js';
 import { Duel } from './duel.js';
 import { Painting } from './painting.js';
 import { dot, line, raider, warlord } from './figures.js';

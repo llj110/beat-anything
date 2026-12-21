@@ -1,4 +1,4 @@
-import { BeatSDK } from '/harness/core/sdk/BeatSDK.js';
+import { BeatSDK } from '../../../harness/core/sdk/BeatSDK.js';
 import { Flight } from './flight.js';
 import { Painting } from './painting.js';
 

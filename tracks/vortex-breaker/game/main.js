@@ -1,4 +1,4 @@
-import { BeatSDK } from '/harness/core/sdk/BeatSDK.js';
+import { BeatSDK } from '../../../harness/core/sdk/BeatSDK.js';
 
 const $ = (id) => document.getElementById(id);
 const { PI, sin, cos, abs, min, max, exp, floor, hypot, atan2 } = Math;

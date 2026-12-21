@@ -1,4 +1,4 @@
-import { BeatSDK } from '/harness/core/sdk/BeatSDK.js';
+import { BeatSDK } from '../../../harness/core/sdk/BeatSDK.js';
 import { Tide, clamp, dist, point, range } from './tide.js';
 import { Glass } from './glass.js';
 

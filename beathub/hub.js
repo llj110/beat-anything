@@ -81,6 +81,13 @@ const TEXT = {
   },
 };
 
+const ROOT_BASE = new URL('..', location.href).pathname.replace(/\/$/, '');
+const withBase = (p) => {
+  if (!p) return '';
+  if (/^https?:\/\//i.test(p)) return p;
+  return `${ROOT_BASE}${p.startsWith('/') ? p : '/' + p}`;
+};
+
 let lang = (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en';
 let styleFilter = 'all';
 let selectedStylePack = 'auto';
@@ -235,17 +242,18 @@ function renderTrackGrid(filterText = '') {
       const title = lang === 'zh' ? (tr.titleZh || tr.title) : tr.title;
       const genre = lang === 'zh' ? (tr.genreZh || tr.genre) : tr.genre;
       const tagline = lang === 'zh' ? (tr.taglineZh || tr.tagline) : tr.tagline;
-      const entryBase = tr.entry || `/tracks/${encodeURIComponent(tr.id)}/game/index.html`;
+      const entryBase = withBase(tr.entry || `/tracks/${encodeURIComponent(tr.id)}/game/index.html`);
       const playUrl = `${entryBase}?lang=${lang}`;
       const autoUrl = `${entryBase}?lang=${lang}&auto=1`;
       const gPassed = tr.gatesPassed ?? (tr.verified ? 8 : 0);
       const gTotal = tr.gatesTotal ?? 8;
       const avg = criticAverage(tr.critic);
-      const cover = tr.cover || tr.titleShot || '';
+      const cover = withBase(tr.cover || tr.titleShot || '');
+      const gifUrl = withBase(tr.previewGif || '');
 
       return `
         <article class="track-card" data-track-id="${escapeHtml(tr.id)}">
-          <div class="track-cover" data-still="${escapeHtml(cover)}" data-gif="${escapeHtml(tr.previewGif || '')}">
+          <div class="track-cover" data-still="${escapeHtml(cover)}" data-gif="${escapeHtml(gifUrl)}">
             ${cover ? `<img src="${escapeHtml(cover)}" alt="${escapeHtml(title)}" loading="lazy">` : ''}
             <div class="track-cover-top">
               <span class="pill-style">${escapeHtml(packLabel(tr.stylePack))}</span>
@@ -395,9 +403,15 @@ function closeModal() {
 async function fetchTrackQA(trackId) {
   if (studioBackendOnline) {
     const r = await fetch(`/api/track/${encodeURIComponent(trackId)}/qa`);
-    if (r.ok) return r.json();
+    if (r.ok) {
+      const d = await r.json();
+      if (d.media) {
+        for (const k of Object.keys(d.media)) d.media[k] = withBase(d.media[k]);
+      }
+      return d;
+    }
   }
-  const base = `/tracks/${encodeURIComponent(trackId)}`;
+  const base = withBase(`/tracks/${encodeURIComponent(trackId)}`);
   const readJson = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const [manifest, blueprint, verification, critic, requirements] = await Promise.all([
     readJson(`${base}/manifest.json`),
@@ -603,7 +617,7 @@ function updateJobUI(job) {
   if (job.stage === 'done') {
     resBar.classList.remove('hidden');
     const title = lang === 'zh' ? (job.titleZh || job.title || job.trackId) : (job.title || job.trackId);
-    const playUrl = job.playUrl || `/tracks/${encodeURIComponent(job.trackId)}/game/index.html`;
+    const playUrl = withBase(job.playUrl || `/tracks/${encodeURIComponent(job.trackId)}/game/index.html`);
     resBar.innerHTML = `
       <div><strong style="color:var(--ok);">✓ ${escapeHtml(title)}</strong> · <code>tracks/${escapeHtml(job.trackId)}</code> (${job.verified ? '8/8 Verified' : 'Built'})</div>
       <a class="hub-btn-primary" href="${playUrl}?lang=${lang}">▶ ${lang === 'zh' ? '立即游玩' : 'Play Build'}</a>
@@ -629,7 +643,7 @@ function pollStudioJob(jobId, initialJob) {
         clearInterval(activePollTimer);
         btn.disabled = false;
         if (jr.stage === 'done') {
-          registry = await fetch('/registry.json', { cache: 'no-store' }).then((r) => r.json());
+          registry = await fetch(withBase('/registry.json'), { cache: 'no-store' }).then((r) => r.json());
           renderAll();
         }
       }
@@ -667,7 +681,7 @@ async function startStudioBuild() {
 async function boot() {
   const safeJson = (u) => fetch(u, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const [regRes, agentsRes] = await Promise.all([
-    safeJson('/registry.json'),
+    safeJson(withBase('/registry.json')),
     safeJson('/api/agents'),
   ]);
 
@@ -677,7 +691,7 @@ async function boot() {
 
   const [libRes, spRes, jobsRes] = await Promise.all([
     studioBackendOnline ? safeJson('/api/library') : Promise.resolve({ files: [] }),
-    studioBackendOnline ? safeJson('/api/style-packs') : safeJson('/style-packs.json'),
+    studioBackendOnline ? safeJson('/api/style-packs') : safeJson(withBase('/style-packs.json')),
     studioBackendOnline ? safeJson('/api/studio/jobs') : Promise.resolve({ jobs: [] }),
   ]);
 

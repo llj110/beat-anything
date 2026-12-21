@@ -1,4 +1,4 @@
-import { BeatSDK } from '/harness/core/sdk/BeatSDK.js';
+import { BeatSDK } from '../../../harness/core/sdk/BeatSDK.js';
 
 const json = async (url) => (await fetch(url)).json();
 const [manifest, analysis, blueprint] = await Promise.all([

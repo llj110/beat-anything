@@ -1,4 +1,4 @@
-import { BeatSDK } from '/harness/core/sdk/BeatSDK.js';
+import { BeatSDK } from '../../../harness/core/sdk/BeatSDK.js';
 import { Workshop, pads, wrap } from './engine.js';
 import { createView, logo } from './art.js';
 

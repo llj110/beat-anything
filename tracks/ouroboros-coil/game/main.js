@@ -1,4 +1,4 @@
-import { BeatSDK } from '/harness/core/sdk/BeatSDK.js';
+import { BeatSDK } from '../../../harness/core/sdk/BeatSDK.js';
 import { Drawing, pilot, seam, risk, X, Y } from './engine.js';
 import { resize, cover, board, particles } from './art.js';
 

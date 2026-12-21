@@ -1,4 +1,4 @@
-import { BeatSDK } from '/harness/core/sdk/BeatSDK.js'
+import { BeatSDK } from '../../../harness/core/sdk/BeatSDK.js'
 import { Press } from './press.js'
 import { K, P, B, R, Y, poster, playfield, proof, paper } from './art.js'
 

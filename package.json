@@ -8,6 +8,7 @@
     "beat-anything": "./harness/cli/ba.mjs"
   },
   "scripts": {
+    "test": "node scripts/test.mjs",
     "setup": "bash scripts/setup.sh",
     "doctor": "node harness/cli/ba.mjs doctor",
     "hub": "node harness/cli/ba.mjs hub --port 4173",

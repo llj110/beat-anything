@@ -1,4 +1,4 @@
-import { BeatSDK } from '/harness/core/sdk/BeatSDK.js';
+import { BeatSDK } from '../../../harness/core/sdk/BeatSDK.js';
 import { createWorld, drawTitle } from './world.js';
 
 const $ = id => document.getElementById(id);
