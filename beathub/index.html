@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beat-Anything v2 · Art-Directed Music Game Studio</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230b0b0d'/><rect x='14' y='14' width='36' height='36' rx='4' fill='none' stroke='%23f4f1ea' stroke-width='4'/><circle cx='32' cy='32' r='7' fill='%23e85d3f'/></svg>">
+  <link rel="stylesheet" href="/beathub/hub.css">
+</head>
+<body>
+  <div id="hub-view" class="hub-shell">
+    <header class="hub-nav">
+      <div class="hub-brand">
+        <span class="hub-mark" aria-hidden="true"></span>
+        <div>
+          <div class="hub-brand-title">BEAT-ANYTHING <span class="hub-ver">v2</span></div>
+          <div class="hub-brand-sub" data-i18n="brandSub">Art-Directed Rhythm Game Showcase &amp; 5-Stage Agent Studio</div>
+        </div>
+      </div>
+      <nav class="hub-nav-links">
+        <a class="hub-link" href="#gallery" data-i18n="navGallery">Gallery</a>
+        <a class="hub-link" href="#studio" data-i18n="navStudio">5-Stage Studio</a>
+        <a class="hub-link" href="#arena" data-i18n="navArena">RL Arena</a>
+        <button id="hub-lang-btn" class="hub-btn-ghost" type="button">EN / 中文</button>
+      </nav>
+    </header>
+
+    <section class="hub-hero">
+      <div class="hub-eyebrow" data-i18n="heroEyebrow">
+        LIBROSA BEAT EXTRACTION · 5-STAGE AGENT HARNESS · 8-GATE + VLM ART CRITIC · STANDALONE GAMES
+      </div>
+      <h1 data-i18n="heroTitle">One song in. One art-directed playable game out.</h1>
+      <p class="hub-hero-desc" data-i18n="heroDesc">
+        Every track is analyzed with Librosa for exact downbeats and drops, designed through a Style Pack blueprint,
+        built as a standalone HTML5 game on headless BeatSDK with procedural Foley audio, and judged by an independent
+        multimodal VLM Art Critic across 8 automated verification gates.
+      </p>
+      <div class="hub-stats-row" id="hub-stats"></div>
+    </section>
+
+    <section id="gallery" class="hub-section">
+      <div class="hub-section-head">
+        <div>
+          <div class="hub-kicker" data-i18n="galleryKicker">CURATED SHOWCASE</div>
+          <h2 data-i18n="galleryTitle">Verified Standalone Games</h2>
+          <p data-i18n="gallerySub">Hover any card to play its recorded GIF. Open Critic &amp; QA to inspect all 8 gates, 4 live screenshots, and multimodal review scores.</p>
+        </div>
+        <div class="hub-controls">
+          <div class="hub-filter-tabs" id="style-filter-tabs">
+            <button class="hub-tab active" data-filter="all" type="button" data-i18n="tabAll">All</button>
+          </div>
+          <input id="hub-search" class="hub-search" type="search" placeholder="Search title, genre, BPM...">
+        </div>
+      </div>
+      <div id="track-grid" class="hub-grid"></div>
+    </section>
+
+    <section id="studio" class="hub-section">
+      <div class="hub-section-head">
+        <div>
+          <div class="hub-kicker" data-i18n="studioKicker">OWNED MULTI-STAGE AGENT HARNESS</div>
+          <h2 data-i18n="studioTitle">5-Stage Creation Studio</h2>
+          <p data-i18n="studioSub">Select a track from the library or drop your own MP3. The studio executes Analyze → Blueprint → Build → 8-Gate &amp; Critic → Auto-Polish.</p>
+        </div>
+      </div>
+
+      <div class="studio-panel" id="mp3-drop-card">
+        <div id="static-mode-banner" class="studio-result-bar hidden" style="margin-top:0;margin-bottom:18px;border-color:rgba(232,93,63,0.45);background:rgba(232,93,63,0.08);"></div>
+        <div class="studio-row-2">
+          <div class="studio-field">
+            <label for="library-select" data-i18n="pickAudio">1. Source Audio (37-Track Library or Drop Local MP3)</label>
+            <div class="studio-audio-row">
+              <select id="library-select" class="studio-select"></select>
+              <label class="studio-upload-btn">
+                <span data-i18n="uploadMp3">Upload MP3</span>
+                <input type="file" id="mp3-file-input" accept="audio/*" hidden>
+              </label>
+            </div>
+            <div id="selected-file-pill" class="studio-file-pill"></div>
+          </div>
+
+          <div class="studio-field">
+            <label for="director-prompt" data-i18n="briefLabel">3. Creative Direction Brief (Optional)</label>
+            <input id="director-prompt" class="studio-input" type="text" placeholder="Describe core mechanic, mood, or drop transformation...">
+          </div>
+        </div>
+
+        <div class="studio-field" style="margin-top: 18px;">
+          <label data-i18n="pickStylePack">2. Visual Style Pack</label>
+          <div id="style-pack-picker" class="style-pack-grid"></div>
+        </div>
+
+        <div class="studio-actions">
+          <button id="btn-create-v2" class="hub-btn-primary" type="button" data-i18n="btnCreate">
+            Launch 5-Stage Studio Build
+          </button>
+          <select id="agent-select" class="studio-select" style="width:auto;min-width:210px;" aria-label="Coding Agent Backend"></select>
+          <span class="studio-hint" data-i18n="studioHint">
+            Generates tracks/&lt;id&gt;/game/index.html + 8-gate report + VLM Critic + preview.gif
+          </span>
+        </div>
+
+        <div id="studio-job-panel" class="studio-job-panel hidden">
+          <div class="studio-job-head">
+            <div class="studio-pipeline-pills" id="studio-stage-pills">
+              <span class="st-pill" data-stage="analyzing">1. Analyze</span>
+              <span class="st-pill" data-stage="blueprint">2. Blueprint</span>
+              <span class="st-pill" data-stage="building">3. Build</span>
+              <span class="st-pill" data-stage="critiquing">4. 8-Gate &amp; Critic</span>
+              <span class="st-pill" data-stage="polishing">5. Polish</span>
+              <span class="st-pill" data-stage="done">✓ Published</span>
+            </div>
+            <span id="studio-elapsed" class="studio-elapsed">0s</span>
+          </div>
+          <pre id="studio-logs" class="studio-logs"></pre>
+          <div id="studio-result-bar" class="studio-result-bar hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="arena" class="hub-section">
+      <div class="hub-section-head">
+        <div>
+          <div class="hub-kicker" data-i18n="arenaKicker">AGENT-NATIVE BENCHMARK</div>
+          <h2 data-i18n="arenaTitle">Reinforcement Learning Arena</h2>
+          <p data-i18n="arenaSub">Every standalone game exposes a deterministic JS &amp; Python Gym environment. Tabular Q-Learning trains on the opening 60% and generalizes to the unseen final 40%.</p>
+        </div>
+      </div>
+      <div id="arena-board" class="arena-grid"></div>
+    </section>
+
+    <footer class="hub-footer">
+      <div>
+        <strong>Beat-Anything v2</strong> · MIT License ·
+        <code>node harness/cli/ba.mjs create &lt;song.mp3&gt; --style &lt;pack&gt;</code> ·
+        <code>ba verify --all</code>
+      </div>
+      <div data-i18n="audioCredit">
+        Library tracks by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0.
+      </div>
+    </footer>
+  </div>
+
+  <!-- Inspector / Iterate Modal -->
+  <div id="studio-modal" class="studio-modal hidden" role="dialog" aria-modal="true">
+    <div class="studio-modal-box">
+      <div class="studio-modal-head">
+        <h3 id="modal-title">Inspector</h3>
+        <button id="modal-close" class="hub-btn-ghost" type="button">✕</button>
+      </div>
+      <div id="modal-body" class="studio-modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/beathub/hub.js"></script>
+</body>
+</html>

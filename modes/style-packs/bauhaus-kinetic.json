@@ -1,0 +1,29 @@
+{
+  "id": "bauhaus-kinetic",
+  "name": "Bauhaus Kinetic Vector",
+  "nameZh": "包豪斯动态几何",
+  "renderer": "2D Canvas high-DPI vector with subtle grain & radial bloom",
+  "palette": {
+    "canvas": "#0E1016",
+    "surface": "#181B24",
+    "ink": "#F4F1EA",
+    "player": "#22E4D6",
+    "hazard": "#FF2E63",
+    "accent": "#F7C948",
+    "muted": "#5C6478"
+  },
+  "typography": "'Space Grotesk', 'Inter', system-ui, sans-serif (ultra-clean uppercase geometric, minimal numbers only)",
+  "artRules": [
+    "Strict 3-color hierarchy: deep matte charcoal canvas, crisp cyan player diamond, razor-sharp coral-crimson hazards.",
+    "Zero gradients on hazards — pure solid graphic silhouettes with crisp warning dashed lines 1-2 beats BEFORE activation.",
+    "Geometric particle bursts (tiny rotated squares/triangles) and 40ms micro-hitstop on close dashes.",
+    "Minimal diegetic UI: player health shown as segments/petals around the player avatar; ultra-subtle thin progress rule along bottom edge."
+  ],
+  "forbidden": [
+    "No rainbow 4-color neon highways",
+    "No glossy cyber pill HUD bars",
+    "No converging QTE circle prompts"
+  ],
+  "summary": "Matte charcoal vector geometry & sharp cuts",
+  "summaryZh": "哑光炭黑几何矢量与锐利切割"
+}

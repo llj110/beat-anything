@@ -1,0 +1,178 @@
+{
+  "trackId": "ouroboros-coil",
+  "buildId": "e74c8380cd",
+  "version": "2.0.0",
+  "stylePack": "blueprint-draft",
+  "title": "Ouroboros: The Missing Line",
+  "verifiedAt": "2026-12-21T15:00:03.757Z",
+  "allPassed": true,
+  "gates": {
+    "blueprint": {
+      "pass": true,
+      "stylePack": "blueprint-draft",
+      "genre": "Beat-steered Snake · Geometric capture puzzle",
+      "hasAllFields": true
+    },
+    "sync": {
+      "pass": true,
+      "noteCount": 129,
+      "hyperNoteCount": 189,
+      "syncRate": 100,
+      "meanErrorMs": 0
+    },
+    "groundTruth": {
+      "pass": true,
+      "realSyncRate": 100,
+      "counterfactualSyncRate": 0,
+      "deltaPct": 100
+    },
+    "controls": {
+      "pass": true,
+      "consoleErrors": [],
+      "startedState": "playing",
+      "pausedState": "paused",
+      "resumedState": "playing",
+      "restartedTime": 0.1733,
+      "autoPlayHits": 2
+    },
+    "antiDominance": {
+      "pass": true,
+      "idleDurationSec": 3,
+      "idleMisses": 1,
+      "idleHits": 0,
+      "idleHealth": 75,
+      "autoPlayHits": 2,
+      "verdict": "non-degenerate"
+    },
+    "visuals": {
+      "pass": true,
+      "frameCount": 329,
+      "animationByteDiffRatio": 0.8747,
+      "verseToDropDiffRatio": 0.8754,
+      "noTextBytes": 1166977,
+      "previewGif": "qa/preview.gif",
+      "screenshots": [
+        "qa/shot-title.png",
+        "qa/shot-verse.png",
+        "qa/shot-drop.png",
+        "qa/shot-notext.png"
+      ]
+    },
+    "visualJudge": {
+      "pass": true,
+      "verdict": "approve",
+      "canvasMetrics": {
+        "meanLum": 0.175,
+        "contrastStd": 0.101,
+        "colorfulness": 0.739,
+        "litCoverage": 1
+      },
+      "verseToDropShift": 0.8754,
+      "vlmCritic": {
+        "aesthetics": 9,
+        "originality": 9,
+        "mechanicDepth": 8,
+        "noTextClarity": 7,
+        "dropSpectacle": 7,
+        "verdict": "approve",
+        "summary": "The articulated serpent, engraved brass joints and precise lettering make the drafting sheet feel like a working instrument. The best idea is the moving clamp. Every extra beat spent chasing a larger enclosure can pull the closing point out of reach. Area bonuses and the choice of when to freeze attacks give that gamble real depth. The blueprint describes four phases, but the stills only show the opening and the first escalation. The jaws turn an entire row into a threat, yet most of the sheet stays visually quiet. In the text-free still, the white nib, cyan heading and bounded grid read immediately. Breaks in the red stripe look like safe gaps, and the clamp gives little hint of how to close a loop.",
+        "summaryZh": "机械蛇的分节装甲、黄铜铆钉的刻线和工整的字排，让整张蓝图像一台真能运转的绘图仪。最精彩的设计是会移动的尾夹。为了多圈几格而多走一拍，就可能错过合线的位置。面积倍率和冻结攻势的时机让这场取舍有了分量。蓝图写了四个阶段，截图只能确认开场和首次升级。两侧钳口让整行都变得危险，但画面其余部分依然平静。单看无字帧，白色笔尖、青色朝向和棋盘边界一目了然，红色斜纹带的断口却像安全缺口，尾夹也很难让人联想到合线操作。",
+        "critiques": [
+          "Keep a thin vermilion rail continuous along both edges of the strike row behind the nib and cyan chevrons. Reserve full breaks in the stripe for genuinely safe crossings.",
+          "Give the nib and clamp matching half-diamond marks. When a snap becomes legal, repeat the paired mark at the midpoint of the dashed seam so the closing action reads without a label.",
+          "On the first drop, send a brass ripple down both segmented side rails into the selected jaws, then kick the jaws inward on impact. Keep the marked row fixed throughout the windup."
+        ]
+      }
+    },
+    "mastery": {
+      "pass": true,
+      "deterministic": true,
+      "masteryGain": 93.84,
+      "policies": {
+        "random": {
+          "score": 17200,
+          "accuracy": 6.16,
+          "maxCombo": 5,
+          "counts": {
+            "PERFECT": 9,
+            "GREAT": 6,
+            "GOOD": 10,
+            "MISS": 26
+          },
+          "falsePresses": 467,
+          "totalNotes": 51,
+          "totalReward": -73.65
+        },
+        "reactive": {
+          "score": 36600,
+          "accuracy": 73.65,
+          "maxCombo": 51,
+          "counts": {
+            "PERFECT": 3,
+            "GREAT": 48,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 51,
+          "totalReward": 36.6
+        },
+        "qLearning": {
+          "score": 51000,
+          "accuracy": 100,
+          "maxCombo": 51,
+          "counts": {
+            "PERFECT": 51,
+            "GREAT": 0,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 51,
+          "totalReward": 51
+        },
+        "oracle": {
+          "score": 51000,
+          "accuracy": 100,
+          "maxCombo": 51,
+          "counts": {
+            "PERFECT": 51,
+            "GREAT": 0,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 51,
+          "totalReward": 51
+        }
+      },
+      "learningCurve": [
+        {
+          "episode": 0,
+          "accuracy": 0,
+          "score": 0
+        },
+        {
+          "episode": 2,
+          "accuracy": 100,
+          "score": 51000
+        },
+        {
+          "episode": 5,
+          "accuracy": 100,
+          "score": 51000
+        },
+        {
+          "episode": 10,
+          "accuracy": 100,
+          "score": 51000
+        },
+        {
+          "episode": 22,
+          "accuracy": 100,
+          "score": 51000
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Crusade · The Bell in the Rose</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23091514'/%3E%3Cpath d='M5 23Q9 19 9 13A7 7 0 0 1 23 13Q23 19 27 23ZM14 5V2H18V5M13 25H19A3 3 0 0 1 13 25' fill='%23eabd6b'/%3E%3Cpath d='M16 10L19 15L16 20L13 15Z' fill='%23ae1830'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* The small reliquary repeats the six amber windows on the moving bell. */
+  #toll {opacity:1;gap:.22em;min-width:48px;bottom:7%;color:#d3b885}
+  #toll svg {width:clamp(52px,9.5vh,102px);height:auto;overflow:visible}
+  #toll .pane {fill:#1e1610;stroke:#97713b;stroke-width:1.2;transition:fill .12s}
+  #toll .lit {fill:#ffce52;stroke:#fff1b9}
+  #toll.charged {color:#ffdc86;filter:drop-shadow(0 0 6px #ffa72d88)}
+  #toll.charged .pane {fill:#fff4a1;stroke:#ffba38}
+  #toll.armed .chime {fill:#ffe593;stroke:#fffbed}
+  #toll.armed .pane {fill:white;stroke:white}
+  #risk.full {color:#fff2b2;text-shadow:0 0 10px #ffab32}
+  @media (max-aspect-ratio:1/1) {
+    #toll {right:4%;bottom:7.5%}
+    #toll svg {width:clamp(48px,14vw,76px)}
+  }
+</style>
+</head>
+<body data-screen="title">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M21 12H3m8-7-8 7 8 7"/></symbol>
+ <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+ <symbol id="note" viewBox="0 0 24 24"><path d="M9 17V5l12-3v13M9 9l12-3"/><g fill="currentColor"><ellipse cx="6" cy="18" rx="3" ry="2.3"/><ellipse cx="18" cy="15" rx="3" ry="2.3"/></g></symbol>
+ <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3ZM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+ <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3ZM16 9l6 6m0-6-6 6"/></symbol>
+ <symbol id="again" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
+ <symbol id="pauseIcon" viewBox="0 0 24 24"><path stroke-width="3" d="M8 5v14M16 5v14"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l13-8Z"/></symbol>
+ <symbol id="crown" viewBox="0 0 24 24"><path d="m3 6 5 5 4-7 4 7 5-5-2 11H5ZM6 20h12"/></symbol>
+ <symbol id="corner" viewBox="0 0 108 108">
+  <path d="M1 106V1h105M6 69V6h63M1 34C6 18 18 6 34 1M6 47Q14 18 47 6M14 14Q28 7 34 14T21 23Q15 19 22 16Q26 15 27 19M14 14Q7 28 14 34T23 21"/>
+  <path fill="currentColor" stroke="none" d="M9 9Q18 8 17 17Q8 18 9 9M7 54Q8 38 19 37Q19 47 7 54M54 7Q38 8 37 19Q47 19 54 7M1 93l3-8-3-9-1 9ZM93 1l-8 3-9-3 9-1Z"/>
+ </symbol>
+ <symbol id="flourish" viewBox="0 0 300 38">
+  <g id="vine"><path d="M0 19h82q22 0 32-9c9-8 16-3 14 2s-8 3-6 0M77 19q42 3 61-1M95 19q18-1 26 9 7 6 11 0M133 14l7 5-7 5"/><path fill="currentColor" d="M110 19q13-8 20 0-11 6-20 0M76 19l-7-3-7 3 7 3Z"/></g>
+  <use href="#vine" transform="translate(300 0) scale(-1 1)"/>
+  <path d="m150 3 10 16-10 16-10-16Z" fill="#260e10"/><path d="m150 8 6 11-6 10-6-10Z" fill="#bb2a35"/><path d="M150 8v11h-6" fill="#ff9775" stroke="none"/>
+ </symbol>
+</defs>
+</svg>
+<div id="art"></div>
+<canvas id="scene" aria-label="Three brass leaves defend the rose window"></canvas>
+<div class="border" aria-hidden="true">
+ <svg><use href="#corner"/></svg><svg><use href="#corner"/></svg><svg><use href="#corner"/></svg><svg><use href="#corner"/></svg>
+</div>
+<nav>
+ <a href="/beathub/" aria-label="Back to BeatHub"><svg><use href="#arrow"/></svg><span class="ba-text-hud">BeatHub</span></a>
+ <div class="tools">
+  <button id="auto" aria-label="Auto-play" aria-pressed="false"><span class="ba-text-hud">Auto-play</span><i></i></button>
+  <button id="audio" title="Mute" aria-label="Mute"><svg><use href="#sound"/></svg></button>
+  <button id="restart" title="Restart (R)" aria-label="Restart"><svg><use href="#again"/></svg></button>
+  <button id="pause" title="Pause (P)" aria-label="Pause"><svg><use href="#pauseIcon"/></svg></button>
+ </div>
+</nav>
+<main id="title" class="ba-text-hud">
+ <div class="eyebrow ba-text-hud">Crusade</div>
+ <h1 class="ba-text-hud">The Bell<br><em class="ba-text-hud">in the</em> Rose</h1>
+ <svg class="ornament"><use href="#flourish"/></svg>
+ <p class="invitation ba-text-hud">Strike the falling glass on the beat.</p>
+ <div id="tiers" role="group" aria-label="Difficulty">
+  <button class="ba-text-hud" data-diff="standard" aria-pressed="true">Standard<small class="ba-text-hud">1.0×</small></button>
+  <button class="ba-text-hud" data-diff="master" aria-pressed="false">Master<small class="ba-text-hud">1.5×</small></button>
+  <button class="ba-text-hud" data-diff="overclock" aria-pressed="false">Overclock<small class="ba-text-hud">2.0×</small></button>
+ </div>
+ <button id="ba-start-btn" class="primary ba-text-hud" disabled><svg><use href="#play"/></svg>Begin</button>
+ <button id="help" class="quiet ba-text-hud"><svg><use href="#book"/></svg>How to play</button>
+</main>
+<footer class="ba-text-hud">
+ <span class="ba-text-hud"><svg><use href="#note"/></svg>Crusade <b class="ba-text-hud">·</b> Kevin MacLeod</span>
+ <span class="ba-text-hud"><svg><use href="#crown"/></svg>Personal best <strong id="best" class="ba-text-hud">—</strong></span>
+</footer>
+<section id="hud" hidden>
+ <div class="score ba-text-hud"><small id="level" class="ba-text-hud"></small><output id="score" class="ba-text-hud">0</output><span id="combo" class="ba-text-hud"></span></div>
+ <div class="ba-text-hud" id="risk"></div>
+ <div id="keys"><span class="ba-text-hud">A</span><span class="ba-text-hud">Space</span><span class="ba-text-hud">D</span></div>
+ <div id="tip" class="ba-text-hud"></div>
+  <button id="toll" aria-label="Hold to toll the Choir Bell">
+   <svg viewBox="-36 -36 72 72" aria-hidden="true">
+    <defs><path id="pane" d="M-5-20V-27L0-33 5-27V-20L0-18Z"/></defs>
+    <path fill="#071515" stroke="#79562a" stroke-width="1" d="M0-35 28-18Q36 0 28 18L0 35-28 18Q-36 0-28-18Z"/>
+    <g stroke="#bd914e" stroke-width=".9">
+     <path d="M0-30 26-15V15L0 30-26 15V-15Z"/>
+     <circle r="17"/>
+    </g>
+    <use class="pane" href="#pane" transform="rotate(-120)"/>
+    <use class="pane" href="#pane" transform="rotate(-60)"/>
+    <use class="pane" href="#pane"/>
+    <use class="pane" href="#pane" transform="rotate(60)"/>
+    <use class="pane" href="#pane" transform="rotate(120)"/>
+    <use class="pane" href="#pane" transform="rotate(180)"/>
+    <path class="chime" d="M-12 8Q-8 4-8-4a8 8 0 0 1 16 0Q8 4 12 8ZM-3 11q3 5 6 0M0-15v3M-7 4H7"/>
+   </svg>
+   <span class="ba-text-hud">Shift</span>
+  </button>
+</section>
+<section id="veil" hidden>
+ <article class="ba-text-hud" role="dialog" aria-modal="true" aria-labelledby="heading">
+  <div id="chapter" class="eyebrow ba-text-hud"></div>
+  <h2 class="ba-text-hud" id="heading"></h2>
+  <svg class="ornament"><use href="#flourish"/></svg>
+  <div id="instructions" hidden>
+   <p class="ba-text-hud"><strong class="ba-text-hud">Swing</strong> Press A, Space or D as the ruby reaches the left, middle or right leaf. You can also use ← ↓ → or tap the leaves. Five cracks end the run.</p>
+   <p class="ba-text-hud"><strong class="ba-text-hud">Break armor</strong> Strike a winged gargoyle, then follow its golden arrow to hit the heart one beat later.</p>
+   <p class="ba-text-hud"><strong class="ba-text-hud">Prism parry</strong> Hold the first pendant’s key to leave an amber prism above its leaf. Keep holding and strike the other leaf on the next beat to break both. With a mouse, hold and drag to the new leaf on the beat.</p>
+   <p class="ba-text-hud"><strong class="ba-text-hud">Choir Bell</strong> Precise strikes and parries light six panes. Keep ×8 or hold Shift, W or the bell through a beat to shatter all falling glass at ×8.</p>
+  </div>
+  <div id="results" hidden></div>
+  <button id="continue" class="primary ba-text-hud"></button>
+  <button id="menu" class="quiet ba-text-hud">Return to title</button>
+ </article>
+</section>
+<script type="module" src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "id": "orbital-relay",
+  "version": "2.0.0",
+  "mode": "native-v2",
+  "entry": "game/index.html",
+  "stylePack": "blueprint-draft",
+  "title": "The Brass Meridian",
+  "titleZh": "黄铜子午线",
+  "artist": "Kevin MacLeod / Custom ([SciFi]_Equatorial_Complex.mp3)",
+  "license": "CC BY 4.0 / Local Audio",
+  "genre": "Orbital rhythm piloting and signal routing",
+  "genreZh": "轨道节奏驾驶与信号接力",
+  "mechanic": "One leg of a drafting compass pivots on a crosshatched planet. Its other leg is your probe, tracing three clockwise orbits. Dive inward to gain angle or swing outward to let a threat pass ahead. A brass satellite crossing your nib can become a temporary second pivot. Fire to pin it to the sheet for two beats. Shift while tethered and the taut line sweeps like a compass arm, slicing the first mine it touches. Keep the pin instead and catch a second satellite to rule a permanent brass chord between them. Every completed pair leaves a record of your flight on the chart.",
+  "mechanicZh": "圆规的一脚扎在排线绘成的行星上，另一脚是探针，沿三条同心轨道顺时针描线。切入内轨抢先半步，甩向外轨让危险从前方掠过。金色卫星擦过笔尖时，发射系索，把它钉在图纸上两拍。此时换轨，绷紧的金线会像圆规臂一样扫过，切碎碰到的第一枚雷。也可以留住支点，接上第二颗卫星，在两点间划下一条永久的黄铜弦线。曲终时，图纸上留下的就是你的飞行记录。",
+  "tagline": "Pin a star. Swing wide. Cut a path through the mines.",
+  "taglineZh": "钉住星点，甩向外轨，绷紧金线切开雷阵。",
+  "audio": "audio.mp3",
+  "bpm": 117,
+  "duration": 76,
+  "key": "A# major",
+  "palette": {
+    "blueprintBg": "#0B1E33",
+    "gridLine": "#163554",
+    "draftInk": "#F2F7FC",
+    "redline": "#FF564A",
+    "brassGold": "#F4C152",
+    "cyanSignal": "#4AE3FF",
+    "muted": "#5A7D9E"
+  }
+}

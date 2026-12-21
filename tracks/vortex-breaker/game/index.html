@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
+    <meta name="theme-color" content="#08080a" />
+    <title>Vortex Breaker · BeatHub</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2308080a'/%3E%3Cpath fill='%23f0942e' d='M3 5h7l5 15L23 5h7L17 28h-6z'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bone: #ece6db;
+        --gold: #ff9c32;
+        --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+        --display: 'Oswald', 'DIN Condensed', 'Arial Narrow', 'SF Pro Display', sans-serif;
+        --edge: clamp(20px, 3.65vw, 80px);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #08080a;
+        color: var(--bone);
+        font:
+          600 14px 'SF Pro Display',
+          'Helvetica Neue',
+          Arial,
+          sans-serif;
+        overflow: hidden;
+        user-select: none;
+        touch-action: none;
+      }
+      button,
+      a {
+        color: inherit;
+        cursor: pointer;
+        background: transparent;
+        border: 0;
+        text-decoration: none;
+        padding: 0;
+        font: inherit;
+        text-transform: uppercase;
+        letter-spacing: inherit;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 4px;
+      }
+      button:hover,
+      a:hover {
+        color: var(--gold);
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: progress;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body.ba-notext .ba-text-hud {
+        opacity: 0 !important;
+        pointer-events: none !important;
+      }
+      canvas,
+      #shade {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      #shade {
+        pointer-events: none;
+        background:
+          linear-gradient(90deg, #070709ef 0%, #08080ae6 12%, #08080ab0 30%, #08080a00 55%),
+          linear-gradient(0deg, #060607c9, transparent 22%, transparent 85%, #08080a59);
+      }
+      header,
+      footer,
+      .inline,
+      .tools,
+      .action,
+      .legend,
+      .key,
+      .selection,
+      .track,
+      .readout {
+        display: flex;
+        align-items: center;
+      }
+      header,
+      footer {
+        position: fixed;
+        left: var(--edge);
+        right: var(--edge);
+        justify-content: space-between;
+        z-index: 3;
+        font-size: 12px;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+      header {
+        top: clamp(14px, 4.15vh, 60px);
+      }
+      header > * {
+        filter: drop-shadow(0 1px 5px #08080a);
+      }
+      .inline,
+      .key {
+        gap: 10px;
+      }
+      .tools {
+        gap: 24px;
+      }
+      svg {
+        display: block;
+        flex-shrink: 0;
+      }
+      .icon {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.75;
+        stroke-linejoin: bevel;
+      }
+      #auto i {
+        display: block;
+        border: 1px solid #877e72;
+        border-radius: 14px;
+        width: 32px;
+        height: 17px;
+        padding: 3px;
+        transition: 0.2s;
+      }
+      #auto i:after {
+        content: '';
+        display: block;
+        border-radius: 50%;
+        height: 9px;
+        width: 9px;
+        background: #c4bbb1;
+        transition: 0.2s;
+      }
+      #auto[aria-pressed='true'] i {
+        border-color: var(--gold);
+      }
+      #auto[aria-pressed='true'] i:after {
+        background: var(--gold);
+        transform: translateX(15px);
+      }
+      #auto[aria-pressed='true'] {
+        color: var(--gold);
+      }
+      #mute[aria-pressed='true'] .wave,
+      #mute[aria-pressed='false'] .cross {
+        display: none;
+      }
+      #menu {
+        position: fixed;
+        top: 48.5%;
+        left: 7.2vw;
+        transform: translateY(-50%);
+        width: min(38vw, 70vh, 810px);
+        container-type: inline-size;
+      }
+      .track {
+        gap: 2.6cqw;
+        letter-spacing: 0.145em;
+        font: 600 clamp(10px, 2.44cqw, 20px) var(--mono);
+        color: var(--gold);
+      }
+      .track span {
+        color: #bcb4aa;
+      }
+      .track svg {
+        width: 7cqw;
+        height: 5cqw;
+      }
+      h1 {
+        margin: 4.3cqw 0 0 -1.2cqw;
+        width: 103%;
+        line-height: 0;
+        position: relative;
+      }
+      h1 svg {
+        width: 100%;
+        overflow: visible;
+      }
+      #levels {
+        margin-top: 8cqw;
+        width: 92%;
+      }
+      .selection {
+        justify-content: space-between;
+        letter-spacing: 0.17em;
+        color: #b3ada6;
+        font: bold clamp(10px, 2.35cqw, 18px) var(--mono);
+        margin-bottom: 2.6cqw;
+      }
+      #best {
+        letter-spacing: 0.08em;
+        font-weight: 500;
+        color: #d5cfc7;
+      }
+      #best b {
+        color: var(--gold);
+        font-weight: 500;
+      }
+      #diff {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1.09fr;
+        gap: 1.6cqw;
+      }
+      #diff button {
+        background: #111114d9;
+        border: 1px solid #464449;
+        min-height: 42px;
+        height: 11.9cqw;
+        font:
+          700 clamp(11px, 2.58cqw, 21px) 'Helvetica Neue',
+          Arial,
+          sans-serif;
+        letter-spacing: 0.045em;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 1cqw;
+        color: #cbc6bf;
+        position: relative;
+      }
+      #diff small {
+        font: 500 clamp(10px, 2.32cqw, 16px) var(--mono);
+        opacity: 0.8;
+      }
+      #diff button:hover {
+        border-color: #c0aca0;
+      }
+      #diff button[aria-pressed='true'] {
+        background: #382312bb;
+        border-color: var(--gold);
+        color: var(--gold);
+      }
+      #diff button[aria-pressed='true']:before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        border: 4px solid transparent;
+        border-left-color: var(--gold);
+        border-top-color: var(--gold);
+      }
+      .action {
+        width: 100%;
+        justify-content: space-between;
+        margin-top: 3.3cqw;
+        padding: 0 5.5%;
+        height: max(48px, 13.4cqw);
+        background: linear-gradient(107deg, #ffad48, #f18a24);
+        clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+        font:
+          800 clamp(16px, 4.1cqw, 34px) 'Helvetica Neue',
+          Arial,
+          sans-serif;
+        letter-spacing: 0.1em;
+        color: #110e0a;
+      }
+      .action:hover {
+        color: #08080a;
+        filter: brightness(1.14);
+      }
+      .action .inline {
+        gap: 3cqw;
+      }
+      .play {
+        border-left: 0.73em solid currentColor;
+        border-top: 0.47em solid transparent;
+        border-bottom: 0.47em solid transparent;
+      }
+      kbd {
+        font: 600 12px var(--mono);
+        text-align: center;
+        letter-spacing: 0.05em;
+        min-width: 27px;
+        line-height: 24px;
+        padding: 0 6px;
+        border: 1px solid #625f5a;
+        border-radius: 3px;
+        color: var(--bone);
+        background: #151517bb;
+      }
+      .action kbd {
+        font-size: clamp(10px, 2.4cqw, 17px);
+        color: inherit;
+        border-color: #18100670;
+        padding: 0 9px;
+        line-height: 2;
+        background: none;
+      }
+      footer {
+        bottom: 4.5vh;
+        letter-spacing: 0.095em;
+        font-size: 11px;
+        color: #bfb9b1;
+      }
+      .legend {
+        gap: clamp(20px, 3vw, 68px);
+      }
+      .key {
+        gap: 5px;
+      }
+      .key span {
+        margin-left: 5px;
+      }
+      #help {
+        color: var(--bone);
+      }
+      #help:hover {
+        color: var(--gold);
+      }
+      #hud {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        text-transform: uppercase;
+        font: 600 12px var(--mono);
+        letter-spacing: 0.11em;
+        text-shadow: 0 2px 6px #08080a;
+      }
+      .readout {
+        position: absolute;
+        top: 16%;
+        left: var(--edge);
+        align-items: start;
+        flex-direction: column;
+        gap: 7px;
+        color: #c5bdb5;
+      }
+      .readout strong {
+        font: 700 clamp(22px, 3.15vw, 60px) var(--display);
+        letter-spacing: 0.035em;
+        color: var(--bone);
+        line-height: 1;
+      }
+      #chain,
+      #risk,
+      #hint {
+        color: var(--gold);
+      }
+      #right {
+        right: var(--edge);
+        left: auto;
+        align-items: end;
+      }
+      #hint {
+        position: absolute;
+        bottom: 12vh;
+        left: var(--edge);
+        max-width: 22vw;
+        line-height: 1.5;
+        letter-spacing: 0.16em;
+        font-size: clamp(11px, 1.2vw, 20px);
+      }
+      #clock {
+        position: absolute;
+        bottom: 4.5vh;
+        right: var(--edge);
+      }
+      body.active footer {
+        right: auto;
+        font-size: 10px;
+        bottom: 4vh;
+      }
+      body.active #help,
+      body.active #shade {
+        display: none;
+      }
+      #veil {
+        position: fixed;
+        inset: 0;
+        background: #070709dd;
+        display: grid;
+        place-items: center;
+        z-index: 4;
+        backdrop-filter: blur(8px);
+      }
+      #panel {
+        width: min(90vw, 480px);
+        max-height: 94dvh;
+        overflow: auto;
+        touch-action: pan-y;
+        container-type: inline-size;
+        padding: 24px 16px;
+      }
+      #eyebrow {
+        color: var(--gold);
+        letter-spacing: 0.2em;
+        font: 600 12px var(--mono);
+      }
+      h2 {
+        font: 700 clamp(40px, 12cqw, 60px)/1 var(--display);
+        letter-spacing: 0.015em;
+        margin: 20px 0;
+      }
+      #details {
+        margin-bottom: 26px;
+      }
+      .row {
+        border-top: 1px solid #ece6db36;
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 12px 0;
+        line-height: 1.45;
+        font-weight: 400;
+        color: #cbc6bf;
+      }
+      .row b {
+        color: var(--bone);
+        min-width: 24%;
+        font: 600 13px/1.6 var(--mono);
+      }
+      .row strong {
+        font: 600 16px var(--mono);
+        color: var(--gold);
+      }
+      #alt {
+        margin: 22px auto 0;
+        display: block;
+        font-size: 12px;
+        letter-spacing: 0.16em;
+      }
+      #touch {
+        display: none;
+      }
+      @media (max-aspect-ratio: 6/5) {
+        #menu {
+          width: min(48vw, 61vh);
+          left: 6vw;
+        }
+        .legend {
+          gap: 14px;
+        }
+        footer {
+          font-size: 10px;
+        }
+        .key {
+          gap: 3px;
+        }
+      }
+      @media (max-aspect-ratio: 4/5) {
+        #shade {
+          background: linear-gradient(0deg, #08080a 4%, #08080ae8 30%, #08080a00 65%, #08080a26 83%, #08080af0);
+        }
+        #menu {
+          top: auto;
+          left: 50%;
+          bottom: 12%;
+          width: min(84vw, 45vh);
+          transform: translateX(-50%);
+        }
+        #levels {
+          width: 100%;
+          margin-top: 6cqw;
+        }
+        .legend {
+          display: none;
+        }
+        footer {
+          bottom: 4.5%;
+          justify-content: center;
+        }
+        header {
+          font-size: 10px;
+          letter-spacing: 0.08em;
+          top: 3vh;
+        }
+        .tools {
+          gap: 16px;
+        }
+        .readout {
+          top: 12%;
+          font-size: 10px;
+        }
+        #hint {
+          bottom: 22%;
+          max-width: none;
+        }
+        #clock {
+          bottom: 17%;
+          font-size: 10px;
+        }
+      }
+      @media (pointer: coarse), (max-width: 760px) {
+        .legend,
+        .action kbd {
+          display: none;
+        }
+        body.active #touch {
+          display: flex;
+          justify-content: space-between;
+          align-items: end;
+          position: fixed;
+          left: 3vw;
+          right: 3vw;
+          bottom: 4vh;
+          pointer-events: none;
+        }
+        #touch div {
+          display: flex;
+          gap: 1.5vw;
+        }
+        #touch button {
+          pointer-events: auto;
+          touch-action: none;
+          width: min(16vw, 74px);
+          height: clamp(44px, 8vh, 72px);
+          background: #151518cc;
+          border: 1px solid #696367;
+          border-radius: 4px;
+          font: 700 12px var(--mono);
+        }
+        #touch button:active,
+        #touch .lit {
+          background: var(--gold);
+          color: #08080a;
+        }
+        #touch [data-act='fire'] {
+          color: var(--gold);
+          border-color: var(--gold);
+        }
+        #touch [data-act='fire']:active {
+          color: #08080a;
+        }
+        #clock {
+          bottom: 16vh;
+        }
+        #hint {
+          bottom: 20vh;
+          max-width: 32vw;
+        }
+      }
+      @media (max-height: 520px) and (orientation: landscape) {
+        #menu {
+          width: 62vh;
+          top: 51%;
+        }
+        #levels {
+          margin-top: 4cqw;
+          width: 100%;
+        }
+        #diff button {
+          min-height: 32px;
+          font-size: 9px;
+          gap: 1px;
+        }
+        .action {
+          height: 36px;
+          font-size: 13px;
+        }
+        header,
+        footer {
+          font-size: 9px;
+        }
+        .track {
+          font-size: 8px;
+        }
+        .legend {
+          display: none;
+        }
+        #hint {
+          bottom: 4%;
+          font-size: 9px;
+          max-width: 22vw;
+        }
+        #clock {
+          top: 31%;
+          bottom: auto;
+        }
+        .readout {
+          top: 18%;
+          font-size: 9px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="world" aria-label="Orbital battlefield"></canvas>
+    <div id="shade"></div>
+    <header class="ba-text-hud">
+      <a class="inline" href="/beathub/"
+        ><svg class="icon" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8" /></svg>BeatHub</a
+      >
+      <div class="tools">
+        <button id="auto" class="inline" aria-pressed="false">Auto-play<i></i></button>
+        <button id="mute" aria-label="Mute audio" aria-pressed="false">
+          <svg class="icon" viewBox="0 0 24 24">
+            <path d="M3 9h4l6-5v16l-6-5H3z" fill="currentColor" />
+            <path class="wave" d="M16 8q4 4 0 8m3-11q7 7 0 14" />
+            <path class="cross" d="m16 9 6 6m0-6-6 6" />
+          </svg>
+        </button>
+        <button id="restart" aria-label="Restart (R)" hidden>
+          <svg class="icon" viewBox="0 0 24 24"><path d="M3 3v7h7M3 10a9 9 0 1 1 1 7" /></svg>
+        </button>
+        <button id="pause" aria-label="Pause (P)" hidden>
+          <svg class="icon" viewBox="0 0 24 24"><path d="M7 3v18M17 3v18" stroke-width="4" /></svg>
+        </button>
+      </div>
+    </header>
+    <main id="menu" class="ba-text-hud">
+      <div class="track">
+        <svg viewBox="0 0 36 24" stroke="currentColor" stroke-width="2.5">
+          <path d="M2 10v4m5-9v14M12 1v22m5-16v10m5-14v18m5-13v8m5-6v4" /></svg
+        >BLACK VORTEX <span>/</span> <span>KEVIN MACLEOD</span>
+      </div>
+      <h1 aria-label="Vortex Breaker">
+        <svg id="mark" viewBox="0 0 600 264" role="img" aria-label="Vortex Breaker"></svg>
+      </h1>
+      <section id="levels">
+        <div class="selection">
+          DIFFICULTY<span id="best">BEST <b>—</b></span>
+        </div>
+        <div id="diff" role="group" aria-label="Difficulty">
+          <button data-diff="standard" aria-pressed="true">Standard<small>1.0×</small></button>
+          <button data-diff="master">Master<small>1.5×</small></button>
+          <button data-diff="overclock">Overclock<small>2.0×</small></button>
+        </div>
+        <button class="action" id="ba-start-btn" disabled>
+          <span class="inline"><i class="play"></i>Start run</span><kbd>SPACE</kbd>
+        </button>
+      </section>
+    </main>
+    <footer class="ba-text-hud">
+      <div class="legend">
+        <div class="key"><kbd>A</kbd><kbd>D</kbd><span>Orbit</span></div>
+        <div class="key"><kbd>SPACE</kbd><span>Fire on beat</span></div>
+        <div class="key"><kbd>S</kbd><span>Flip / Parry</span></div>
+        <div class="key"><kbd>E</kbd><span>Nova</span></div>
+      </div>
+      <button class="inline" id="help">
+        <svg class="icon" viewBox="0 0 24 24">
+          <path d="M2 4q5-1 10 2 5-3 10-2v15q-5-1-10 2-5-3-10-2zM12 6v15" /></svg
+        >How to play
+      </button>
+    </footer>
+    <div class="ba-text-hud" id="hud" hidden>
+      <div class="readout"><span>Score</span><strong id="points"></strong><span id="chain"></span></div>
+      <div class="readout" id="right">
+        <span id="phase"></span><strong id="risk"></strong><span id="charge"></span>
+      </div>
+      <div id="hint"></div>
+      <div id="clock"></div>
+    </div>
+    <div id="touch" class="ba-text-hud">
+      <div>
+        <button data-act="left" aria-label="Counterclockwise">◀</button
+        ><button data-act="right" aria-label="Clockwise">▶</button>
+      </div>
+      <div>
+        <button data-act="nova">Nova</button><button data-act="flip">Flip</button
+        ><button data-act="fire">Fire</button>
+      </div>
+    </div>
+    <div id="veil" class="ba-text-hud" hidden>
+      <section id="panel" role="dialog" aria-modal="true" aria-labelledby="title">
+        <div id="eyebrow"></div>
+        <h2 id="title"></h2>
+        <div id="details"></div>
+        <button class="action" id="next"></button><button id="alt"></button>
+      </section>
+    </div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

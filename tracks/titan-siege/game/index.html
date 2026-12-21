@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Aegis of the Last Rank · Titan Siege</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%2308080a' d='M0 0h40v40H0z'/%3E%3Cpath fill='%23f0942e' d='M4 6L20 2l16 4-3 21-13 11L7 27z'/%3E%3Cpath fill='%2308080a' d='M10 24L20 6l10 18-10-8z'/%3E%3C/svg%3E">
+<style>
+:root{--chalk:#ece6db;--gold:#f5a344;--line:#ece6db42;--din:Oswald,"DIN Condensed","Arial Narrow","SF Pro Display",sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace;--gut:clamp(18px,3.4vw,68px);color:var(--chalk);font-family:var(--din);background:#08080a}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;user-select:none;touch-action:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#world,body,main{width:100vw;height:100vh;height:100dvh}
+#world,main{position:absolute;inset:0}
+main{pointer-events:none}
+button,a{appearance:none;text-decoration:none;color:inherit;border:0;background:none;cursor:pointer;text-transform:uppercase;font:inherit;letter-spacing:.11em;display:inline-flex;align-items:center;justify-content:center;gap:.6em;padding:0;pointer-events:auto;transition:color .15s,background .15s,border-color .15s}
+button:hover,a:hover,button[aria-pressed=true]{color:var(--gold)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--chalk);outline-offset:5px}
+button:disabled{cursor:default;opacity:.4}
+button:active{transform:translateY(1px)}
+svg{display:block;flex:none}
+.icon{width:1.22em;height:1.22em;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:square;stroke-linejoin:miter}
+[hidden]{display:none!important}
+body.ba-notext .ba-text-hud { opacity: 0 !important; pointer-events: none !important; }
+body.ba-notext .ba-text-hud *{pointer-events:none!important}
+header,footer,#status{display:flex;align-items:center;position:absolute;left:var(--gut);right:var(--gut);justify-content:space-between;text-transform:uppercase}
+header,footer{font-size:clamp(15px,1.28vw,23px);letter-spacing:.11em}
+header{top:3.6%;z-index:4}
+header button,header a,footer button{min-height:38px;text-shadow:0 1px 6px #08080a}
+nav{display:flex;gap:1.4em;align-items:center}
+nav button+button{width:1.6em}
+#auto i{border:1px solid currentColor;width:1.86em;height:.95em;display:inline-flex;align-items:center;padding:2px;transform:skew(-9deg)}
+#auto i:before{content:"";width:43%;height:100%;background:currentColor}
+#auto[aria-pressed=true] i:before{margin-left:auto}
+footer{bottom:3.6%;color:#c6c0b6}
+.music{display:flex;align-items:center;gap:.8em;font-size:.95em}
+.music svg{color:var(--gold)}
+.music small{font:11px var(--mono);letter-spacing:.05em;color:#aba8a3;border-left:1px solid #ffffff40;padding-left:1.2em}
+#home,#result{width:min(33vw,61vh,640px);position:absolute;left:8.1%;top:49.6%;transform:translateY(-50%);container-type:inline-size}
+.kicker{display:flex;align-items:center;gap:1em;color:var(--gold);font-size:4.1cqw;text-transform:uppercase;letter-spacing:.26em}
+.kicker:after{content:"";height:1px;background:linear-gradient(90deg,#f0942eaa,transparent);flex:1}
+.kicker svg{height:1.55em;width:1.55em}
+h1{margin:4cqw 0 0}
+#wordmark{width:100%;height:auto;display:block}
+.tagline{font:clamp(13px,3.65cqw,23px)/1.4 "SF Pro Display",Arial,sans-serif;color:#d3cfc7;margin:4.5cqw 0 9cqw;letter-spacing:.004em}
+.row{display:flex;justify-content:space-between;align-items:center;letter-spacing:.17em;font-size:max(13px,3.65cqw);text-transform:uppercase;color:#d3cfc8}
+#best{font: max(10px,2.8cqw) var(--mono);letter-spacing:.06em;color:#b7b2aa}
+#tiers{margin:2.3cqw 0 4cqw;display:grid;grid-template-columns:repeat(3,1fr);gap:1.7cqw}
+#tiers button{height:14cqw;border:1px solid var(--line);background:#111114bd;flex-direction:column;gap:1cqw;font-size:4.25cqw;letter-spacing:.09em;line-height:1}
+#tiers small{font:3cqw var(--mono);opacity:.77;letter-spacing:normal}
+#tiers [aria-pressed=true]{border:1px solid var(--gold);background:#f0942e1f;box-shadow:inset 0 -2px var(--gold)}
+#tiers button:hover{border-color:var(--gold)}
+.primary{width:100%;font-size:max(19px,5.6cqw);letter-spacing:.145em;height:15cqw;position:relative;font-weight:bold;background:linear-gradient(105deg,#ffb454,#ed932e);color:#140f0c;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%);padding-top:.1em}
+.primary:hover{background:#ffc06c;color:#08080a}
+.primary .icon{fill:currentColor;width:.76em;height:.76em;transform:translateY(-.06em)}
+.primary small{position:absolute;right:5%;font:2.5cqw var(--mono);border:1px solid #140f0c88;padding:.25em .5em;letter-spacing:.04em}
+#status{top:11%;align-items:start;font-size:clamp(14px,1.3vw,23px);text-shadow:1px 1px 4px black}
+#status b{display:block;font:600 1.65em var(--mono);letter-spacing:.035em}
+#chain,#act{display:block;color:var(--gold);margin-top:.4em;letter-spacing:.11em}
+#risk{display:inline-block;min-width:1.4em;font-variant-numeric:tabular-nums;transform-origin:left center}
+#chain .divider{margin:0 .4em;color:#b59067}
+#act{text-align:right}
+#pad{position:absolute;bottom:4%;width:100%;display:flex;justify-content:center;gap:clamp(12px,3.4vw,65px)}
+#pad button{font-size:clamp(15px,1.4vw,25px);padding:.55em;gap:.55em;min-width:7em}
+kbd{font: .8em var(--mono);border:1px solid #ece6db88;padding:.25em .43em;min-width:1.8em;text-align:center}
+#pad .charged .icon{color:var(--gold)}
+#pad .lit{color:var(--gold);filter:drop-shadow(0 0 6px #f0942e66)}
+#pad .lit kbd{border-color:var(--gold)}
+#pad .lit:active{color:white}
+#shade{position:absolute;inset:0;background:#08080ad9;display:grid;place-items:center;pointer-events:auto;z-index:5}
+.panel{width:min(490px,90vw);padding:clamp(20px,4vh,44px);background:linear-gradient(125deg,#232226,#101013);border-top:3px solid var(--gold);max-height:94dvh;overflow:auto;touch-action:pan-y;container-type:inline-size}
+h2{margin:0;font-size:clamp(32px,12cqw,80px);text-transform:uppercase;letter-spacing:.03em;line-height:1.05}
+.panel p,.panel li{font:clamp(13px,3.7cqw,17px)/1.45 "SF Pro Display",Arial,sans-serif;color:#d6d2ca}
+.panel ul{padding:0;margin:5cqw 0;list-style:none}
+.panel li{margin-bottom:.85em}
+.panel b{color:var(--gold)}
+.secondary{width:100%;font-size:max(16px,4cqw);margin-top:4cqw;padding:.6em;border:1px solid var(--line)}
+#result{background:#0e0e11ed;border-top:3px solid var(--gold);padding:2.4%;width:min(40vw,73vh,670px)}
+#result .kicker{margin-bottom:4cqw}
+#summary{display:grid;grid-template-columns:1fr 1fr;gap:3cqw;margin:5cqw 0;text-transform:uppercase;font-size:max(13px,3.8cqw);letter-spacing:.08em;color:#c3bfb7}
+#summary b{display:block;font:600 max(15px,5cqw) var(--mono);color:var(--chalk);margin-top:.15em}
+#summary div:first-child b{color:var(--gold)}
+@media(max-aspect-ratio: 7/5){#home{width:min(40vw,58vh);left:5%}.tagline{max-width:95%}#pad{gap:1vw}}
+@media(max-aspect-ratio: 1/1){
+ #home,#result{left:7%;top:auto;bottom:9%;transform:none;width:min(86vw,54vh)}
+ #home .kicker{display:none}#wordmark{width:76%}.tagline{margin:2cqw 0 5cqw;font-size:3.55cqw}
+ #result{padding:5%;bottom:13%}h1{margin:0}
+ .music small{display:none}.music{font-size:12px;letter-spacing:.06em}footer,header{font-size:14px}
+ footer{bottom:1%}header{top:2%}#status{top:10%;font-size:12px}
+ #pad{justify-content:space-evenly;bottom:6%}#pad button{flex-direction:column;min-width:21vw;padding:1em .1em;gap:.4em;border:1px solid #ffffff30;background:#08080ac9;font-size:14px}
+ #pad kbd{display:none}#pad .icon{width:2em;height:2em}
+}
+@media(max-height:560px) and (orientation:landscape){
+ header{top:1%}footer{bottom:1%}header,footer{font-size:13px}
+ #home{width:min(37vw,62vh);left:6%}#home .kicker,.tagline{display:none}h1{margin:0 0 4cqw}
+ #pad{bottom:1%}#pad button{font-size:13px}#status{top:13%}#result{padding:1.2%}
+}
+@media(pointer:coarse){#pad button{touch-action:none}#pad kbd,.primary small{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="aegis" viewBox="0 0 24 24"><path d="M3 5L12 2l9 3-1 10-8 7-8-7Z M7 14l5-7 5 7-5-3Z"/></symbol>
+<symbol id="vault" viewBox="0 0 24 24"><path d="M4 17L12 9l8 8M4 10l8-8 8 8M12 11v11"/></symbol>
+<symbol id="spear" viewBox="0 0 24 24"><path d="M2 22L18 6M12 7l9-4-4 9-1-4Z M3 17l4 4"/></symbol>
+<symbol id="volley" viewBox="0 0 24 24"><path d="M3 21L20 4M3 14L14 3M10 21l11-11M16 4h4v4M10 3h4v4M17 10h4v4"/></symbol>
+<symbol id="bars" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M5 2L21 12 5 22Z"/></symbol>
+</defs></svg>
+<canvas id="world" aria-label="A lone spearman defends the mountain pass against a basalt Titan"></canvas>
+<main>
+<header class="ba-text-hud">
+<a href="/beathub/"><svg class="icon" viewBox="0 0 24 24"><path d="M21 12H3l7-7M3 12l7 7"/></svg>BeatHub</a>
+<nav>
+<button id="auto" aria-pressed="false">Auto-play<i></i></button>
+<button id="pause" title="Pause (P / Esc)" aria-label="Pause" hidden><svg class="icon"><use href="#bars"/></svg></button>
+<button id="restart" title="Restart (R)" aria-label="Restart" hidden><svg class="icon" viewBox="0 0 24 24"><path d="M3 4v6h6M3.5 10A9 9 0 1 1 5 18"/></svg></button>
+</nav>
+</header>
+<section id="home" class="ba-text-hud">
+<div class="kicker"><svg class="icon"><use href="#aegis"/></svg>Rhythm siege</div>
+<h1 aria-label="Aegis of the Last Rank"><canvas id="wordmark" width="1600" height="685"></canvas></h1>
+<p class="tagline">Plant your shield. Leave the spears in. Call down the sky.</p>
+<div class="row">Difficulty <span id="best"></span></div>
+<div id="tiers" role="group" aria-label="Difficulty">
+<button data-tier="standard">Standard<small>1.0×</small></button>
+<button data-tier="master">Master<small>1.5×</small></button>
+<button data-tier="overclock">Overclock<small>2.0×</small></button>
+</div>
+<button id="ba-start-btn" class="primary" disabled><svg class="icon"><use href="#play"/></svg>Begin siege<small>Space</small></button>
+</section>
+<footer class="ba-text-hud"><div class="music"><svg class="icon" viewBox="0 0 24 24"><path d="M2 10v4M7 6v12M12 2v20M17 8v8M22 10v4"/></svg>Strength of the Titans <small>Kevin MacLeod</small></div>
+<button id="help"><svg class="icon" viewBox="0 0 24 24"><path d="M2 4h7l3 2 3-2h7v15h-7l-3 2-3-2H2zM12 6v14"/></svg>How to play</button></footer>
+<section id="status" class="ba-text-hud" hidden><div><b id="score"></b><span id="chain"><span id="risk"></span><span class="divider">/</span><span id="combo"></span></span></div><span id="act"></span></section>
+<div id="pad" class="ba-text-hud" hidden>
+<button data-action="guard"><svg class="icon"><use href="#aegis"/></svg><kbd>A</kbd>Shield</button>
+<button data-action="jump"><svg class="icon"><use href="#vault"/></svg><kbd>W</kbd>Vault</button>
+<button data-action="throw"><svg class="icon"><use href="#spear"/></svg><kbd>D</kbd>Spear</button>
+<button data-action="volley"><svg class="icon"><use href="#volley"/></svg><kbd>E</kbd>Volley</button>
+</div>
+<section id="result" class="ba-text-hud" hidden>
+<div class="kicker" id="rank"></div><h2 id="fate"></h2><div id="summary"></div>
+<button class="primary" id="again">Fight again</button><button class="secondary" id="menu">Change difficulty</button>
+</section>
+<div id="shade" class="ba-text-hud" hidden>
+<section class="panel" role="dialog" aria-modal="true" aria-labelledby="heading">
+<h2 id="heading">How to play</h2>
+<p>Break three slabs of four teeth each. Pierce the exposed heart on the last gold flash to fell the Titan.</p>
+<ul>
+<li><b>A / S · ← / ↓</b> &nbsp; Tap as the red heel or wave hits. A perfect catch leaves a shield echo. Release to rearm.</li>
+<li><b>W · ↑ / Space</b> &nbsp; Red chips point along a rock’s skid. Vault over it. Hold for a full beat or tap to land early.</li>
+<li><b>D · → / Click</b> &nbsp; Throw when the gold jaws open. Alternate low and high throws to link the spears and break two teeth. Gold barbs show your multiplier, up to ×8.</li>
+<li><b>E · Shift</b> &nbsp; On an opening, fire all three shield echoes to strip a slab. The volley scores at your current multiplier, then resets it to ×1.</li>
+</ul>
+<p>Tap the action icons to play by touch. P / Esc pauses. R restarts.</p>
+<button class="primary" id="dismiss">Back</button>
+<button class="secondary" id="quit">Return to title</button>
+</section>
+</div>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "2.0.0",
+  "createdAt": "2026-12-21T13:08:22.046Z",
+  "userWords": "Crusade · The Bell in the Rose — Swing the brass. Leave the light behind. Strike two places at once.",
+  "revisions": [
+    {
+      "rev": 1,
+      "at": "2026-12-21T13:08:22.046Z",
+      "note": "Initial release"
+    },
+    {
+      "rev": 2,
+      "at": "2026-12-21T14:43:35.120Z",
+      "note": "Gameplay depth & difficulty progression",
+      "buildId": "7a7a90d5d9",
+      "verified": true
+    }
+  ]
+}

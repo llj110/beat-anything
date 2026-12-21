@@ -1,0 +1,29 @@
+{
+  "id": "sumi-ukiyo",
+  "name": "Modern Sumi-e & Vermilion Seal",
+  "nameZh": "现代水墨与朱印美学",
+  "renderer": "2D Canvas procedural rice-paper texture + ink brushstroke physics + vermilion seal stamps",
+  "palette": {
+    "paper": "#EFE7D6",
+    "paperWarm": "#E4D7BE",
+    "inkDeep": "#151412",
+    "inkWash": "#4E4A42",
+    "vermilion": "#C92A2A",
+    "goldLeaf": "#C89B3C",
+    "mist": "#D8CEB8"
+  },
+  "typography": "'Songti SC', 'Noto Serif SC', 'Georgia', serif (calligraphic elegance, minimal vermilion stamp seals)",
+  "artRules": [
+    "Warm textured rice-paper canvas (light theme — completely distinct from dark neon games!) with subtle ink-wash mountain silhouettes and drifting ink-petal leaves.",
+    "Bold sumi-e ink warriors & dynamic brush-tapered sword arcs; every hit triggers a crisp 55ms hitstop freeze-frame, flying sumi ink droplets, and a fleeting vermilion seal stamp (斬 / 破 / 雷).",
+    "On the Drop, invert dramatically into Storm Ink Eclipse (deep charcoal sky, blazing gold-vermilion thunder brushstrokes) before returning to mist.",
+    "Diegetic UI: ink brush stroke health marks & subtle vermilion seal combo counter — ZERO modern sci-fi HUD boxes."
+  ],
+  "forbidden": [
+    "No cyberpunk cyan/pink neon colors",
+    "No floating sci-fi pill buttons over the art",
+    "No converging QTE circles"
+  ],
+  "summary": "Textured rice-paper ink wash & vermilion seal",
+  "summaryZh": "宣纸水墨飞白与朱红印章"
+}

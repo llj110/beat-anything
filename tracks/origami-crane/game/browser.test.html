@@ -1,0 +1,94 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Senbazuru · Browser checks</title>
+<link rel="icon" href="data:,">
+<style>
+body{margin:1rem;background:#eee6d3;font:16px Georgia} iframe{border:0;display:block;transform-origin:top left;margin-top:1rem}
+output{display:block;margin:.6rem 0}
+</style>
+<button id="test">Run checks</button>
+<button id="title">Title</button>
+<button id="mobile">Portrait</button>
+<button id="verse">Mist</button>
+<button id="drop">Eclipse</button>
+<button id="dawn">Dawn</button>
+<button id="noText">Hide text</button>
+<output>Loading…</output>
+<iframe width="1280" height="720" src="index.html?auto=1" title="Game"></iframe>
+<script type="module">
+const frame=document.querySelector('iframe'),w=frame.contentWindow,report=document.querySelector('output');
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const button=(id,handler)=>document.getElementById(id).onclick=handler;
+const click=sel=>w.document.querySelector(sel).click();
+const assert=(v,msg)=>{if(!v)throw Error(msg)};
+const errors=[];
+w.addEventListener('error',e=>errors.push(e.message));
+for(let i=0;i<100&&!w.__BA_GAME__;i++)await wait(100);
+const api=w.__BA_GAME__,state=api.getState;
+report.textContent=state().state;
+button('mobile',()=>{frame.width=390;frame.height=844;frame.style.transform='scale(.78)'});
+button('title',()=>location.reload());
+button('noText',()=>api.setNoText(!w.document.body.classList.contains('ba-notext')));
+for(const [label,t] of [['verse',3.5],['drop',49],['dawn',69.3]]){
+  button(label,async()=>{api.setAutoPlay(true);await api.start(t)});
+}
+button('test',async()=>{
+  const passed=[];
+  const key=(code,type='keydown')=>w.dispatchEvent(new w.KeyboardEvent(type,{code,bubbles:true,cancelable:true}));
+  const pass=label=>{passed.push(label);report.textContent=passed.join(' · ')};
+  try{
+    for(const level of ['master','overclock','standard']){
+      click('[data-diff='+level+']');
+      assert(state().difficulty===level,'Difficulty '+level);
+    }
+    pass('Three tiers');
+    click('#ba-start-btn');
+    await wait(380);
+    assert(state().state==='playing'&&state().songTime>0,'Start');
+    key('Escape');const at=state().songTime;
+    await wait(130);
+    assert(state().state==='paused'&&state().songTime===at,'Pause');
+    key('KeyP');await wait(230);
+    assert(state().songTime>at,'Resume');
+    pass('Transport');
+    api.seek(36.25);
+    await wait(2550);
+    assert(state().riskMultiplier===8&&state().health===100,'Golden gust');
+    pass('×8');
+    api.setNoText(true);
+    await wait(150);
+    assert([...w.document.querySelectorAll('.ba-text-hud')].every(el=>w.getComputedStyle(el).opacity==='0'),'No text');
+    api.setNoText(false);
+    pass('No text');
+    await api.restart();
+    api.setAutoPlay(false);
+    api.seek(37.886);
+    await wait(2460);
+    assert(state().misses>0,'Idle drop');
+    pass('Idle damage '+state().health+' HP');
+    api.seek(1.4);
+    const startY=state().y;
+    key('KeyW');
+    assert(state().y<startY,'Flap');
+    key('KeyS');
+    assert(state().folded,'Fold');
+    await wait(490);
+    key('ShiftLeft');
+    assert(state().returning,'Gust');
+    key('KeyS','keyup');
+    pass('Keyboard');
+    key('KeyR');
+    await wait(190);
+    assert(state().songTime<.5&&state().health===100,'R restart');
+    api.setAutoPlay(true);
+    await api.restart();
+    assert(!state().misses&&state().health===100&&state().songTime<.2,'Restart');
+    api.seek(74.1);
+    await wait(2800);
+    assert(state().state==='finished'&&!w.document.querySelector('#panel').hidden,'Finish');
+    pass('Results');
+    assert(!errors.length,errors.join(' / '));
+    pass('PASS');
+  }catch(e){report.textContent+=' · FAIL '+e.message+' '+JSON.stringify(state())}
+});
+</script>

@@ -1,0 +1,15 @@
+{
+  "aesthetics": 9,
+  "originality": 8,
+  "mechanicDepth": 8,
+  "noTextClarity": 6,
+  "dropSpectacle": 8,
+  "verdict": "revise",
+  "summary": "The title’s beveled gold lettering and the brass teeth around the Lich give the crypt a strong visual identity. The rotating opening gives familiar beat-by-beat dungeon combat a clever twist. Detouring for a coin to build the multiplier costs turns on the way to the next exposed tooth. The drop brings the wall gears to life and adds real pressure with a sawtooth trap and overlapping enemy moves. In the text-free frame, I can pick out the teal knight and count the tiles, but the bright line crossing the sword looks like my own attack. I can’t tell which square I’ll land on or where the danger starts. The beat markers also get lost against the lit gears.",
+  "summaryZh": "标题金字的立体切面与巫妖周身的黄铜钟齿相互呼应，让地宫很有辨识度。每次击破钟齿，缺口就转过四分之一圈，给熟悉的逐拍地牢战斗添了新意。绕路捡金币能叠倍率，却要多花几拍才能赶到下一个缺口。进入高潮后，两侧齿轮亮起，锯齿陷阱和敌人的进攻同时封路，压迫感明显增强。无文字画面里，我一眼能认出青绿色骑士和棋盘，但穿过剑尖的亮线很像自己挥出的剑光。我看不清自己会落在哪一格，也分不清危险从哪一格开始。两侧发亮的齿轮还抢走了节拍标记的注意力。",
+  "critiques": [
+    "Anchor a short teal footprint to the knight’s destination tile throughout the hop. Keep the crimson warning corners visible around it so a dangerous landing reads even when the sprite straddles two tiles.",
+    "Give the phantom’s three-tile charge a visible origin. Run crimson chevrons from the lance tip through all three threatened cells during windup, then flash the white core only on impact. Leave the gold sawteeth exclusive to floor traps.",
+    "Widen the two inward-facing beat markers and give them dark outlines. On contact, flash the bottom heart and the knight’s footprint together so the player can catch the beat while watching the board."
+  ]
+}

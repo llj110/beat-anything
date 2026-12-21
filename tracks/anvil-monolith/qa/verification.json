@@ -1,0 +1,178 @@
+{
+  "trackId": "anvil-monolith",
+  "buildId": "ea0ccd1579",
+  "version": "2.0.0",
+  "stylePack": "obsidian-monolith",
+  "title": "ANVIL MONOLITH",
+  "verifiedAt": "2026-12-21T13:38:54.955Z",
+  "allPassed": true,
+  "gates": {
+    "blueprint": {
+      "pass": true,
+      "stylePack": "obsidian-monolith",
+      "genre": "Rhythm rail racer and momentum-driven forge",
+      "hasAllFields": true
+    },
+    "sync": {
+      "pass": true,
+      "noteCount": 233,
+      "hyperNoteCount": 248,
+      "syncRate": 100,
+      "meanErrorMs": 0
+    },
+    "groundTruth": {
+      "pass": true,
+      "realSyncRate": 100,
+      "counterfactualSyncRate": 0,
+      "deltaPct": 100
+    },
+    "controls": {
+      "pass": true,
+      "consoleErrors": [],
+      "startedState": "playing",
+      "pausedState": "paused",
+      "resumedState": "playing",
+      "restartedTime": 0.1787,
+      "autoPlayHits": 2
+    },
+    "antiDominance": {
+      "pass": true,
+      "idleDurationSec": 3,
+      "idleMisses": 2,
+      "idleHits": 0,
+      "idleHealth": 76,
+      "autoPlayHits": 2,
+      "verdict": "non-degenerate"
+    },
+    "visuals": {
+      "pass": true,
+      "frameCount": 423,
+      "animationByteDiffRatio": 0.9941,
+      "verseToDropDiffRatio": 0.9941,
+      "noTextBytes": 1295558,
+      "previewGif": "qa/preview.gif",
+      "screenshots": [
+        "qa/shot-title.png",
+        "qa/shot-verse.png",
+        "qa/shot-drop.png",
+        "qa/shot-notext.png"
+      ]
+    },
+    "visualJudge": {
+      "pass": true,
+      "verdict": "approve",
+      "canvasMetrics": {
+        "meanLum": 0.119,
+        "contrastStd": 0.156,
+        "colorfulness": 0.33,
+        "litCoverage": 0.581
+      },
+      "verseToDropShift": 0.9941,
+      "vlmCritic": {
+        "aesthetics": 9,
+        "originality": 9,
+        "mechanicDepth": 8,
+        "noTextClarity": 6,
+        "dropSpectacle": 9,
+        "verdict": "approve",
+        "summary": "The distressed block lettering, chalk bevels and ember-lit basalt carry the title poster straight into play. Forging the track you ride is the standout idea. At the drop, the monolith splits just as the verse’s isolated ingots give way to a red wall, a broken span and a choice of exits. The blueprint gives that choice real stakes through bank angle, brace release and a charge you can lose. Both gameplay HUDs show ×1, so the payoff for saving charge remains unproven here. In the silent still, I can pick out the hammer and the road immediately. The black gap looks like paving, and the gold jaws could just as easily be a hazard as a target.",
+        "summaryZh": "磨损的粗黑体、骨白色锤刃和余烬映亮的玄武岩，让标题海报的质感一直延续到赛道上。最有新意的是亲手锻出脚下的路。副歌里巨碑裂开，主歌中零散的金锭换成了连在一起的红色齿墙、断桥和岔路。按设计，倾角、松盾时机和碰撞会清空的蓄能都让选路有了代价。两张带文字的游玩截图中倍率都停在 ×1，尚看不出攒到满能再爆发的收益。单看无字静帧，锤头和道路一眼就能认出，但黑色断口像一块深色路面，金色双瓣也很难判断该砸开还是躲开。",
+        "critiques": [
+          "Expose a broken cross-section along the near edge of the gap and show a few embers far below it. Keep the chalk outline continuous on the surviving right lip so the bypass reads at a glance.",
+          "Repeat the ingot’s downward strike chevron inside the gold cleft. The current upright triangle points the opposite way and makes the core look like another spike.",
+          "Echo the hammer’s three diagonal charge cuts beside the risk multiplier and light them in sync. The four pips under STREAK currently compete with the three cuts for attention."
+        ]
+      }
+    },
+    "mastery": {
+      "pass": true,
+      "deterministic": true,
+      "masteryGain": 82.82,
+      "policies": {
+        "random": {
+          "score": 55900,
+          "accuracy": 17.18,
+          "maxCombo": 10,
+          "counts": {
+            "PERFECT": 18,
+            "GREAT": 33,
+            "GOOD": 37,
+            "MISS": 47
+          },
+          "falsePresses": 397,
+          "totalNotes": 135,
+          "totalReward": -41.25
+        },
+        "reactive": {
+          "score": 95700,
+          "accuracy": 72.83,
+          "maxCombo": 135,
+          "counts": {
+            "PERFECT": 4,
+            "GREAT": 131,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 135,
+          "totalReward": 95.7
+        },
+        "qLearning": {
+          "score": 135000,
+          "accuracy": 100,
+          "maxCombo": 135,
+          "counts": {
+            "PERFECT": 135,
+            "GREAT": 0,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 135,
+          "totalReward": 135
+        },
+        "oracle": {
+          "score": 135000,
+          "accuracy": 100,
+          "maxCombo": 135,
+          "counts": {
+            "PERFECT": 135,
+            "GREAT": 0,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 135,
+          "totalReward": 135
+        }
+      },
+      "learningCurve": [
+        {
+          "episode": 0,
+          "accuracy": 0,
+          "score": 0
+        },
+        {
+          "episode": 2,
+          "accuracy": 100,
+          "score": 135000
+        },
+        {
+          "episode": 5,
+          "accuracy": 100,
+          "score": 135000
+        },
+        {
+          "episode": 10,
+          "accuracy": 100,
+          "score": 135000
+        },
+        {
+          "episode": 22,
+          "accuracy": 100,
+          "score": 135000
+        }
+      ]
+    }
+  }
+}

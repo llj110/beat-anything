@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0f0d14">
+<title>Clockwork Crypt — The Thirteenth Toll</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23f4d35e' d='M1 3h2v2h2v2h1V4h1V2h2v2h1v3h1V5h2V3h2v5h-2v5H3V8H1z'/%3E%3C/svg%3E">
+<style>
+  :root { --p: 3px; --amber:#ffb347; --gold:#f4d35e; --paper:#f7f3e9; --void:#0f0d14; --teal:#4ecdc4 }
+  * {box-sizing:border-box}
+  [hidden] {display:none!important}
+  body {margin:0;overflow:hidden;background:var(--void);color:var(--paper);font:bold 15px 'Courier New',ui-monospace,monospace;user-select:none;touch-action:none}
+  body.ba-notext .ba-text-hud { opacity: 0 !important; pointer-events: none !important; }
+  button,a {border:none;cursor:pointer;font:inherit;text-decoration:none;color:inherit;background:none;display:inline-flex;align-items:center;justify-content:center;gap:.65em;padding:0;touch-action:manipulation; -webkit-tap-highlight-color:transparent}
+  :focus-visible {outline:2px dashed var(--teal);outline-offset:5px}
+  button:hover,a:hover {color:white;filter:brightness(1.2)}
+  button:active {translate:0 2px}
+  button:disabled {cursor:wait}
+  canvas {position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);image-rendering:pixelated}
+  #world {z-index:-2}
+  #wordmark {width:calc(256 * var(--p));height:calc(90 * var(--p));margin-top:calc(-23 * var(--p));pointer-events:none}
+  svg {width:1.2em;height:1.2em;fill:currentColor;shape-rendering:crispEdges}
+  nav {position:fixed;inset:max(12px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) auto max(18px,env(safe-area-inset-left));display:flex;align-items:center;gap:10px;color:#efd8b4;font-size:clamp(13px,calc(var(--p) * 5),18px);text-shadow:0 2px #0c0812}
+  nav a,nav button {min-height:38px;min-width:36px}
+  nav a {margin-right:auto}
+  nav svg {color:var(--amber)}
+  #auto i {display:inline-block;background:#241828;border:2px solid #916749;width:2em;height:1.05em;position:relative}
+  #auto i:after {content:'';position:absolute;inset:2px auto 2px 2px;width:.65em;background:#b59170}
+  #auto[aria-pressed=true] i {border-color:#e9bb53;background:#704121}
+  #auto[aria-pressed=true] i:after {left:auto;right:2px;background:var(--gold)}
+  #intro,#panel {position:fixed;inset:0;pointer-events:none}
+  #intro button,#panel button {pointer-events:auto}
+  #subtitle,.center {position:absolute;left:50%;transform:translate(-50%,-50%);white-space:nowrap}
+  #subtitle {top:calc(50% + 18.5 * var(--p));margin:0;color:#fff0ba;font-size:calc(6.9 * var(--p));letter-spacing:calc(1.9 * var(--p));text-indent:calc(1.9 * var(--p));text-shadow:0 2px #160b19,0 0 6px #1b0d20,0 0 10px #17091c}
+  .primary {position:relative;isolation:isolate;background:#140d15;color:#321614;min-width:calc(94 * var(--p));height:calc(21 * var(--p));font-size:calc(7.3 * var(--p));letter-spacing:.11em;text-transform:uppercase;padding:0 1.4em;font-weight:900;box-shadow:0 calc(var(--p)*1.5) #110b16;clip-path:polygon(0 15%,4% 15%,4% 0,96% 0,96% 15%,100% 15%,100% 85%,96% 85%,96% 100%,4% 100%,4% 85%,0 85%)}
+  .primary:before,.primary:after {content:'';position:absolute;z-index:-1;inset:var(--p);background:linear-gradient(#fff3a4 0 9%,#ffcf62 9% 48%,#ffb449 48% 83%,#c36223 83%);clip-path:inherit}
+  .primary:after {inset:calc(var(--p)*2);border:1px solid #9e4b22;background:none}
+  .primary:hover {color:#391418;filter:brightness(1.13)}
+  .primary svg {width:.8em;height:.8em}
+  #difficulty {top:calc(50% + 65 * var(--p));display:flex;gap:calc(2 * var(--p));font-size:clamp(10px,calc(4.8 * var(--p)),17px);letter-spacing:.03em}
+  #difficulty button {color:#ddbb9c;padding:.48em .8em;background:#140e1eed;box-shadow:inset 0 -2px #583442,inset 0 2px #533546}
+  #difficulty button[aria-pressed=true] {color:#ffde80;background:#422331;box-shadow:inset 0 -2px #cf7b37,inset 0 2px #ffcf6b}
+  #difficulty small {font-size:.9em;color:#cc9e7b}
+  #difficulty [aria-pressed=true] small {color:var(--gold)}
+  #best {color:#ffe09a;font-size:max(11px,calc(4.8 * var(--p)));text-shadow:0 2px #110b16}
+  #foot {display:flex;align-items:center;gap:1em}
+  #foot .help {font-size:max(11px,calc(4.8 * var(--p)))}
+  #actions {top:calc(50% + var(--p) * 90);display:flex;flex-direction:column;gap:calc(var(--p) * 3);align-items:center}
+  .help {color:#efd6b4;font-size:max(13px,calc(var(--p) * 5.3));letter-spacing:.04em;text-shadow:0 2px #16101f;padding:calc(var(--p) * 2) .6em}
+  .help svg {color:#f1b65f}
+  #count {top:calc(50% - var(--p)*106);margin-left:calc(var(--p) * 24);font-size:calc(6.3 * var(--p));color:#ffe298}
+  #points {position:absolute;left:calc(100% + 4 * var(--p));color:#f0d2a3;font-size:.88em;top:.1em}
+  @media (max-width:650px) {#points {display:none}}
+  #count b {color:var(--amber);margin-left:.75em}
+  #panel {background:#0c0815b8;display:grid;place-items:center;pointer-events:auto}
+  article {position:relative;background:#1b1424;border:2px solid #c08344;box-shadow:0 0 0 4px #100c18, inset 0 0 0 4px #291e30, 0 12px 40px #0c0815;max-width:min(92vw,530px);max-height:90dvh;overflow:auto;text-align:center;padding:clamp(18px,4vmin,36px);touch-action:pan-y}
+  h2 {margin:0 0 16px;color:#ffca60;letter-spacing:.07em;text-transform:uppercase;font-size:clamp(22px,4vmin,32px)}
+  p {font-size:clamp(14px,2vmin,17px);line-height:1.45;margin:12px 0;color:#e3d4d7}
+  #instructions {text-align:left}
+  strong {color:#69d6c8}
+  .danger {color:#ff7981}
+  .brass {color:#ffd276}
+  .strike {color:#fff4cf}
+  article .primary {margin-top:14px;--p:clamp(2px, .37vmin, 3px)}
+  #report {white-space:pre-line}
+  #results {display:grid;grid-template-columns:1fr auto;gap:.45em 2em;text-align:left;color:#efd6b4}
+  #results b {text-align:right;color:#ffcf6b}
+  #results b:first-of-type {color:#70eadb}
+  #title-return {display:flex;margin:8px auto 0}
+  #pad button:last-child {grid-column:3;grid-row:1;color:var(--teal);border-color:#327775}
+  #pad {position:fixed;bottom:max(3vh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:none;grid-template-columns:repeat(3,50px);gap:5px}
+  #pad button {width:50px;height:48px;color:#ffc363;background:#241925;border:2px solid #845536}
+  #pad button:first-child {grid-column:2}
+  #pad button:nth-child(2){grid-column:1}
+  @media (max-aspect-ratio: 3/4) and (min-height:550px) {#pad {display:grid}}
+  @media (max-aspect-ratio: 3/4) {
+    #difficulty {top:calc(50% + var(--p) * 59 + 23px)}
+    #difficulty button {flex-direction:column;gap:2px;min-width:26vw}
+    #actions {top:calc(50% + var(--p) * 59 + 105px);gap:8px}
+    #actions .primary {--p:clamp(2.1px,.62vw,3px)}
+    #actions .help {font-size:15px}
+    #subtitle {font-size:calc(7.3 * var(--p))}
+    #count {font-size:max(12px,calc(var(--p) * 6.3))}
+  }
+  @media (max-width:650px), (max-height:490px) {
+    nav {inset:5px 10px auto;gap:5px}
+    body.play nav span {display:none}
+    .help {font-size:max(12px,calc(var(--p)*6))}
+  }
+  @media (max-height:490px) {
+    #difficulty {top:calc(50% + 61 * var(--p) + 8px)}
+    #difficulty button {padding:.35em .5em}
+    #actions {top:calc(50% + 78 * var(--p) + 16px);gap:0}
+    #foot .help {padding:2px}
+  }
+</style>
+</head>
+<body>
+<canvas id="world" aria-label="Clockwork Crypt"></canvas>
+<nav>
+  <a href="/beathub/" aria-label="Back to BeatHub"><svg viewBox="0 0 14 12"><path d="M0 5h2V3h2V1h2v3H4v1h10v2H4v1h2v3H4V9H2V7H0z"/></svg><span class="ba-text-hud">BeatHub</span></a>
+  <button id="auto" aria-label="Auto-play" aria-pressed="false"><span class="ba-text-hud">Auto-Play</span><i></i></button>
+  <button id="pause" aria-label="Pause" title="Pause (P)" hidden><svg viewBox="0 0 12 12"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg></button>
+  <button id="restart" aria-label="Restart" title="Restart (R)" hidden><svg viewBox="0 0 14 14"><path d="M1 1h2v2h2V2h6v2h2v7h-2v2H4v-2H2V9h2v1h1v1h5v-1h1V5h-1V4H6v1H5v1h2v1H1z"/></svg></button>
+</nav>
+<div id="count" class="center ba-text-hud" hidden><span>00</span><b id="stake">×1</b><span id="points">000000</span></div>
+<section id="intro">
+  <canvas id="wordmark" width="256" height="90" class="ba-text-hud" role="img" aria-label="Clockwork Crypt"></canvas>
+  <h1 id="subtitle" class="ba-text-hud">THE THIRTEENTH TOLL</h1>
+  <div class="center ba-text-hud" id="difficulty" role="group" aria-label="Difficulty">
+    <button data-diff="standard" aria-pressed="true">STANDARD <small>1.0×</small></button>
+    <button data-diff="master" aria-pressed="false">MASTER <small>1.5×</small></button>
+    <button data-diff="overclock" aria-pressed="false">OVERCLOCK <small>2.0×</small></button>
+  </div>
+  <div class="center" id="actions">
+    <button id="ba-start-btn" class="primary" title="Start (Space)" disabled><svg viewBox="0 0 9 9"><path d="M1 0h2v1h2v1h2v1h1v1h1v1H8v1H7v1H5v1H3v1H1z"/></svg><span class="ba-text-hud">Enter Crypt</span></button>
+    <div id="foot"><span class="ba-text-hud" id="best"></span>
+    <button class="help" id="help"><svg viewBox="0 0 16 12"><path d="M0 1h2V0h5v1h2V0h5v1h2v10H9v1H7v-1H0zm2 1v7h4v1h1V3H6V2zm12 0h-4v1H9v7h1V9h4z" fill-rule="evenodd"/></svg><span class="ba-text-hud">How to play</span></button></div>
+  </div>
+</section>
+<div id="pad" hidden>
+  <button aria-label="Up" data-d="-9"><svg viewBox="0 0 12 12"><path d="M1 8h10V6H9V4H7V2H5v2H3v2H1z"/></svg></button>
+  <button aria-label="Left" data-d="-1"><svg viewBox="0 0 12 12" style="transform:rotate(-90deg)"><path d="M1 8h10V6H9V4H7V2H5v2H3v2H1z"/></svg></button>
+  <button aria-label="Down" data-d="9"><svg viewBox="0 0 12 12" style="transform:rotate(180deg)"><path d="M1 8h10V6H9V4H7V2H5v2H3v2H1z"/></svg></button>
+  <button aria-label="Right" data-d="1"><svg viewBox="0 0 12 12" style="transform:rotate(90deg)"><path d="M1 8h10V6H9V4H7V2H5v2H3v2H1z"/></svg></button>
+  <button aria-label="Phase-lunge" data-d="2"><svg viewBox="0 0 14 12"><path d="M0 1h3l5 5-5 5H0l5-5zm6 0h3l5 5-5 5H6l5-5z"/></svg></button>
+</div>
+<div id="panel" hidden>
+  <article role="dialog" aria-modal="true" aria-labelledby="heading">
+    <h2 class="ba-text-hud" id="heading"></h2>
+    <div class="ba-text-hud" id="instructions">
+      <p>Tap <strong>W A S D</strong> or an <strong>arrow key</strong> when the <strong class="brass">brass points</strong> reach the <strong class="strike">ivory ticks</strong> beside the lower heart. Move one tile per beat. On a touchscreen, tap toward your destination.</p>
+      <p><strong>Space</strong> vaults two tiles in the direction of your last step or bump. Jump sawteeth or pierce enemies. The teal diamond refills in four beats. On touch, tap your knight.</p>
+      <p>Strike the <strong>teal opening</strong> clockwise to break twelve teeth. Hit the exposed heart from beat 113. Dodge crimson rails and the sweeping clock hand.</p>
+      <p>Bump a <strong class="danger">bomb beetle</strong>, then leave its cross by the next beat. Blast guards and brass teeth together. Flank gold shields or lure them onto orange sawteeth.</p>
+      <p>Traps and elites drop relics. A sword cuts three tiles wide for eight beats. Coins double your stake to 4× and a crown can reach 8×. A wound or missed turn resets it.</p>
+      <p><strong>Space</strong> starts · <strong>P / Esc</strong> pauses · <strong>R</strong> restarts</p>
+    </div>
+    <p class="ba-text-hud" id="report"></p>
+    <div id="results" class="ba-text-hud" hidden>
+      <span>Rank</span><b id="rank"></b><span>Peak Multiplier</span><b id="peak"></b>
+      <span>Trap Kills</span><b id="traps"></b><span>Bomb Chains</span><b id="chains"></b>
+      <span>Teeth Broken</span><b id="teeth"></b>
+    </div>
+    <button id="continue" class="primary"><span class="ba-text-hud"></span></button>
+    <button id="title-return" class="help ba-text-hud" hidden>Change difficulty</button>
+  </article>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

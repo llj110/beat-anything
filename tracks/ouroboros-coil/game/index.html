@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0b1e33">
+<title>Ouroboros · The Missing Line</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b1e33'/%3E%3Cpath d='M8 9a11 11 0 1 1-3 8M4 5l2 8 7-4' stroke='white' stroke-width='3' fill='none'/%3E%3Cpath d='M12 16l4-4 4 4-4 4' fill='%23ff564a'/%3E%3C/svg%3E">
+<style>
+:root{--paper:#0b1e33;--ink:#f2f7fc;--line:#6586a3;--faint:#395a79;--brass:#f4c152;--muted:#9fbad1;--cyan:#4ae3ff;--pad:clamp(16px,3.7vw,78px);--mono:'IBM Plex Mono','SF Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:500 clamp(11px,.96vw,16px) var(--mono);color:var(--ink);overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+body.ba-notext .ba-text-hud { opacity: 0 !important; pointer-events: none !important; }
+[hidden]{display:none!important}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#drawing{touch-action:none;pointer-events:auto}
+#mechanism{display:none}
+body.play #mechanism{display:block}
+a,button{color:inherit;font:inherit;background:none;border:0;cursor:pointer;padding:0;text-decoration:none;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:2px dashed var(--cyan);outline-offset:4px}
+button:hover,a:hover{color:var(--brass)}
+button:disabled{cursor:default}
+svg{display:block;width:1.55em;height:1.55em;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linejoin:round;stroke-linecap:round}
+header,footer{position:absolute;display:flex;align-items:center;justify-content:space-between;left:var(--pad);right:var(--pad);letter-spacing:.07em}
+header{z-index:2;top:clamp(19px,4.4vh,55px);height:34px}
+header button,header a,.group,.metadata,.legend,.hint,.heading,.keys{display:flex;align-items:center;gap:.85em}
+header a,header button{height:40px;letter-spacing:.075em;font-weight:600}
+header a svg{width:1.8em}
+#auto{gap:.75em;margin-right:.6em}
+.toggle{display:flex;width:2.6em;height:1.26em;border:1px solid var(--line);padding:2px;align-items:stretch}
+.toggle:before{content:"";width:44%;background:var(--muted)}
+#auto[aria-pressed=true] .toggle{border-color:var(--brass);justify-content:end}
+#auto[aria-pressed=true] .toggle:before{background:var(--brass)}
+.tool{width:2.4em;justify-content:center}
+.sep{width:1px;height:1.4em;background:var(--faint)}
+#cover{position:absolute;left:8.15vw;top:48.6%;transform:translateY(-50%);width:min(40vw,72vh,800px);container-type:inline-size}
+.metadata{font-size:clamp(10px,2.42cqw,18px);letter-spacing:.085em;gap:1.1em;color:var(--muted);margin-bottom:5.2cqw}
+.metadata b{display:block;width:.28em;height:.28em;background:var(--line);transform:rotate(45deg)}
+.metadata svg{color:var(--brass);width:2em;height:1.45em}
+h1,h2,p{margin:0}
+h1 svg{height:auto;width:100%;stroke:none;fill:var(--ink)}
+.subtitle{display:flex;align-items:center;justify-content:space-between;margin:2.6cqw 0 5.6cqw;color:var(--brass);font-size:4.5cqw;font-weight:600;letter-spacing:.28em;white-space:nowrap}
+.subtitle:before,.subtitle:after{content:"";background:currentColor;height:1px;width:15%}
+.instructions{font-size:clamp(12px,2.94cqw,23px);line-height:1.72;color:#c5d9ea;letter-spacing:-.025em}
+.instructions strong{color:var(--ink);font-weight:600}
+#settings{margin-top:7.3cqw}
+.heading{justify-content:space-between;margin-bottom:2.25cqw;font-size:clamp(10px,2.33cqw,18px);letter-spacing:.12em}
+.heading span:last-child{color:var(--muted);letter-spacing:.04em}
+#tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:1.65cqw}
+#tiers button{position:relative;min-height:46px;height:12.4cqw;border:1px solid var(--line);display:grid;align-content:center;justify-items:center;gap:1cqw;font-weight:600;letter-spacing:.055em;font-size:clamp(10px,2.55cqw,20px);background:#0b1e3375}
+#tiers button span+span{font-size:.9em;font-weight:400;color:var(--muted)}
+#tiers button[aria-pressed=true]{color:var(--brass);border-color:var(--brass);background:#f4c1520c}
+#tiers button[aria-pressed=true] span{color:inherit}
+#tiers button[aria-pressed=true]:after{content:"";position:absolute;left:0;top:0;border:1cqw solid transparent;border-top-color:currentColor;border-left-color:currentColor}
+#tiers button:hover{border-color:var(--brass)}
+.primary{display:flex;justify-content:center;align-items:center;gap:1em;color:#10243a;background:var(--brass);width:100%;height:11.4cqw;min-height:45px;margin-top:3.5cqw;font-size:clamp(13px,3cqw,23px);font-weight:800;letter-spacing:.13em;position:relative;transition:background .15s}
+.primary:hover{color:var(--paper);background:#ffda81}
+.primary svg{width:1.05em;height:1.05em;fill:currentColor;stroke:none}
+.primary kbd{position:absolute;right:1.5em;font-size:.73em;border-color:#956f25}
+.primary:before{content:"";position:absolute;left:.55em;top:.55em;bottom:.55em;width:1.4em;background:repeating-linear-gradient(-55deg,transparent 0 3px,#83621d70 3px 4px)}
+footer{bottom:clamp(18px,4.5vh,58px);min-height:35px;font-size:clamp(10px,.92vw,16px);color:var(--muted)}
+.legend{gap:2.25em}
+.hint{letter-spacing:.05em}
+.keys{gap:.3em;color:var(--ink)}
+#snap-hint.active,#snap-hint.active kbd{color:var(--brass);border-color:var(--brass)}
+#snap-hint.timed kbd,#actions #snap.timed{background:var(--brass);color:var(--paper)}
+#coil-hint.active,#coil-hint.active kbd,#actions #skill:not(:disabled){color:var(--brass);border-color:var(--brass)}
+@media(max-width:430px){
+ #readout{font-size:10px;letter-spacing:0}
+ #readout b{font-size:1.05em}
+}
+kbd{font:inherit;font-size:.95em;line-height:1;letter-spacing:.05em;display:inline-grid;place-items:center;min-width:2em;height:2em;padding:0 .48em;border:1px solid var(--line);border-radius:2px}
+#credit{display:flex;align-items:center;gap:1em;letter-spacing:.06em}
+#credit svg{width:1.25em}
+#credit span{color:#cee0ef}
+#credit i{font-style:normal;color:var(--line)}
+#note{position:absolute;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;font-size:clamp(10px,1vw,16px);color:var(--brass);background:var(--paper);padding:3px 6px;border:1px solid var(--brass)}
+#readout{position:absolute;left:50%;width:var(--board);transform:translateX(-50%);top:var(--top);display:flex;justify-content:space-between;align-items:center;letter-spacing:.08em;pointer-events:none}
+#readout b{font-size:1.22em}
+#readout span{color:var(--muted)}
+#readout strong{color:var(--brass)}
+#shade{position:absolute;inset:0;display:grid;place-items:center;background:#07192dc9}
+#plate{width:min(490px,87vw,76vh);padding:clamp(20px,4.5vh,52px);border:1px solid var(--line);outline:1px solid var(--faint);outline-offset:5px;background:#0d243c;position:relative}
+#stamp{font-size:1em;letter-spacing:.14em;color:var(--brass)}
+h2{font-size:clamp(20px,min(6vw,4.6vh),45px);margin:.4em 0 .7em;letter-spacing:-.05em}
+#report{font-size:clamp(11px,min(2.8vw,1.76vh),16px);line-height:1.65;color:#c7daeb}
+#report div{display:flex;justify-content:space-between;border-top:1px solid var(--faint);padding:.3em 0}
+#report b{color:var(--ink)}
+#plate .primary{font-size:1.1em;height:6vh;margin-top:3vh}
+#home{width:100%;margin-top:2.3vh;letter-spacing:.09em}
+#touch{display:none}
+@media(pointer:coarse),(max-width:760px){
+ #credit{display:none}
+ body.play #touch{display:flex;justify-content:space-between;align-items:center;position:absolute;left:6vw;right:6vw;bottom:5vh}
+ body.play footer{display:none}
+ #pad{display:grid;grid-template-columns:repeat(3,clamp(38px,12vw,54px));grid-template-rows:repeat(3,clamp(38px,12vw,54px))}
+ #touch button{border:1px solid var(--line);font-size:17px;background:#0b1e33b0}
+ #touch button:active{background:var(--faint)}
+ #pad button{display:grid;place-items:center}
+ #pad button svg{width:1.15em;height:1.15em}
+ #pad button:nth-child(1){grid-area:1/2}
+ #pad button:nth-child(2){grid-area:2/1}
+ #pad button:nth-child(3){grid-area:2/3}
+ #pad button:nth-child(4){grid-area:3/2}
+ #actions{display:grid;gap:10px}
+ #actions button{min-height:46px;padding:0 .75em;font-size:12px;letter-spacing:.1em;display:flex;align-items:center;justify-content:center;gap:.6em}
+ .ba-notext #actions span{display:none}
+ .ba-notext #actions button{min-width:64px}
+ #actions button:first-child{color:var(--brass);border-color:var(--brass)}
+ #actions button:last-child:disabled{color:var(--line)}
+}
+@media(max-aspect-ratio: 9/10){
+ #cover{top:auto;bottom:10.8vh;left:50%;transform:translateX(-50%);width:min(82vw,55vh);text-align:center}
+ .metadata{display:none}
+ .subtitle{margin:1.6cqw 0 3cqw}
+ .instructions{line-height:1.45;font-size:clamp(10px,3.25cqw,16px)}
+ #settings{margin-top:4.6cqw}
+ footer{justify-content:center}
+ .legend{gap:2.6vw}
+ .hint{gap:1.1vw;font-size:clamp(9px,2.5vw,13px)}
+ .keys{gap:.2em}
+ .hint kbd{min-width:1.55em;padding:0 .3em}
+ #credit{display:none}
+ header,footer{left:6vw;right:6vw}
+ header{top:3vh}
+ footer{bottom:3.4vh}
+ .group{gap:.45em}
+}
+@media(max-height:560px) and (orientation:landscape){
+ header{top:2vh}
+ #cover{width:min(41vw,74vh);top:50%}
+ .metadata,.instructions,#credit{display:none}
+ header{height:25px}
+ .primary kbd{display:none}
+ #tiers button,.primary{min-height:30px}
+ footer{bottom:1.4vh}
+ #plate{width:min(500px,78vw);padding:14px 24px}
+ #report{font-size:10px;line-height:1.3}
+ #plate .primary{min-height:28px}
+ body.play #touch{left:2vw;right:2vw;bottom:9vh;pointer-events:none}
+ #touch button{pointer-events:auto}
+ #pad{grid-template-columns:repeat(3,34px);grid-template-rows:repeat(3,34px)}
+}
+</style>
+</head>
+<body>
+<canvas id="paper" aria-hidden="true"></canvas>
+<canvas id="drawing" aria-label="Ouroboros drafting sheet"></canvas>
+<canvas id="mechanism" aria-hidden="true"></canvas>
+<header>
+<a href="/beathub/" aria-label="Back to BeatHub"><svg viewBox="0 0 24 24"><path d="M22 12H2m7-7-7 7 7 7"/></svg><span class="ba-text-hud">BEATHUB</span></a>
+<div class="group">
+<button id="auto" aria-pressed="false" aria-label="Auto-Play"><span class="ba-text-hud">AUTO-PLAY</span><i class="toggle"></i></button>
+<i class="sep"></i>
+<button id="pause" class="tool" aria-label="Pause" title="Pause / Resume (P)"><svg viewBox="0 0 24 24"><path d="M7 4v16M17 4v16" stroke-width="3.5"/></svg></button>
+<button id="restart" class="tool" aria-label="Restart" title="Restart (R)"><svg viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 1 7M4 4v6h6" stroke-width="2"/></svg></button>
+</div>
+</header>
+<main id="cover" class="ba-text-hud">
+<div class="metadata ba-text-hud"><svg viewBox="0 0 32 20"><path d="M1 9v2m5-7v12m5-9v6m5-12v18m5-14v10m5-8v6m5-4v2" stroke-width="2.3"/></svg><span id="bpm"></span><b></b><span>B MINOR</span><b></b><span>01:16</span></div>
+<h1 class="ba-text-hud" aria-label="Ouroboros"><svg id="wordmark" viewBox="0 0 550 74" aria-hidden="true"></svg></h1>
+<div class="subtitle ba-text-hud">THE MISSING LINE</div>
+<p class="instructions ba-text-hud">Steer on the beat. Enclose the red faults.<br>Snap the missing line to seal the loop.</p>
+<section id="settings">
+<div class="heading ba-text-hud"><span>DIFFICULTY</span><span id="best"></span></div>
+<div id="tiers" role="group" aria-label="Difficulty">
+<button class="ba-text-hud" data-tier="standard"><span>STANDARD</span><span>1.0×</span></button>
+<button class="ba-text-hud" data-tier="master"><span>MASTER</span><span>1.5×</span></button>
+<button class="ba-text-hud" data-tier="overclock"><span>OVERCLOCK</span><span>2.0×</span></button>
+</div>
+<button id="ba-start-btn" class="primary ba-text-hud" disabled><svg viewBox="0 0 16 16"><path d="M2 1l12 7-12 7z"/></svg><span>START GAME</span><kbd>SPACE</kbd></button>
+</section>
+</main>
+<div id="readout" class="ba-text-hud" hidden><b id="score"></b><span id="section"></span><strong id="power"></strong></div>
+<div id="note" class="ba-text-hud" hidden></div>
+<footer>
+<div class="legend ba-text-hud">
+<div class="hint"><div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div> STEER</div>
+<div class="hint" id="snap-hint"><div class="keys"><kbd>SPACE</kbd></div> SNAP</div>
+<div class="hint" id="coil-hint"><div class="keys"><kbd>E</kbd></div> OVERCLOCK</div>
+</div>
+<div id="credit" class="ba-text-hud"><svg viewBox="0 0 22 22"><path d="M8 16V5l11-3v11M8 8l11-3"/><ellipse cx="5" cy="16.5" rx="3" ry="2.5"/><ellipse cx="16" cy="13.5" rx="3" ry="2.5"/></svg><span>OUROBOROS</span><i>/</i> KEVIN MACLEOD</div>
+</footer>
+<div id="touch">
+<div id="pad"><button data-dir="-32" aria-label="Up"><svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(0deg)"><path d="M12 21V3M4 11l8-8 8 8"/></svg></button><button data-dir="-1" aria-label="Left"><svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(-90deg)"><path d="M12 21V3M4 11l8-8 8 8"/></svg></button><button data-dir="1" aria-label="Right"><svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(90deg)"><path d="M12 21V3M4 11l8-8 8 8"/></svg></button><button data-dir="32" aria-label="Down"><svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(180deg)"><path d="M12 21V3M4 11l8-8 8 8"/></svg></button></div>
+<div id="actions">
+<button id="snap" aria-label="Snap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H3v16h5m8 0h5V4h-5M6 9l3 3-3 3m12-6-3 3 3 3"/></svg><span>SNAP</span></button>
+<button id="skill" aria-label="Overclock"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M5 3h5v18H3V5zm9 0h5l2 2v16h-7z"/></svg><span>OVERCLOCK</span></button>
+</div>
+</div>
+<section id="shade" hidden>
+<div id="plate" class="ba-text-hud">
+<div id="stamp" class="ba-text-hud"></div><h2 class="ba-text-hud" id="status"></h2>
+<div id="report" class="ba-text-hud"></div>
+<button id="again" class="primary ba-text-hud"></button>
+<button id="home" class="ba-text-hud">TITLE SHEET</button>
+</div>
+</section>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

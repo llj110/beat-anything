@@ -1,0 +1,242 @@
+{
+  "count": 8,
+  "packs": [
+    {
+      "id": "amber-noir-pixel",
+      "name": "Amber Noir Pixel Dungeon",
+      "nameZh": "琥珀微光复古像素",
+      "renderer": "2D Canvas crisp nearest-neighbor pixel art (imageSmoothingEnabled = false) + warm torchlight bloom",
+      "palette": {
+        "void": "#0F0D14",
+        "stoneDark": "#1E1A26",
+        "stoneLit": "#2C2638",
+        "tileBeatA": "#362E47",
+        "tileBeatB": "#251F33",
+        "torchAmber": "#FFB347",
+        "heroTeal": "#4ECDC4",
+        "enemyCrimson": "#E63946",
+        "gold": "#F4D35E",
+        "ink": "#F7F3E9"
+      },
+      "typography": "'Courier New', ui-monospace, monospace (crisp arcade pixel feel, restrained heart icons & coin counter)",
+      "artRules": [
+        "Crisp 2D pixel sprites (knight, skeleton guards, bouncing slimes, floating Clockwork Lich, flickering wall torches) drawn with intentional pixel-grid charm — never blurry scaled shapes.",
+        "Checkerboard dungeon floor tiles alternate warm amber/violet glow on EVERY librosa beat, giving unmistakable zero-text rhythmic pulse across the entire room.",
+        "Bottom minimalist heartbeat visualizer (two symmetrical beat bars converging toward a pulsing heart icon at the bottom center).",
+        "Snappy hop-interpolation between grid tiles, 2-frame white flash on hit, floating pixel damage numbers, and flickering radial torchlight."
+      ],
+      "forbidden": [
+        "No untextured 3D cubes",
+        "No generic BeatCore neon HUD",
+        "No off-theme fonts"
+      ],
+      "summary": "Torchlit pixel-art stone grid & amber glow",
+      "summaryZh": "火把石砖像素地宫与琥珀微光"
+    },
+    {
+      "id": "bauhaus-kinetic",
+      "name": "Bauhaus Kinetic Vector",
+      "nameZh": "包豪斯动态几何",
+      "renderer": "2D Canvas high-DPI vector with subtle grain & radial bloom",
+      "palette": {
+        "canvas": "#0E1016",
+        "surface": "#181B24",
+        "ink": "#F4F1EA",
+        "player": "#22E4D6",
+        "hazard": "#FF2E63",
+        "accent": "#F7C948",
+        "muted": "#5C6478"
+      },
+      "typography": "'Space Grotesk', 'Inter', system-ui, sans-serif (ultra-clean uppercase geometric, minimal numbers only)",
+      "artRules": [
+        "Strict 3-color hierarchy: deep matte charcoal canvas, crisp cyan player diamond, razor-sharp coral-crimson hazards.",
+        "Zero gradients on hazards — pure solid graphic silhouettes with crisp warning dashed lines 1-2 beats BEFORE activation.",
+        "Geometric particle bursts (tiny rotated squares/triangles) and 40ms micro-hitstop on close dashes.",
+        "Minimal diegetic UI: player health shown as segments/petals around the player avatar; ultra-subtle thin progress rule along bottom edge."
+      ],
+      "forbidden": [
+        "No rainbow 4-color neon highways",
+        "No glossy cyber pill HUD bars",
+        "No converging QTE circle prompts"
+      ],
+      "summary": "Matte charcoal vector geometry & sharp cuts",
+      "summaryZh": "哑光炭黑几何矢量与锐利切割"
+    },
+    {
+      "id": "blueprint-draft",
+      "name": "Cyanotype Architectural Blueprint",
+      "nameZh": "蓝晒工程图纸",
+      "renderer": "2D Canvas crisp architectural white-line drafting over deep Prussian cyanotype grid with subtle paper fibers",
+      "palette": {
+        "blueprintBg": "#0B1E33",
+        "gridLine": "#163554",
+        "draftInk": "#F2F7FC",
+        "redline": "#FF564A",
+        "brassGold": "#F4C152",
+        "cyanSignal": "#4AE3FF",
+        "muted": "#5A7D9E"
+      },
+      "typography": "'IBM Plex Mono', 'SF Mono', ui-monospace, monospace (technical drafting callouts, compass ticks, clean geometric numerals)",
+      "artRules": [
+        "Render the entire world like a living kinetic architectural blueprint: fine hairline measurement grids, compass arcs, registration crosshairs, and crisp 1.5px white ink drafting strokes.",
+        "Use vermilion redline ink strictly for hazards, overload zones, and collision telegraphs; use brass gold strictly for high-value multipliers, relays, and scored mechanical locks.",
+        "Include tactile drafting animation: dashed construction arcs draw in 1-2 beats early, snapping solid white/redline on the beat with subtle blueprint chalk-dust bursts.",
+        "Zero plastic neon glow or glossy UI pills — all UI looks stamped directly onto the drafting sheet corner."
+      ],
+      "forbidden": [
+        "No cyberpunk pink/cyan neon gradients",
+        "No untextured low-poly 3D cubes",
+        "No converging QTE circle clones"
+      ],
+      "summary": "Cyanotype white-ink architectural drafting",
+      "summaryZh": "蓝晒工程图纸与精密白线制图"
+    },
+    {
+      "id": "botanical-stained-glass",
+      "name": "Cathedral Stained Glass & Brass",
+      "nameZh": "彩绘玻璃与黄铜穹顶",
+      "renderer": "2D Canvas luminous stained-glass tessellations, dark leaded outlines, backlit jewel-tone gradients & floating dust motes",
+      "palette": {
+        "naveDark": "#091514",
+        "emeraldGlass": "#17594A",
+        "sapphireGlass": "#1D3E6E",
+        "rubyThreat": "#E03A4E",
+        "amberLight": "#F5B841",
+        "brassLead": "#CFA861",
+        "ivory": "#F8F2E4"
+      },
+      "typography": "'Cinzel', 'Georgia', 'Songti SC', serif (ornate engraved title, quiet widely-spaced numerals during play)",
+      "artRules": [
+        "Frame play inside a living cathedral rose-window or stained-glass atrium where dark leaded lines and antique brass filigree separate glowing jewel facets.",
+        "Use ruby-crimson glass shards and fractured lead cracks for threats; warm backlit amber-gold glass illumination for player mastery, chimes, and Drop cathedral light-shafts.",
+        "Animate subtle drifting dust motes and volumetric diagonal sunbeams that intensify dramatically on musical Drops.",
+        "Keep diegetic health as glowing leaded glass petals or stained lantern panes."
+      ],
+      "forbidden": [
+        "No generic sci-fi HUD overlays",
+        "No flat untextured neon blocks",
+        "No converging QTE circle prompts"
+      ],
+      "summary": "Leaded cathedral stained glass & antique brass",
+      "summaryZh": "教堂彩绘玻璃与复古黄铜花饰"
+    },
+    {
+      "id": "monument-silhouette",
+      "name": "Monument Sunset Silhouette",
+      "nameZh": "落日剪影诗意美学",
+      "renderer": "2D Canvas layered atmospheric parallax + flowing scarf ribbon physics + sun/moon glow",
+      "palette": {
+        "skyTop": "#1B1A3A",
+        "skyMid": "#6D3B5E",
+        "skyHorizon": "#F29C6B",
+        "sun": "#FFF1D0",
+        "farRidge": "#4B2E4E",
+        "midRidge": "#2D1D3B",
+        "foreground": "#120D1D",
+        "scarf": "#FF5C58",
+        "gold": "#FFD166",
+        "ink": "#FAF3E8"
+      },
+      "typography": "'Georgia', 'Songti SC', serif for poetic titles; ultra-light spaced sans-serif for subtle score",
+      "artRules": [
+        "5+ distinct atmospheric depth layers scrolling at true parallax speeds (sky stars, sun/moon disk, distant temple spires, mid dunes, crisp dark foreground slope).",
+        "Smooth Hermite/spline undulating desert dunes & floating ancient stone arches aligned strictly to librosa musical phrases.",
+        "Animated flowing verlet-chain crimson scarf trailing behind the silhouetted glider + drifting wind motes & golden dust puffs on beat landings.",
+        "Sky palette transitions organically across song sections (dusk -> amber sunset -> indigo twilight -> radiant aurora on Drop)."
+      ],
+      "forbidden": [
+        "No blocky untextured 3D characters",
+        "No bright neon HUD clutter",
+        "No rhythm-note highway or converging click rings"
+      ],
+      "summary": "Atmospheric dusk-to-aurora silhouette parallax",
+      "summaryZh": "暮色极光多层剪影视差"
+    },
+    {
+      "id": "obsidian-monolith",
+      "name": "Brutalist Obsidian & Molten Gold",
+      "nameZh": "黑曜石巨构与熔金",
+      "renderer": "2D Canvas high-contrast brutalist monoliths, razor rim-lighting, ember trails & tectonic camera weight",
+      "palette": {
+        "obsidian": "#08080A",
+        "basalt": "#16161C",
+        "boneChalk": "#ECE6DB",
+        "moltenGold": "#F0942E",
+        "crimsonCore": "#DF2935",
+        "ashMuted": "#595763"
+      },
+      "typography": "'Oswald', 'DIN Condensed', 'SF Pro Display', sans-serif (monumental tall condensed uppercase, razor-clean monospace counters)",
+      "artRules": [
+        "Heavy, visceral, high-contrast brutalist aesthetics: stark obsidian silhouettes carved with sharp bone-chalk highlights and glowing molten-gold fracture seams.",
+        "Every beat should feel physically weighty: tectonic micro-shake, sparks spraying off forged metal, crisp 50ms impact freeze-frames, and molten cracks splitting the monolith on Drops.",
+        "Strict 3-tone clarity: bone-chalk/molten-gold player & mastery cues vs jagged crimson-core threats.",
+        "Minimal diegetic instrumentation integrated into monolith notches and fracture gauges."
+      ],
+      "forbidden": [
+        "No pastel rainbow gradients",
+        "No generic 4-lane highway bars",
+        "No converging QTE circles"
+      ],
+      "summary": "Brutalist basalt monoliths & molten gold",
+      "summaryZh": "粗野黑曜石巨构与熔金裂纹"
+    },
+    {
+      "id": "risograph-pop",
+      "name": "Tactile Risograph Indie Zine",
+      "nameZh": "孔版印刷复古潮玩",
+      "renderer": "2D Canvas light warm paper stock with halftone dot shading, slight chromatic ink misregistration & snappy squash-and-stretch",
+      "palette": {
+        "paperStock": "#F5EFE2",
+        "paperShadow": "#E5DBC6",
+        "inkBlack": "#18181F",
+        "risoCobalt": "#1E4DD8",
+        "risoCoral": "#FF4858",
+        "risoMarigold": "#F5B427",
+        "risoMint": "#16A684"
+      },
+      "typography": "'Syne', 'Impact', 'Arial Black', 'PingFang SC', sans-serif (punchy bold print headlines, minimal comic rhythm stamps)",
+      "artRules": [
+        "LIGHT THEME on warm tactile Risograph print paper (#F5EFE2) with subtle paper grain and deliberate 1-2px ink offset shadows on major silhouettes.",
+        "Limit screen to 3 vibrant soy-ink spot colors (Cobalt Blue, Fluorescent Coral, Marigold Yellow) plus deep charcoal ink outlines.",
+        "Exaggerated, joyous squash-and-stretch physics, comic halftone bursts on beat hits, and bold page-flip/panel-shift visual escalations on Drops!",
+        "Keep HUD looking like tiny printed corner stamp marks and inked tally ticks."
+      ],
+      "forbidden": [
+        "No dark cyberpunk grid backgrounds",
+        "No blurry neon glow spam",
+        "No converging QTE ring clones"
+      ],
+      "summary": "Warm paper stock with three-ink halftone print",
+      "summaryZh": "暖纸底三色孔版网点印刷"
+    },
+    {
+      "id": "sumi-ukiyo",
+      "name": "Modern Sumi-e & Vermilion Seal",
+      "nameZh": "现代水墨与朱印美学",
+      "renderer": "2D Canvas procedural rice-paper texture + ink brushstroke physics + vermilion seal stamps",
+      "palette": {
+        "paper": "#EFE7D6",
+        "paperWarm": "#E4D7BE",
+        "inkDeep": "#151412",
+        "inkWash": "#4E4A42",
+        "vermilion": "#C92A2A",
+        "goldLeaf": "#C89B3C",
+        "mist": "#D8CEB8"
+      },
+      "typography": "'Songti SC', 'Noto Serif SC', 'Georgia', serif (calligraphic elegance, minimal vermilion stamp seals)",
+      "artRules": [
+        "Warm textured rice-paper canvas (light theme — completely distinct from dark neon games!) with subtle ink-wash mountain silhouettes and drifting ink-petal leaves.",
+        "Bold sumi-e ink warriors & dynamic brush-tapered sword arcs; every hit triggers a crisp 55ms hitstop freeze-frame, flying sumi ink droplets, and a fleeting vermilion seal stamp (斬 / 破 / 雷).",
+        "On the Drop, invert dramatically into Storm Ink Eclipse (deep charcoal sky, blazing gold-vermilion thunder brushstrokes) before returning to mist.",
+        "Diegetic UI: ink brush stroke health marks & subtle vermilion seal combo counter — ZERO modern sci-fi HUD boxes."
+      ],
+      "forbidden": [
+        "No cyberpunk cyan/pink neon colors",
+        "No floating sci-fi pill buttons over the art",
+        "No converging QTE circles"
+      ],
+      "summary": "Textured rice-paper ink wash & vermilion seal",
+      "summaryZh": "宣纸水墨飞白与朱红印章"
+    }
+  ]
+}

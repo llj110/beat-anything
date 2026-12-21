@@ -1,0 +1,178 @@
+{
+  "trackId": "laser-ricochet",
+  "buildId": "9d89ceb3fc",
+  "version": "2.0.0",
+  "stylePack": "bauhaus-kinetic",
+  "title": "Prism Carom",
+  "verifiedAt": "2026-12-21T14:06:47.394Z",
+  "allPassed": true,
+  "gates": {
+    "blueprint": {
+      "pass": true,
+      "stylePack": "bauhaus-kinetic",
+      "genre": "Orbital rhythm pinball & beam billiards",
+      "hasAllFields": true
+    },
+    "sync": {
+      "pass": true,
+      "noteCount": 205,
+      "hyperNoteCount": 264,
+      "syncRate": 100,
+      "meanErrorMs": 0
+    },
+    "groundTruth": {
+      "pass": true,
+      "realSyncRate": 100,
+      "counterfactualSyncRate": 0,
+      "deltaPct": 100
+    },
+    "controls": {
+      "pass": true,
+      "consoleErrors": [],
+      "startedState": "playing",
+      "pausedState": "paused",
+      "resumedState": "playing",
+      "restartedTime": 0.184,
+      "autoPlayHits": 1
+    },
+    "antiDominance": {
+      "pass": true,
+      "idleDurationSec": 3,
+      "idleMisses": 4,
+      "idleHits": 0,
+      "idleHealth": 0,
+      "autoPlayHits": 1,
+      "verdict": "non-degenerate"
+    },
+    "visuals": {
+      "pass": true,
+      "frameCount": 301,
+      "animationByteDiffRatio": 0.9936,
+      "verseToDropDiffRatio": 0.9939,
+      "noTextBytes": 706558,
+      "previewGif": "qa/preview.gif",
+      "screenshots": [
+        "qa/shot-title.png",
+        "qa/shot-verse.png",
+        "qa/shot-drop.png",
+        "qa/shot-notext.png"
+      ]
+    },
+    "visualJudge": {
+      "pass": true,
+      "verdict": "approve",
+      "canvasMetrics": {
+        "meanLum": 0.119,
+        "contrastStd": 0.112,
+        "colorfulness": 0.319,
+        "litCoverage": 1
+      },
+      "verseToDropShift": 0.9939,
+      "vlmCritic": {
+        "aesthetics": 9,
+        "originality": 9,
+        "mechanicDepth": 7,
+        "noTextClarity": 6,
+        "dropSpectacle": 7,
+        "verdict": "approve",
+        "summary": "The title’s heavy type, restrained inks and hatched prism faces carry beautifully onto the table. The orbit gives the player a place to aim a bank shot, and a pocket that replays it backwards makes that choice matter on a later beat. The Drop opens four gold pockets and flares the coral core, but the faint stored paths barely explain what the ×8 is buying you. The stills show little of the planned sweeps, walls or multiball. With text hidden, I can pick out the cyan paddle and coral threat immediately. Where the cyan lines cross beside the lower prism, I lose track of which way the shot is going.",
+        "summaryZh": "标题的粗黑字、克制的配色和棱镜面的排线，在球桌上延续得很漂亮。玩家沿环轨选角度打反弹球，角袋再把光路倒放，让这一杆的选择影响后续节拍。进入 Drop 后，四角金色球袋展开，珊瑚红晶核向外扩张，气势起来了。但存下的光路太淡，很难看出这一杆如何保住八倍倍率。截图也未充分展现设计中的扫射、波墙和多球攻势。隐藏文字后，青色球拍和红色威胁一眼可辨，但两条青线在下方棱镜旁交会时，我看不出球往哪边走。",
+        "critiques": [
+          "Give the live cyan shot a solid leading bead and a tapered tail. End the hairline aim guide at a hollow contact mark so the crossing beside the lower prism reads in a still.",
+          "On a successful bank, light the gold path from the last prism to the pocket and briefly repeat the paddle’s multiplier ticks around its rim. Reverse the light along that same path when the echo fires.",
+          "Cut a small gap in the coral core’s hatching behind each outgoing warning and place a solid outward arrowhead there. The nearly vertical dashed warning currently disappears into the Drop flare."
+        ]
+      }
+    },
+    "mastery": {
+      "pass": true,
+      "deterministic": true,
+      "masteryGain": 90.92,
+      "policies": {
+        "random": {
+          "score": 25300,
+          "accuracy": 9.08,
+          "maxCombo": 6,
+          "counts": {
+            "PERFECT": 12,
+            "GREAT": 11,
+            "GOOD": 14,
+            "MISS": 18
+          },
+          "falsePresses": 458,
+          "totalNotes": 55,
+          "totalReward": -57.8
+        },
+        "reactive": {
+          "score": 40300,
+          "accuracy": 75.05,
+          "maxCombo": 55,
+          "counts": {
+            "PERFECT": 6,
+            "GREAT": 49,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 55,
+          "totalReward": 40.3
+        },
+        "qLearning": {
+          "score": 55000,
+          "accuracy": 100,
+          "maxCombo": 55,
+          "counts": {
+            "PERFECT": 55,
+            "GREAT": 0,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 55,
+          "totalReward": 55
+        },
+        "oracle": {
+          "score": 55000,
+          "accuracy": 100,
+          "maxCombo": 55,
+          "counts": {
+            "PERFECT": 55,
+            "GREAT": 0,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 55,
+          "totalReward": 55
+        }
+      },
+      "learningCurve": [
+        {
+          "episode": 0,
+          "accuracy": 0,
+          "score": 0
+        },
+        {
+          "episode": 2,
+          "accuracy": 100,
+          "score": 55000
+        },
+        {
+          "episode": 5,
+          "accuracy": 100,
+          "score": 55000
+        },
+        {
+          "episode": 10,
+          "accuracy": 100,
+          "score": 55000
+        },
+        {
+          "episode": 22,
+          "accuracy": 100,
+          "score": 55000
+        }
+      ]
+    }
+  }
+}

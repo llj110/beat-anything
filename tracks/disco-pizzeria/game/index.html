@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Disco Pizzeria · Crust on 45</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%2318181F'/%3E%3Cpath d='M10 17Q31 3 55 17L32 57Z' fill='%23F5B427'/%3E%3Ccircle cx='25' cy='23' r='6' fill='%23FF4858'/%3E%3Ccircle cx='37' cy='34' r='6' fill='%23FF4858'/%3E%3C/svg%3E">
+<style>
+:root{--paper:#F5EFE2;--black:#18181F;--red:#FF4858;--blue:#1E4DD8;--gold:#F5B427;--bold:'Syne','Impact','Arial Black','PingFang SC',sans-serif;--label:'Arial Black','Avenir Next',Arial,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;overflow:hidden;background:var(--paper);color:var(--black);font:900 16px var(--label);user-select:none;touch-action:none}
+body.ba-notext .ba-text-hud { opacity: 0 !important; pointer-events: none !important; }
+body.ba-notext .pad .ba-text-hud{display:none}
+body.ba-notext .pad svg{width:1.8em;height:1.8em}
+body.ba-notext #shade{background:none;pointer-events:none}
+body:before,body:after{content:"";position:fixed;z-index:4;left:0;right:0;height:var(--check);background:repeating-conic-gradient(var(--border-ink,var(--blue)) 0 25%,transparent 0 50%) 0 0/var(--check) var(--check);pointer-events:none}
+body.chili-heat{--border-ink:var(--red)}
+body:before{top:0}body:after{bottom:0}
+body{--check:clamp(14px,2.85vmin,30px)}
+#grain{position:fixed;inset:0;z-index:10;opacity:.11;pointer-events:none;mix-blend-mode:multiply}
+[hidden]{display:none!important}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#stage{position:absolute;top:50%;left:50%;transform-origin:center;transform:translate(-50%,-50%) scale(var(--scale,1));width:1400px;height:860px}
+button,a{font:inherit;color:inherit;cursor:pointer;padding:0;border:none;background:none;display:inline-flex;align-items:center;justify-content:center;gap:.55em;text-decoration:none;line-height:1;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:4px dashed var(--red);outline-offset:4px}
+svg{height:1.35em;width:1.35em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;flex-shrink:0}
+nav{position:fixed;left:3.3%;right:3.3%;top:calc(var(--check) + clamp(9px,2.3vh,25px));display:flex;align-items:center;gap:clamp(10px,1.6vw,30px);font-size:clamp(12px,1.65vmin,19px);z-index:3}
+nav a{margin-right:auto}nav a:hover,nav button:hover{color:var(--blue)}
+nav button,nav a{min-height:34px;letter-spacing:.025em}
+nav .round{border:2px solid;border-radius:50%;width:2.3em;height:2.3em;min-height:28px;min-width:28px}
+#auto i{width:2.6em;height:1.45em;border-radius:2em;border:2px solid;display:flex;padding:2px;align-items:center}
+#auto i:before{content:"";background:var(--black);height:100%;aspect-ratio:1;border-radius:50%}
+#auto[aria-pressed=true] i{justify-content:flex-end;background:var(--blue)}#auto[aria-pressed=true] i:before{background:var(--paper)}
+#menu{position:absolute;top:543px;left:109px;width:550px}
+.status{display:flex;align-items:center;justify-content:space-between;margin:0 1px 11px;letter-spacing:.06em;font-size:16px}
+.status span{display:flex;align-items:center;gap:8px}
+#best{color:var(--blue)}
+#tiers{display:grid;grid-template-columns:1fr 1fr 1.12fr;border:3px solid;border-radius:9px;overflow:hidden;height:61px}
+#tiers button{gap:8px;font:900 18px var(--label);letter-spacing:-.04em}
+#tiers button+button{border-left:3px solid var(--black)}
+#tiers small{font:900 16px Arial,sans-serif;letter-spacing:0}
+#tiers button:hover{background:#f5b42755}
+#tiers [aria-pressed=true],#tiers button[aria-pressed=true]:hover{background:var(--blue);color:var(--paper)}
+.print{border:4px solid var(--black);border-radius:10px;padding:0 30px;height:88px;width:100%;font:1000 39px var(--bold);letter-spacing:.035em;background:var(--gold);box-shadow:5px 7px var(--black);transition:transform .1s,box-shadow .1s}
+.print:hover{transform:translate(-2px,-3px);box-shadow:7px 10px var(--black)}
+.print:active,.pad.pressed{transform:translate(4px,5px);box-shadow:1px 2px var(--black)}
+.print svg{width:.8em;height:.8em;fill:currentColor}
+#ba-start-btn{margin-top:23px}
+kbd{border:2px solid;border-radius:5px;box-shadow:0 2px currentColor;padding:5px 10px;font:900 14px var(--label);letter-spacing:.07em}
+#credit{position:absolute;display:flex;align-items:center;justify-content:center;gap:10px;left:760px;width:525px;top:787px;font:bold 16px 'Courier New',monospace;letter-spacing:.03em}
+#credit svg{fill:currentColor;stroke-width:1.2}
+#credit b{color:var(--blue)}
+#live{position:absolute;inset:0;pointer-events:none}
+#meters{position:absolute;left:83px;right:83px;top:111px;display:flex;align-items:center;justify-content:space-between;font:900 21px var(--label);letter-spacing:.035em}
+#meters b{font:1000 37px var(--bold);letter-spacing:.035em}
+#risk{color:var(--red)}
+#score{color:var(--blue)}
+#pads{position:absolute;top:703px;left:143px;width:1114px;height:83px;display:grid;grid-template-columns:1fr 1.2fr 1fr 1fr;gap:22px;pointer-events:auto}
+.pad{height:100%;padding:0 10px;background:var(--paper);font-size:30px;gap:15px}
+.pad svg{height:43px;width:43px;fill:none;stroke-width:2.5}
+.pad[data-move=toss],.pad[data-move=toss] kbd{color:var(--blue)}
+.pad[data-move=slap],.pad[data-move=slap] kbd{color:#c92337}
+.pad[data-move=fever]{background:#E5DBC6}
+.pad.approaching{transform:translateY(-5px);box-shadow:5px 12px var(--black)}
+.pad.lit,.pad.ready,.pad.pressed{background:var(--gold);color:var(--black)}
+.pad.lit kbd,.pad.pressed kbd{color:inherit}
+.pad.pressed{transition-duration:0s;transform:translate(4px,5px);box-shadow:1px 2px var(--black)}
+.pad[data-move=fever]{gap:10px}
+.peppers{display:flex;align-items:center;justify-content:center}
+.peppers svg{width:33px;height:37px;stroke:var(--black);fill:var(--paper)}
+.peppers svg+svg{margin-left:-10px}
+.peppers .filled{fill:var(--red)}
+.pad.ready .peppers{transform:rotate(-7deg) scale(1.08)}
+.pad.burning{color:var(--paper);background:var(--red);border-color:var(--black)}
+.pad.burning .peppers,.pad:not(.burning) .flame{display:none}
+.pad.burning .flame{stroke:var(--black);fill:var(--gold)}
+body.ba-notext .peppers svg,.portrait .peppers svg{width:43px;height:47px}
+@media(prefers-reduced-motion:reduce){.print{transition:none}}
+#shade{position:fixed;inset:0;background:rgb(24 24 31 / .42);display:grid;place-items:center;z-index:5;touch-action:pan-y}
+#receipt{background:var(--paper);padding:clamp(16px,4vmin,36px);border:4px solid;box-shadow:7px 8px var(--black);width:min(540px,90vw);max-height:91dvh;overflow:auto;transform:rotate(-1deg);font-size:clamp(14px,2vmin,18px)}
+#receipt h2{margin:0 0 15px;font:1000 clamp(34px,6vmin,60px)/1 var(--bold);text-align:center;color:var(--blue);letter-spacing:.01em}
+#details{border-block:2px dashed;padding:12px 0;margin-bottom:18px}
+#details div{display:flex;align-items:baseline;gap:12px;justify-content:space-between;padding:4px 0}
+#details strong{color:var(--blue);white-space:nowrap}
+#details p{margin:7px 0;font:600 1em/1.4 Arial,sans-serif}
+#details big{font:1000 1.6em var(--bold);color:#c92337}
+#go{height:62px;font-size:28px}
+#other{margin:22px auto 2px;display:flex;text-decoration:underline;text-underline-offset:5px}
+body.portrait #stage{width:740px;height:1270px}
+.portrait #menu{left:54px;width:632px;top:914px}
+.portrait #tiers{height:78px}.portrait #tiers button{font-size:21px}.portrait #tiers small{font-size:19px}
+.portrait .status{font-size:21px}.portrait #credit{left:0;width:100%;top:1192px;font-size:20px}
+.portrait #ba-start-btn{height:105px}
+.portrait #meters{left:39px;right:39px;top:146px;font-size:21px}
+.portrait #pads{top:975px;width:670px;left:35px;height:152px;gap:14px;grid-template-columns:repeat(4,1fr)}
+.portrait .pad{flex-direction:column;gap:6px;font-size:28px}
+.portrait .pad svg{width:53px;height:53px}
+.portrait .pad kbd{display:none}
+.portrait .pad{gap:12px}
+@media(max-width:550px){nav{font-size:11px;gap:9px}nav a{gap:4px}nav .round{border-width:2px}}
+@media(max-height:550px) and (orientation:landscape){nav{top:14px;font-size:10px;gap:9px}nav button,nav a{min-height:24px}nav .round{min-height:23px;min-width:23px}}
+</style>
+</head>
+<body>
+<canvas id="art" aria-hidden="true"></canvas>
+<div id="stage">
+ <section id="menu" class="ba-text-hud" aria-label="Disco Pizzeria, Crust on 45">
+  <div class="status"><span>DIFFICULTY</span><span><svg viewBox="0 0 24 24"><path d="M6 3h12v6a6 6 0 0 1-12 0ZM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v6m-5 0h10"/></svg>BEST <b id="best">0</b></span></div>
+  <div id="tiers" role="group" aria-label="Difficulty">
+   <button data-tier="standard" aria-pressed="true">STANDARD <small>1.0×</small></button>
+   <button data-tier="master">MASTER <small>1.5×</small></button>
+   <button data-tier="overclock">OVERCLOCK <small>2.0×</small></button>
+  </div>
+  <button class="print" id="ba-start-btn" disabled><svg viewBox="0 0 24 24"><path d="M4 2L21 12L4 22Z"/></svg>START SHIFT <kbd>SPACE</kbd></button>
+ </section>
+ <div id="credit" class="ba-text-hud"><svg viewBox="0 0 24 24"><path d="M8 17V5L21 2V15H19V7L10 9V17Z"/><ellipse cx="6" cy="18" rx="4" ry="3"/><ellipse cx="17" cy="16" rx="4" ry="3"/></svg>Electro Cabello <b>✦</b> Kevin MacLeod</div>
+ <section id="live" hidden>
+  <div id="meters" class="ba-text-hud"><span>SCORE &nbsp;<b id="score"></b></span><span><b id="combo"></b> &nbsp;COMBO &nbsp; <b id="risk"></b></span></div>
+  <div id="pads">
+   <button data-move="toss" class="pad print" aria-label="Toss"><svg viewBox="0 0 32 32"><path d="M16 21V3M7 12L16 3L25 12"/><ellipse cx="16" cy="26" rx="13" ry="3"/></svg><span class="ba-text-hud">TOSS</span><kbd class="ba-text-hud">A</kbd></button>
+   <button data-move="slap" class="pad print" aria-label="Slap"><svg viewBox="0 0 32 32"><path d="M16 2V16M9 10L16 17L23 10M3 12L6 17M29 12L26 17"/><ellipse cx="16" cy="25" rx="13" ry="4"/></svg><span class="ba-text-hud">SLAP</span><kbd class="ba-text-hud">SPACE</kbd></button>
+   <button data-move="slide" class="pad print" aria-label="Slide"><svg viewBox="0 0 32 32"><path d="M2 16H29M20 7L29 16L20 25M2 10H11M2 22H11"/></svg><span class="ba-text-hud">SLIDE</span><kbd class="ba-text-hud">D</kbd></button>
+   <button data-move="fever" class="pad print" aria-label="Fever"><span class="peppers" aria-hidden="true"><svg viewBox="0 0 32 32"><path id="pepper" d="M19 10Q18 4 26 2M23 8C36 14 22 32 3 28Q14 22 14 13Q13 7 23 8ZM14 14L19 12L22 16L26 13"/></svg><svg viewBox="0 0 32 32"><use href="#pepper"/></svg><svg viewBox="0 0 32 32"><use href="#pepper"/></svg></span><svg class="flame" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 30Q2 28 6 12L11 16Q17 10 14 2Q24 7 23 17L27 13Q31 28 16 30Z"/></svg><span class="ba-text-hud">FEVER</span><kbd class="ba-text-hud">E</kbd></button>
+  </div>
+ </section>
+</div>
+<nav>
+ <a href="/beathub/" aria-label="Back to BeatHub"><svg viewBox="0 0 24 24"><path d="M21 12H3M11 4L3 12L11 20"/></svg><span class="ba-text-hud">BeatHub</span></a>
+ <button id="auto" aria-pressed="false"><span class="ba-text-hud">Auto-Play</span><i></i></button>
+ <button id="pause" class="round" aria-label="Pause (P)" hidden><svg viewBox="0 0 24 24"><path d="M8 6V18M16 6V18" stroke-width="4"/></svg></button>
+ <button id="restart" class="round" aria-label="Restart (R)" hidden><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 5V11H10"/></svg></button>
+ <button id="help" class="round ba-text-hud" aria-label="How to play">?</button>
+</nav>
+<div id="shade" hidden><section id="receipt" role="dialog" aria-modal="true" aria-labelledby="heading" class="ba-text-hud">
+ <h2 id="heading"></h2><div id="details"></div><button class="print" id="go"></button><button id="other"></button>
+</section></div>
+<div id="grain"></div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

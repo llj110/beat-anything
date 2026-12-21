@@ -1,0 +1,28 @@
+{
+  "id": "obsidian-monolith",
+  "name": "Brutalist Obsidian & Molten Gold",
+  "nameZh": "黑曜石巨构与熔金",
+  "renderer": "2D Canvas high-contrast brutalist monoliths, razor rim-lighting, ember trails & tectonic camera weight",
+  "palette": {
+    "obsidian": "#08080A",
+    "basalt": "#16161C",
+    "boneChalk": "#ECE6DB",
+    "moltenGold": "#F0942E",
+    "crimsonCore": "#DF2935",
+    "ashMuted": "#595763"
+  },
+  "typography": "'Oswald', 'DIN Condensed', 'SF Pro Display', sans-serif (monumental tall condensed uppercase, razor-clean monospace counters)",
+  "artRules": [
+    "Heavy, visceral, high-contrast brutalist aesthetics: stark obsidian silhouettes carved with sharp bone-chalk highlights and glowing molten-gold fracture seams.",
+    "Every beat should feel physically weighty: tectonic micro-shake, sparks spraying off forged metal, crisp 50ms impact freeze-frames, and molten cracks splitting the monolith on Drops.",
+    "Strict 3-tone clarity: bone-chalk/molten-gold player & mastery cues vs jagged crimson-core threats.",
+    "Minimal diegetic instrumentation integrated into monolith notches and fracture gauges."
+  ],
+  "forbidden": [
+    "No pastel rainbow gradients",
+    "No generic 4-lane highway bars",
+    "No converging QTE circles"
+  ],
+  "summary": "Brutalist basalt monoliths & molten gold",
+  "summaryZh": "粗野黑曜石巨构与熔金裂纹"
+}

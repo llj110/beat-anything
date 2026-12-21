@@ -1,0 +1,178 @@
+{
+  "trackId": "titan-siege",
+  "buildId": "06937ebdb9",
+  "version": "2.0.0",
+  "stylePack": "obsidian-monolith",
+  "title": "Aegis of the Last Rank",
+  "verifiedAt": "2026-12-21T14:10:59.798Z",
+  "allPassed": true,
+  "gates": {
+    "blueprint": {
+      "pass": true,
+      "stylePack": "obsidian-monolith",
+      "genre": "Side-view rhythm siege · shield-and-spear boss duel",
+      "hasAllFields": true
+    },
+    "sync": {
+      "pass": true,
+      "noteCount": 78,
+      "hyperNoteCount": 112,
+      "syncRate": 100,
+      "meanErrorMs": 0
+    },
+    "groundTruth": {
+      "pass": true,
+      "realSyncRate": 100,
+      "counterfactualSyncRate": 0,
+      "deltaPct": 100
+    },
+    "controls": {
+      "pass": true,
+      "consoleErrors": [],
+      "startedState": "playing",
+      "pausedState": "paused",
+      "resumedState": "playing",
+      "restartedTime": 0.1787,
+      "autoPlayHits": 20
+    },
+    "antiDominance": {
+      "pass": true,
+      "idleDurationSec": 3,
+      "idleMisses": 2,
+      "idleHits": 0,
+      "idleHealth": 70,
+      "autoPlayHits": 20,
+      "verdict": "non-degenerate"
+    },
+    "visuals": {
+      "pass": true,
+      "frameCount": 423,
+      "animationByteDiffRatio": 0.9941,
+      "verseToDropDiffRatio": 0.994,
+      "noTextBytes": 1388621,
+      "previewGif": "qa/preview.gif",
+      "screenshots": [
+        "qa/shot-title.png",
+        "qa/shot-verse.png",
+        "qa/shot-drop.png",
+        "qa/shot-notext.png"
+      ]
+    },
+    "visualJudge": {
+      "pass": true,
+      "verdict": "approve",
+      "canvasMetrics": {
+        "meanLum": 0.178,
+        "contrastStd": 0.13,
+        "colorfulness": 0.36,
+        "litCoverage": 0.913
+      },
+      "verseToDropShift": 0.994,
+      "vlmCritic": {
+        "aesthetics": 9,
+        "originality": 9,
+        "mechanicDepth": 8,
+        "noTextClarity": 7,
+        "dropSpectacle": 7,
+        "verdict": "approve",
+        "summary": "The chipped AEGIS lettering, basalt armor and tiny chalk-white defender make the title and battle feel cut from the same stone. The best invention is the rank of shields behind the player. It gives perfect catches a physical presence and makes spending the formation on a volley feel costly. The blueprint adds a strong reason to master vault height and alternate spear placements, though the stills reveal little of how a linked strike pays off. With the HUD hidden, I can pick out the fighter, the ledge and the incoming rock immediately. The red arrows tell me where the rock goes, but leave me guessing whether to brace or jump. The burning sky and split ground give the drop real force, yet the same descending heel still dominates both combat shots.",
+        "summaryZh": "AEGIS 标题的凿刻字形、巨像的岩甲和山崖上那一抹粉白的守军，像是从同一块石头里雕出来的。最出彩的是身后那排盾影。每一次完美格挡都看得见，消耗整列盾影换一次齐射也就有了分量。蓝图里，控制腾跃高度、交替钉刺上下颚能多破一枚铁榫，值得练习，但截图很难看出连击的收益。关掉文字后，战士、崖沿和飞来的巨石一眼就能认出。红箭头指明了来向，却没让我看懂该举盾还是起跳。进入高潮后，天幕烧红、地面崩裂，气势十足，但两张战斗截图里最抢眼的仍是同一只下踩的巨足。",
+        "critiques": [
+          "Give the boulder a compact oval landing shadow and a low trail of skipping stone chips. Reserve the tall, serrated crimson front for waves that demand a shield. The two threats should suggest different responses even when frozen.",
+          "Keep the embedded spear bright against the black chest plate and echo its glint on the opposite jaw. On a successful link, silhouette both ejected teeth against the sky so the extra break is visible without reading the score.",
+          "At the first Furrow downbeat, pull the heel clear and drive the dragging knuckles across the sun. Have the first wave rise directly from that contact so the new attack commands the drop."
+        ]
+      }
+    },
+    "mastery": {
+      "pass": true,
+      "deterministic": true,
+      "masteryGain": 93.7,
+      "policies": {
+        "random": {
+          "score": 13100,
+          "accuracy": 6.3,
+          "maxCombo": 12,
+          "counts": {
+            "PERFECT": 6,
+            "GREAT": 5,
+            "GOOD": 9,
+            "MISS": 2
+          },
+          "falsePresses": 381,
+          "totalNotes": 22,
+          "totalReward": -45.65
+        },
+        "reactive": {
+          "score": 15700,
+          "accuracy": 73.27,
+          "maxCombo": 22,
+          "counts": {
+            "PERFECT": 1,
+            "GREAT": 21,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 22,
+          "totalReward": 15.7
+        },
+        "qLearning": {
+          "score": 22000,
+          "accuracy": 100,
+          "maxCombo": 22,
+          "counts": {
+            "PERFECT": 22,
+            "GREAT": 0,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 22,
+          "totalReward": 22
+        },
+        "oracle": {
+          "score": 22000,
+          "accuracy": 100,
+          "maxCombo": 22,
+          "counts": {
+            "PERFECT": 22,
+            "GREAT": 0,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 22,
+          "totalReward": 22
+        }
+      },
+      "learningCurve": [
+        {
+          "episode": 0,
+          "accuracy": 0,
+          "score": 0
+        },
+        {
+          "episode": 2,
+          "accuracy": 48.82,
+          "score": 10300
+        },
+        {
+          "episode": 5,
+          "accuracy": 100,
+          "score": 22000
+        },
+        {
+          "episode": 10,
+          "accuracy": 100,
+          "score": 22000
+        },
+        {
+          "episode": 22,
+          "accuracy": 100,
+          "score": 22000
+        }
+      ]
+    }
+  }
+}

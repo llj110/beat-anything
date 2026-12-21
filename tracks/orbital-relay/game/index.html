@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>The Brass Meridian · Orbital Relay</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%230B1E33'/%3E%3Cpath fill='%23F4C152' d='M20 1l3 16 14 3-14 3-3 16-3-16-14-3 14-3z'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{--gold:#f4c152;--ink:#f2f7fc;--blue:#0b1e33;--faint:#9db7cc;--rule:#779fbd75;--edge:clamp(12px,2.35vmin,32px);--u:min(1vw,1.72vh);--mono:"IBM Plex Mono","SF Mono",Menlo,Consolas,monospace}
+body{margin:0;background:var(--blue);color:var(--ink);font:clamp(11px,1.02vw,16px) var(--mono);overflow:hidden;height:100dvh;user-select:none;touch-action:none}
+body.ba-notext .ba-text-hud { opacity: 0 !important; pointer-events: none !important; }
+[hidden]{display:none!important}canvas{position:absolute;inset:0;width:100%;height:100%}
+button,a{color:inherit;border:0;background:none;font:inherit;cursor:pointer;padding:0;text-decoration:none;letter-spacing:inherit;text-transform:inherit;touch-action:manipulation}
+button:disabled{opacity:.42;cursor:default}button:not(:disabled):hover,a:hover,button[aria-pressed=true]{color:var(--gold)}button:focus-visible,a:focus-visible{outline:2px dashed var(--gold);outline-offset:4px}
+svg{width:1.5em;height:1.5em;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;flex-shrink:0}
+header,footer,.row,.switches,#auto,a,#guide,.primary,#actions{display:flex;align-items:center}
+header,footer{position:absolute;left:calc(var(--edge) + 2.1vw);right:calc(var(--edge) + 2.1vw);justify-content:space-between;letter-spacing:.12em;font-size:clamp(10px,.89vw,15px);text-transform:uppercase}
+header{top:calc(var(--edge) + 1.2vh);height:38px;z-index:3}
+a,#auto,#guide{gap:.8em}header button,header a{min-height:36px}
+.switches{gap:1.6em}.switches button+button{min-width:26px}
+#auto::before{content:"";width:1.8em;height:.85em;outline:1px solid currentColor;background:linear-gradient(currentColor,currentColor) left 2px center/.66em .55em no-repeat}
+#auto[aria-pressed=true]::before{background-position:right 2px center}
+#auto{margin-right:.4em}
+footer{bottom:calc(var(--edge) + 2.65vh);color:var(--faint);letter-spacing:.08em}
+footer div{display:flex;align-items:center;gap:1.35em}
+footer strong{color:var(--ink);font-weight:500}footer i,.switches i{width:1px;height:1.25em;background:var(--rule)}
+footer svg{color:var(--gold);width:2.4em;height:1.7em}
+.sheet{position:absolute;left:8vw;top:49.7%;width:calc(37 * var(--u));transform:translateY(-50%)}
+.kicker,.caption,.primary,#guide,.tiers,.stamp,#actions,dialog h3{text-transform:uppercase;letter-spacing:.12em}
+.kicker{display:flex;align-items:center;gap:1.2em;color:var(--gold);font-size:clamp(10px,1.01 * var(--u),16px);letter-spacing:.24em}
+.kicker:before{content:"";width:3em;height:1px;background:currentColor}
+h1,h2,.grade{font-family:Baskerville,"Times New Roman",serif;font-weight:400;margin:0}
+h1{font-size:calc(7.08 * var(--u));letter-spacing:-.04em;line-height:.92;text-transform:uppercase;margin:.21em 0 .22em;color:#f5f3e9}
+h1 em{font-size:.55em;letter-spacing:-.045em;font-weight:400;text-transform:none;margin-right:.15em;vertical-align:.27em}
+.sub{font-size:clamp(11px,1.05 * var(--u),19px);color:#bed0df;line-height:1.65;margin:0;letter-spacing:-.025em}
+.caption{display:flex;align-items:center;gap:1.3em;color:var(--faint);font-size:clamp(10px,.84 * var(--u),14px);margin:calc(3.45 * var(--u)) 0 1.2em}
+.caption:after{content:"";height:1px;background:var(--rule);flex:1}
+.tiers{display:grid;grid-template-columns:1fr 1fr 1fr;gap:calc(.7 * var(--u));font-size:clamp(10px,.98 * var(--u),17px);letter-spacing:.075em}
+.tiers button{border:1px solid var(--rule);height:calc(5.1 * var(--u));min-height:42px;display:grid;align-content:center;gap:.42em;justify-items:center;background:#0a20357d}
+.tiers button[aria-pressed=true]{border-color:var(--gold);background:#f4c15212;box-shadow:inset 0 -2px var(--gold)}
+.tiers small{opacity:.84;font-size:.87em;letter-spacing:.035em}
+.row{gap:calc(2 * var(--u));margin-top:calc(1.7 * var(--u))}
+.primary{background:var(--gold);color:#0b1e33;justify-content:space-between;font-weight:bold;font-size:clamp(11px,1.09 * var(--u),18px);min-height:42px;height:calc(4.55 * var(--u));padding:0 1.45em;gap:1em;flex:1;white-space:nowrap}
+.primary:not(:disabled):hover{color:#071625;background:#ffda83}.primary:active,#actions button:active{transform:translateY(2px)}
+.primary svg{width:1.14em;fill:currentColor;stroke:none}.primary small{font-size:.72em;letter-spacing:.055em;border:1px solid #0b1e3380;padding:.26em .46em;font-weight:500}
+#guide{font-size:clamp(10px,.9 * var(--u),16px);letter-spacing:.055em;min-height:42px}
+#best{position:absolute;top:calc(100% + 1.45em);font-size:.85em;letter-spacing:.1em;color:var(--faint)}
+.stamp{position:absolute;top:16%;font-size:clamp(10px,.9vw,16px);color:var(--faint);line-height:1.85;font-variant-numeric:tabular-nums}
+#ledger{left:5%}#phase{right:5%;text-align:right}.stamp strong{display:block;color:var(--ink);font:normal clamp(24px,2.7vw,52px) var(--mono);letter-spacing:.015em;margin:.18em 0}.stamp b{color:var(--gold);font-weight:500}
+#actions{position:absolute;bottom:calc(var(--edge) + 1.4vh);left:50%;transform:translateX(-50%);gap:3.2vw;font-size:clamp(10px,.9vw,16px);letter-spacing:.075em}
+#actions button{white-space:nowrap;min-height:42px}kbd{display:inline-block;font:inherit;padding:.38em .58em;border:1px solid var(--rule);margin-right:.75em;color:var(--ink)}
+#actions button:active kbd{border-color:currentColor;transform:translateY(1px)}
+#emp.ready,#emp.ready kbd{color:#4ae3ff;border-color:currentColor}
+#report h2,dialog h2{font-size:calc(4.5 * var(--u));margin:.28em 0}.grade{font-size:calc(5 * var(--u));margin-left:auto;color:var(--gold)}
+.stats{line-height:2.3}#report .row{justify-content:space-between}.stats div{display:flex;justify-content:space-between;border-bottom:1px solid var(--rule)}
+#again{max-width:60%}
+dialog{background:#0e263e;color:var(--ink);border:1px solid var(--rule);padding:clamp(22px,4vw,58px);width:min(550px,90vw);max-height:90dvh;touch-action:pan-y}
+dialog::backdrop{background:#041321d9}dialog h2{font-size:36px}dialog h3{color:var(--gold);font-size:1em;margin:1.7em 0 .6em}dialog p{line-height:1.6;color:#ccdfec;margin:0}
+#close{position:absolute;top:14px;right:18px;font-size:24px}
+@media(max-aspect-ratio:6/5) and (min-aspect-ratio:1/1){:root{--u:1.1vw}.sheet{left:5.5vw}}
+@media(max-aspect-ratio:1/1){
+ :root{--u:min(2.18vw,1.05dvh)}
+ .sheet{left:50%;top:69.5%;width:min(84vw,48dvh);transform:translate(-50%,-50%)}
+ .kicker{justify-content:center;font-size:10px}.kicker:after{content:"";width:3em;height:1px;background:currentColor}
+ h1{text-align:center;font-size:calc(7.7 * var(--u));margin:.13em 0}h1 em{font-size:.6em}
+ .sub{text-align:center;font-size:clamp(10px,2.6vw,13px)}.caption{margin:1.4em 0 .8em}
+ .row{margin-top:1.2em;gap:1.4em}.primary{padding:0 1em;justify-content:center}
+ footer{font-size:9px;letter-spacing:0;bottom:calc(var(--edge) + 1.45vh)}footer div{gap:.7em}
+ .primary small,footer i,footer span{display:none}
+ #actions{width:91%;justify-content:space-evenly;bottom:9%;gap:0}#actions button{display:grid;gap:.65em;justify-items:center;min-width:22%}
+ kbd{margin:0;font-size:15px;min-width:3em}
+ .stamp{top:12%}#report h2{font-size:calc(5.4 * var(--u))}#best{top:calc(100% + .8em)}
+}
+@media(max-height:600px){header{top:var(--edge)}footer{bottom:calc(var(--edge) + 1vh)}.caption{margin:1em 0 .65em}.row{margin-top:1em}.primary,.tiers button{min-height:34px}#best,.primary small{display:none}.stats{line-height:1.65}.switches{gap:.9em}}
+@media(max-height:680px) and (max-aspect-ratio:1/1){.sub,footer{display:none}.sheet{top:72%}}
+</style>
+</head>
+<body data-state="ready">
+<canvas id="chart" aria-label="Steer the white arrow clockwise around the planet. Fly between the white brackets to clear a red laser."></canvas>
+<header class="ba-text-hud">
+<a href="/beathub/"><svg viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg>BeatHub</a>
+<div class="switches">
+<button id="auto" aria-pressed="false">Auto-play</button><i></i>
+<button id="pause" aria-label="Pause or resume (P)" title="Pause (P)" disabled><svg viewBox="0 0 24 24"><path id="pauseIcon" d="M8 5v14M16 5v14" stroke-width="3"/></svg></button>
+<button id="restart" aria-label="Restart (R)" title="Restart (R)"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4.4 10a8.2 8.2 0 1 1 .5 6"/></svg></button>
+</div></header>
+<main class="sheet ba-text-hud" id="opening">
+<div class="kicker">Orbital Relay</div>
+<h1><em>The</em> Brass<br>Meridian</h1>
+<p class="sub">Pin a star. Swing wide. Cut a path through the mines.</p>
+<div class="caption">Difficulty</div>
+<div class="tiers" role="group" aria-label="Difficulty">
+<button data-level="standard" aria-pressed="true">Standard<small>1.0×</small></button>
+<button data-level="master" aria-pressed="false">Master<small>1.5×</small></button>
+<button data-level="overclock" aria-pressed="false">Overclock<small>2.0×</small></button>
+</div>
+<div class="row">
+<button class="primary" id="ba-start-btn" disabled><svg viewBox="0 0 20 20"><path d="M3 2L18 10 3 18Z"/></svg>Start flight<small>Space</small></button>
+<button id="guide"><svg viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>How to play</button>
+</div><div id="best"></div>
+</main>
+<footer class="ba-text-hud"><div><svg viewBox="0 0 32 22"><path d="M2 10v2m4-6v10m4-13v16m4-11v6m4-9v12m4-15v18m4-14v10m4-7v4"/></svg><strong>Equatorial Complex</strong><i></i><span>Kevin MacLeod</span></div><div>117.45 BPM <i></i> 01:16</div></footer>
+<section id="flight" class="ba-text-hud" hidden>
+<div id="ledger" class="stamp">Score<strong id="score"></strong><b id="risk"></b><br><span id="pb"></span></div>
+<div id="phase" class="stamp"><span id="chapter"></span><strong id="clock"></strong><b id="notice"></b></div>
+<div id="actions"><button data-act="out"><kbd>W ↑</kbd>Outward</button><button data-act="in"><kbd>S ↓</kbd>Inward</button><button data-act="fire"><kbd>Space</kbd>Pin relay</button><button data-act="emp" id="emp"><kbd>E</kbd>EMP</button></div>
+</section>
+<section id="report" class="sheet ba-text-hud" hidden>
+<div class="kicker" id="status"></div><div class="row"><h2 id="heading"></h2><div class="grade" id="grade"></div></div>
+<div class="stats" id="stats"></div>
+<div class="row"><button class="primary" id="again"></button><button id="menu">Title screen ↗</button></div>
+</section>
+<dialog class="ba-text-hud" id="manual">
+<button id="close" aria-label="Close">×</button><div class="kicker">Orbital Relay</div><h2>Flight manual</h2>
+<h3>01 · Steer on the beat</h3><p>Your white arrow flies clockwise. Move out with W / ↑ or in with S / ↓. Inner orbits run faster. On touchscreens, tap the controls below the chart.</p>
+<h3>02 · Read the red ink</h3><p>Dodge spiked mines. Red dashes show where a laser will sweep next. Fly between its white brackets. Leave a hatched orbit before it goes dark. Five impacts end the flight.</p>
+<h3>03 · Pin and sweep</h3><p>Press Space or click the chart as the arrow meets a gold satellite. Shift with a live pin to slice a mine. Catch a second satellite within two beats to draw a chord. Empty shots jam the reel for a beat.</p>
+<h3>04 · Spend the charge</h3><p>Chain locks for up to ×8. Three locks charge the compass. E or right-click clears nearby mines at the cost of one multiplier tier.</p>
+</dialog>
+<script type="module" src="./main.js"></script>
+</body></html>

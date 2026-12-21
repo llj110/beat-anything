@@ -1,0 +1,178 @@
+{
+  "trackId": "moonlight-express",
+  "buildId": "01e23683be",
+  "version": "2.0.0",
+  "stylePack": "blueprint-draft",
+  "title": "Moonlight Express · The Midnight Switchboard",
+  "verifiedAt": "2026-12-21T14:00:56.906Z",
+  "allPassed": true,
+  "gates": {
+    "blueprint": {
+      "pass": true,
+      "stylePack": "blueprint-draft",
+      "genre": "Swing jazz rhythm strategy · Subway dispatch",
+      "hasAllFields": true
+    },
+    "sync": {
+      "pass": true,
+      "noteCount": 181,
+      "hyperNoteCount": 257,
+      "syncRate": 100,
+      "meanErrorMs": 0
+    },
+    "groundTruth": {
+      "pass": true,
+      "realSyncRate": 100,
+      "counterfactualSyncRate": 0,
+      "deltaPct": 100
+    },
+    "controls": {
+      "pass": true,
+      "consoleErrors": [],
+      "startedState": "playing",
+      "pausedState": "paused",
+      "resumedState": "playing",
+      "restartedTime": 0.1787,
+      "autoPlayHits": 3
+    },
+    "antiDominance": {
+      "pass": true,
+      "idleDurationSec": 3,
+      "idleMisses": 3,
+      "idleHits": 2,
+      "idleHealth": 71,
+      "autoPlayHits": 3,
+      "verdict": "non-degenerate"
+    },
+    "visuals": {
+      "pass": true,
+      "frameCount": 383,
+      "animationByteDiffRatio": 0.8549,
+      "verseToDropDiffRatio": 0.8909,
+      "noTextBytes": 1344152,
+      "previewGif": "qa/preview.gif",
+      "screenshots": [
+        "qa/shot-title.png",
+        "qa/shot-verse.png",
+        "qa/shot-drop.png",
+        "qa/shot-notext.png"
+      ]
+    },
+    "visualJudge": {
+      "pass": true,
+      "verdict": "approve",
+      "canvasMetrics": {
+        "meanLum": 0.202,
+        "contrastStd": 0.122,
+        "colorfulness": 0.723,
+        "litCoverage": 1
+      },
+      "verseToDropShift": 0.8909,
+      "vlmCritic": {
+        "aesthetics": 9,
+        "originality": 9,
+        "mechanicDepth": 8,
+        "noTextClarity": 6,
+        "dropSpectacle": 7,
+        "verdict": "approve",
+        "summary": "The locomotive engraving, condensed title and punched tickets make the whole game feel printed on one railway drawing. Its strongest idea is asking the player to reverse the same switch one beat after a passenger train passes to catch its runaway wagon. The shared winch and the choice between towing now and saving freight for a bigger sweep give that decision lasting consequences. The stills show traffic pressure more clearly than the scoring trade-off. Without text, gold coaches and striped hazards read instantly, but the bright central dial competes with the three playable levers. The drop earns its lift through the brass crescent, crossing traffic and red route traces. It is a modest lift, and the verse capture already shows phase III while the drop shows phase II.",
+        "summaryZh": "版画般的机车、窄体标题和打孔车票，让整款游戏像是印在同一张铁路蓝图上。最精彩的设计是客车刚过，下一拍就得扳回同一副道岔，接住脱钩的货车。三条侧线共用一个绞盘，立即拖走腾位还是留车等清场赚高分，会影响后续调度。截图能看出车流压力，得分取舍却不够直观。无字画面里，金色客车和红色条纹险车一眼可辨，但中央亮眼的仪表容易抢走三根可操作扳杆的注意力。副歌的金色弯月、交错车流和红色路线带来了张力，提升幅度有限。主歌截图已到第三阶段，副歌截图却在第二阶段，这组画面也难以体现难度递进。",
+        "critiques": [
+          "Give all three lever handles the same distinctive grip silhouette and draw the selected rail in solid ink through each junction. Keep the grip visible when a wagon covers the pivot, as it does on the left in the no-text frame.",
+          "Put a brass ticket stub directly on each occupied berth. Show it tearing away on a tow and flying into the multiplier on a sweep so the player can see what clearing space costs.",
+          "Stage the drop around the broken coupling. Flash the split pin between coach and caboose, then carry a vermilion pulse back to the same lever on the next beat. Capture the approach and release from the same phrase so the reversal is visible in the comparison."
+        ]
+      }
+    },
+    "mastery": {
+      "pass": true,
+      "deterministic": true,
+      "masteryGain": 92.95,
+      "policies": {
+        "random": {
+          "score": 19400,
+          "accuracy": 7.05,
+          "maxCombo": 5,
+          "counts": {
+            "PERFECT": 9,
+            "GREAT": 12,
+            "GOOD": 5,
+            "MISS": 17
+          },
+          "falsePresses": 474,
+          "totalNotes": 43,
+          "totalReward": -65.3
+        },
+        "reactive": {
+          "score": 31900,
+          "accuracy": 75.91,
+          "maxCombo": 43,
+          "counts": {
+            "PERFECT": 6,
+            "GREAT": 37,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 43,
+          "totalReward": 31.9
+        },
+        "qLearning": {
+          "score": 43000,
+          "accuracy": 100,
+          "maxCombo": 43,
+          "counts": {
+            "PERFECT": 43,
+            "GREAT": 0,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 43,
+          "totalReward": 43
+        },
+        "oracle": {
+          "score": 43000,
+          "accuracy": 100,
+          "maxCombo": 43,
+          "counts": {
+            "PERFECT": 43,
+            "GREAT": 0,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 43,
+          "totalReward": 43
+        }
+      },
+      "learningCurve": [
+        {
+          "episode": 0,
+          "accuracy": 0,
+          "score": 0
+        },
+        {
+          "episode": 2,
+          "accuracy": 100,
+          "score": 43000
+        },
+        {
+          "episode": 5,
+          "accuracy": 100,
+          "score": 43000
+        },
+        {
+          "episode": 10,
+          "accuracy": 100,
+          "score": 43000
+        },
+        {
+          "episode": 22,
+          "accuracy": 100,
+          "score": 43000
+        }
+      ]
+    }
+  }
+}

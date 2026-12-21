@@ -1,0 +1,33 @@
+{
+  "id": "dusk-glider",
+  "version": "2.0.0",
+  "mode": "native-v2",
+  "entry": "game/index.html",
+  "stylePack": "monument-silhouette",
+  "title": "Cloud Dancer",
+  "titleZh": "踏云逐风",
+  "artist": "Kevin MacLeod / Custom ([Synthpop]_Cloud_Dancer.mp3)",
+  "license": "CC BY 4.0 / Local Audio",
+  "genre": "One-button rhythm sandboarding",
+  "genreZh": "单键节奏滑沙",
+  "mechanic": "Carve down a dune and spring from its rising lip. A tap carries the board over obsidian. Hold to tuck into a backflip, winding the crimson scarf around the rider until its hem turns gold. Release to unfurl it like a sail. The higher you open it, the farther you float. Unwind a full turn and skim the next downslope to send that stored wind through the board as a golden burst of speed.",
+  "mechanicZh": "顺着沙坡俯冲，借上扬的坡唇起跳。轻点越过黑曜石尖刺，按住则收身后空翻，绯红长巾随之缠绕，巾尾渐染金色。松开让长巾兜风如帆，展开得越高，滑翔越远。转满一圈后舒展身体，贴着下一道下坡落地，蓄在巾里的风便化作一道金色加速尾迹。",
+  "tagline": "The sky remembers every turn of your scarf.",
+  "taglineZh": "长巾画过的弧，天空都记得。",
+  "audio": "audio.mp3",
+  "bpm": 108,
+  "duration": 76,
+  "key": "G# minor",
+  "palette": {
+    "skyTop": "#1B1A3A",
+    "skyMid": "#6D3B5E",
+    "skyHorizon": "#F29C6B",
+    "sun": "#FFF1D0",
+    "farRidge": "#4B2E4E",
+    "midRidge": "#2D1D3B",
+    "foreground": "#120D1D",
+    "scarf": "#FF5C58",
+    "gold": "#FFD166",
+    "ink": "#FAF3E8"
+  }
+}

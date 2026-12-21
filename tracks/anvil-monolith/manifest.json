@@ -1,0 +1,29 @@
+{
+  "id": "anvil-monolith",
+  "version": "2.0.0",
+  "mode": "native-v2",
+  "entry": "game/index.html",
+  "stylePack": "obsidian-monolith",
+  "title": "ANVIL MONOLITH",
+  "titleZh": "巨碑为砧",
+  "artist": "Kevin MacLeod / Custom ([Rock]_Rhinoceros.mp3)",
+  "license": "CC BY 4.0 / Local Audio",
+  "genre": "Rhythm rail racer and momentum-driven forge",
+  "genreZh": "节奏轨道竞速与惯性锻造",
+  "mechanic": "Ride a bone-chalk hammer astride one crowned iron rail. Bank around its curved face with real angular momentum. A downbeat slam flattens an ingot into a hot gold ribbon under the hammer. Brace through a crimson shock wall and its teeth act as rollers. They lock your bank and squeeze the ribbon out along that tangent. Release at the last tooth to cast a short rail across the next chasm. Aim its tip into the gold cleft of a split core and the next slam drives both halves apart. If the angle looks wrong, stay on the surviving outer lip and let the ribbon cool. The hammer's long chalk bevel shows exactly where the cast will land.",
+  "mechanicZh": "骑着骨白色锻锤，沿一根弧顶铁轨疾驰。左右压锤能绕轨面倾转，松手后仍有惯性。小节第一拍砸扁金锭，锤底便拖出一条滚烫的金带。架盾撞入猩红震墙，墙齿会像轧辊一样咬住锤头，锁定倾角，沿切线挤出金带。最后一齿掠过时松盾，金带就能在深渊上铸出一截短轨。沿锤刃的白色延长线瞄准双瓣熔核的金缝，下一锤就能把它劈开。角度不对时，沿外侧残轨绕行，让金带自行冷却。",
+  "tagline": "Strike the gold. Lay your own rail. Split the mountain.",
+  "taglineZh": "一锤熔金，铺轨过渊，劈山开碑。",
+  "audio": "audio.mp3",
+  "bpm": 123,
+  "duration": 76,
+  "key": "C minor",
+  "palette": {
+    "obsidian": "#08080A",
+    "basalt": "#16161C",
+    "boneChalk": "#ECE6DB",
+    "moltenGold": "#F0942E",
+    "crimsonCore": "#DF2935",
+    "ashMuted": "#595763"
+  }
+}

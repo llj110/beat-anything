@@ -1,0 +1,30 @@
+{
+  "id": "cyber-shinobi",
+  "version": "2.0.0",
+  "mode": "native-v2",
+  "entry": "game/index.html",
+  "stylePack": "bauhaus-kinetic",
+  "title": "CYBORG NINJA · SCISSOR RISE",
+  "titleZh": "义体忍者 · 交刃登塔",
+  "artist": "Kevin MacLeod / Custom ([Cyberpunk]_Cyborg_Ninja.mp3)",
+  "license": "CC BY 4.0 / Local Audio",
+  "genre": "Vertical rhythm wall-runner and katana score attack",
+  "genreZh": "纵向攀墙节奏动作 · 拔刀竞分",
+  "mechanic": "A cyan diamond runs up the inner face of either of two staggered monoliths. The next exposed corner across the shaft catches a thin cyan glint. Blink and the katana cuts the straight segment from your feet to that corner, splitting only the hovering sentinels it touches. The last cut hangs between its two anchors for four beats as the tower scrolls past. Run high and the next crossing clears it safely. Or slam through the glass under your feet to catch a notch below the old cut. The notch holds for one beat and aims your return at the next corner above your original takeoff. Where the blades cross, the X snaps shut on every drone threaded onto the old line. A sniper pins your landing wall with a dashed sight. Stay and deflect the shot back into its armored turret to hold your position for the return cut, or leave early and sacrifice the reflection. The tower itself shows the choice through the angle of the blade.",
+  "mechanicZh": "青色菱形贴着两座错落巨柱的内壁向上疾跑。对面可落脚的下一个棱角泛起一道青光。瞬斩沿脚下到棱角的直线掠过，只有碰到刀锋的悬空哨机会被一分为二。上一刀的残痕钉在两侧墙面，随塔身下移，保留四拍。继续上攀，可以从刀痕上方安全跃过。也可以砸穿脚下的玻璃桥，扣住刀痕下方的凹槽一拍，再朝起跳点上方的下一个棱角反斩。两刀相交如剪，沿旧痕列阵的哨机随即尽数断开。狙击炮用虚线锁定落脚侧。留在原处弹回激光，既能击穿装甲炮台，又能守住回刀的角度。提前跃走也能避开射线，但会错过反击。看刀锋的倾角，就能读出下一步。",
+  "tagline": "Leave a cut in the air. Drop below it. Cut it again.",
+  "taglineZh": "一刀留痕，坠身其下，回斩成叉。",
+  "audio": "audio.mp3",
+  "bpm": 162,
+  "duration": 76,
+  "key": "C minor",
+  "palette": {
+    "canvas": "#0E1016",
+    "surface": "#181B24",
+    "ink": "#F4F1EA",
+    "player": "#22E4D6",
+    "hazard": "#FF2E63",
+    "accent": "#F7C948",
+    "muted": "#5C6478"
+  }
+}

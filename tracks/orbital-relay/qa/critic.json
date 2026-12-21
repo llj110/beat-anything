@@ -1,0 +1,15 @@
+{
+  "aesthetics": 9,
+  "originality": 9,
+  "mechanicDepth": 8,
+  "noTextClarity": 7,
+  "dropSpectacle": 7,
+  "verdict": "approve",
+  "summary": "The engraved globe, brass hinge and pairing of a stately serif title with monospaced annotations make the whole sheet feel drawn by one hand. The compass earns its place as a controller. Changing radius changes angular speed, and a single pin buys either a mine cut or a chance at a more valuable twin link. Three idle misses in three seconds confirm that coasting carries a cost. The stills show mines, a live tether and a gated spoke, but leave the later blackouts and EMP trade-off to the blueprint. With the HUD hidden, the white probe, red mines and three orbits read instantly. The gold line could be a trail. At the drop, the new spoke changes the route, yet the bright outer scale draws my eye away from its narrow opening.",
+  "summaryZh": "排线雕刻般的地球、黄铜铰链、典雅的衬线标题和等宽注记，让整张蓝图像是出自同一人之手。圆规本身就是玩法的核心。换轨会改变角速度，钉住一颗卫星后，既能扫雷，也能留住支点，争取分值更高的双星连线。三秒内没有任何操作就失误三次，说明放任探针滑行确有代价。截图中能看到水雷、绷紧的金线和带缺口的辐条，后段的封轨与释放电磁脉冲的取舍则只能从设计稿了解。隐藏界面后，白色探针、红色水雷和三条轨道一目了然，但金线容易被看成尾迹。进入高潮时，新增的辐条改变了通行路线，过亮的外圈刻度却把视线从狭窄的安全缺口引开了。",
+  "critiques": [
+    "Give the pinned endpoint a small brass pushpin head with two breakaway ticks, one per remaining beat. Repeat that silhouette in outline on catchable satellites so the tether reads as an active tool even in a still.",
+    "At the first drop, dim the outer scale except for a short sweep that lands on the spoke. Frame the safe orbit with two opposed white drafting brackets and snap them into alignment on the downbeat to make the opening the focal point.",
+    "While a pin is live, draw a faint hatched wedge where the next shift would sweep a mine. Give an eligible twin a dashed chord preview so players can see both uses of the pin before committing."
+  ]
+}

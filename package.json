@@ -1,0 +1,33 @@
+{
+  "name": "beat-anything",
+  "version": "2.0.0",
+  "description": "Beat-Anything v2: One song in, one art-directed playable HTML5 rhythm game out — powered by Librosa, a 5-stage multi-agent Harness, 8 curated Style Packs, 8-gate + VLM Art Critic verification, and an RL Agent Arena.",
+  "type": "module",
+  "bin": {
+    "ba": "./harness/cli/ba.mjs",
+    "beat-anything": "./harness/cli/ba.mjs"
+  },
+  "scripts": {
+    "setup": "bash scripts/setup.sh",
+    "doctor": "node harness/cli/ba.mjs doctor",
+    "hub": "node harness/cli/ba.mjs hub --port 4173",
+    "verify": "node harness/cli/ba.mjs verify --all",
+    "verify:all": "node harness/cli/ba.mjs verify --all",
+    "publish": "node harness/cli/ba.mjs publish"
+  },
+  "keywords": [
+    "rhythm-game",
+    "music-game",
+    "coding-agent",
+    "agent-harness",
+    "librosa",
+    "reinforcement-learning",
+    "html5-game",
+    "beat-anything"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "playwright": "^1.58.0",
+    "three": "^0.180.0"
+  }
+}

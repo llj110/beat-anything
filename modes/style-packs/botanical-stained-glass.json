@@ -1,0 +1,29 @@
+{
+  "id": "botanical-stained-glass",
+  "name": "Cathedral Stained Glass & Brass",
+  "nameZh": "彩绘玻璃与黄铜穹顶",
+  "renderer": "2D Canvas luminous stained-glass tessellations, dark leaded outlines, backlit jewel-tone gradients & floating dust motes",
+  "palette": {
+    "naveDark": "#091514",
+    "emeraldGlass": "#17594A",
+    "sapphireGlass": "#1D3E6E",
+    "rubyThreat": "#E03A4E",
+    "amberLight": "#F5B841",
+    "brassLead": "#CFA861",
+    "ivory": "#F8F2E4"
+  },
+  "typography": "'Cinzel', 'Georgia', 'Songti SC', serif (ornate engraved title, quiet widely-spaced numerals during play)",
+  "artRules": [
+    "Frame play inside a living cathedral rose-window or stained-glass atrium where dark leaded lines and antique brass filigree separate glowing jewel facets.",
+    "Use ruby-crimson glass shards and fractured lead cracks for threats; warm backlit amber-gold glass illumination for player mastery, chimes, and Drop cathedral light-shafts.",
+    "Animate subtle drifting dust motes and volumetric diagonal sunbeams that intensify dramatically on musical Drops.",
+    "Keep diegetic health as glowing leaded glass petals or stained lantern panes."
+  ],
+  "forbidden": [
+    "No generic sci-fi HUD overlays",
+    "No flat untextured neon blocks",
+    "No converging QTE circle prompts"
+  ],
+  "summary": "Leaded cathedral stained glass & antique brass",
+  "summaryZh": "教堂彩绘玻璃与复古黄铜花饰"
+}

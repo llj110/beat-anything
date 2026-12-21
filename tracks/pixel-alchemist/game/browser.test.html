@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Copper Ladle · Browser checks</title>
+<link rel="icon" href="data:,">
+<style>
+body{background:#15111c;color:#fde6b5;font:14px monospace}
+button{font:inherit;margin:4px;padding:5px}iframe{display:block;border:1px solid #995939}
+pre{white-space:pre-wrap}
+</style>
+<button id="run">Run checks</button><button id="title">Title</button><button id="portrait">Portrait</button>
+<button data-t="3.5">Verse</button><button data-t="21.7">Raid</button><button data-t="42">Slime</button><button data-t="60.8">Lich</button><button id="hide">Toggle text</button>
+<pre id="log">Ready</pre>
+<iframe width="960" height="540" src="./index.html?auto=1" title="Game"></iframe>
+<script type="module">
+const frame=document.querySelector('iframe'),log=document.querySelector('#log');
+const w=frame.contentWindow,api=()=>w.__BA_GAME__,state=()=>api().getState();
+const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const key=code=>w.dispatchEvent(new w.KeyboardEvent('keydown',{code}));
+const check=(v,msg)=>{if(!v)throw Error(msg+' '+JSON.stringify(state()));log.textContent+='✓ '+msg+'\n'};
+async function until(condition){
+  const start=performance.now();
+  while(!condition()){
+    if(performance.now()-start>5000)throw Error('Timed out '+JSON.stringify(state()));
+    await pause(9);
+  }
+}
+const element=id=>w.document.getElementById(id);
+function size(mobile){frame.width=mobile?390:960;frame.height=mobile?764:540}
+function title(){if(state().state==='playing')api().pause();element('home').click()}
+document.querySelector('#portrait').onclick=()=>size(frame.width!=='390');
+document.querySelector('#title').onclick=title;
+document.querySelector('#hide').onclick=()=>api().setNoText(!w.document.body.classList.contains('ba-notext'));
+for(const b of document.querySelectorAll('[data-t]'))b.onclick=async()=>{
+  api().setAutoPlay(true);await api().restart();api().seek(Number(b.dataset.t));
+};
+document.querySelector('#run').onclick=async()=>{
+ try{
+  log.textContent='';size(false);title();
+  const errors=[];
+  w.addEventListener('error',e=>errors.push(e.message));
+  w.addEventListener('unhandledrejection',e=>errors.push(String(e.reason)));
+  api().setAutoPlay(false);key('Space');await until(()=>state().songTime>.17);
+  key('KeyA');key('KeyW');await until(()=>state().songTime>.38);
+  check(state().pad===6&&state().carrying===6,'Space starts, one hop per beat, gold pickup');
+  await until(()=>state().songTime>.9);key('Space');await until(()=>state().songTime>1.06);
+  check(state().hits===1&&state().score===250,'Manual corner shot scores once');
+  key('Escape');check(state().state==='paused','Escape pauses');key('KeyP');
+  await until(()=>state().state==='playing');key('KeyR');await pause(100);
+  check(state().hits===0&&state().songTime<.5,'P resumes and R resets');
+  await until(()=>state().misses>0);check(state().health===90&&state().songTime<2.5,'Idle damage before 2.5 s');
+  api().seek(23.141);await until(()=>state().misses>1);
+  check(state().songTime<25.641,'Idle damage at the drop');
+  api().setNoText(true);await pause(70);
+  check([...w.document.querySelectorAll('.ba-text-hud')].every(e=>w.getComputedStyle(e).opacity==='0'),'No-text hides the HUD');
+  api().setNoText(false);
+  for(const tier of ['standard','master','overclock']){
+    title();w.document.querySelector('[data-tier="'+tier+'"]').click();
+    const key='ba_v2_pb_pixel-alchemist_'+tier, before=localStorage.getItem(key);
+    api().setAutoPlay(true);element('ba-start-btn').click();await until(()=>state().state==='playing');
+    for(const time of [3.5,23.141,43,61,75.5]){
+      api().seek(time);await pause(100);
+      check(state().songTime>=time&&state().misses===0,tier+' · seek '+time+' s');
+    }
+    const a=state();
+    check(a.facets===4&&a.peakMultiplier===8&&a.kicks&&a.rescues&&a.sideTosses&&a.cornerShots,tier+' · '+a.hits+' doses, '+a.rescues+' rescues, all four facets');
+    await until(()=>state().state==='finished');
+    check(!element('overlay').hidden&&localStorage.getItem(key)===before,'Results shown, exhibition best unchanged');
+  }
+  check(!errors.length,'No uncaught game errors '+errors.join(', '));log.textContent+='Passed';
+ }catch(error){log.textContent+='FAILED '+error.message}
+};
+</script>
+</html>

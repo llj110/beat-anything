@@ -1,0 +1,29 @@
+{
+  "id": "vortex-breaker",
+  "version": "2.0.0",
+  "mode": "native-v2",
+  "entry": "game/index.html",
+  "stylePack": "obsidian-monolith",
+  "title": "VORTEX BREAKER",
+  "titleZh": "裂界黑涡",
+  "artist": "Kevin MacLeod / Custom ([Epic]_Black_Vortex.mp3)",
+  "license": "CC BY 4.0 / Local Audio",
+  "genre": "Orbital rhythm shooter with polarity parries",
+  "genreZh": "环轨节奏射击与极性弹反",
+  "mechanic": "A forged bone-chalk rail-pod grips the knife edge of a black hole at screen center. Coast around the rim, brake against your momentum and sight inward through revolving basalt jaws. The first molten shard through a gap cuts a fault into the near face of the core. Its gold tip shows through on the opposite rim. Hit that far end, then return to the first end to drive the third crack through the heart. A clean polarity parry leaves the shed half of your gun clamped to the rail for four beats. Your next shot fires both barrels from their separate positions. Leave the spare barrel over the fault, outrun a cave-in and pull the trigger from safety as the gap passes under it.",
+  "mechanicZh": "骨白色锻钢轨舱紧扣画面中央黑洞的视界边缘。沿弧线滑行，反向制动，瞄准旋转玄武岩甲片间的缝隙。第一枚熔金轨钉穿甲后，在星核近端凿出裂纹，对侧轨缘随即露出一道金尖。击中远端，再回击起点，第三道裂纹便会贯穿核心。迎着耀斑锋面翻转极性，半边炮身会脱落，咬住原地的轨缘四拍。下次开火时两门炮从各自的位置齐射。把副炮留在裂纹上方，驾舱冲出塌陷区，等甲缝转到副炮下方，再从安全处扣动扳机。",
+  "tagline": "Leave a gun in your wake. Shoot the same fault from both sides.",
+  "taglineZh": "留一门炮在身后，从两端击穿同一道裂隙。",
+  "audio": "audio.mp3",
+  "bpm": 162,
+  "duration": 76,
+  "key": "G minor",
+  "palette": {
+    "obsidian": "#08080A",
+    "basalt": "#16161C",
+    "boneChalk": "#ECE6DB",
+    "moltenGold": "#F0942E",
+    "crimsonCore": "#DF2935",
+    "ashMuted": "#595763"
+  }
+}

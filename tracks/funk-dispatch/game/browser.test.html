@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Funk Dispatch • Browser checks</title>
+<style>
+body{margin:2%;background:#18181f;color:#f5efe2;font:bold 14px monospace}
+button{font:inherit;padding:10px 15px;margin:0 12px 16px 0}main{display:flex;gap:1vw;align-items:start}
+iframe{width:1280px;height:720px;border:0;transform-origin:0 0;transform:scale(var(--scale))}
+#phone{width:390px;height:844px}div{width:calc(1280px * var(--scale));height:calc(844px * var(--scale));overflow:hidden}
+div+div{width:calc(390px * var(--scale))}
+</style>
+<button id="run">Run checks</button><output>Ready</output>
+<main><div><iframe id="large" title="Desktop" src="index.html?auto=1"></iframe></div>
+<div><iframe id="phone" title="Phone" src="index.html"></iframe></div></main>
+<script type="module">
+const fit=()=>document.body.style.setProperty('--scale',Math.min(1,innerWidth*.94/1670))
+fit();addEventListener('resize',fit)
+const run=document.querySelector('#run'),out=document.querySelector('output')
+const large=document.querySelector('#large').contentWindow,phone=document.querySelector('#phone').contentWindow
+const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms))
+function check(ok,name){
+  if(!ok)throw Error(name)
+  out.textContent+=' • '+name
+}
+run.onclick=async()=>{
+  run.disabled=true;out.textContent='Testing'
+  try{
+    const a=large.__BA_GAME__,b=phone.__BA_GAME__
+    for(const w of [large,phone]){
+      const api=w.__BA_GAME__
+      api.setNoText(false)
+      if(api.getState().state==='playing')api.pause()
+      if(api.getState().state!=='ready')w.document.querySelector('#close').click()
+      api.setAutoPlay(w===large)
+    }
+    const before=localStorage.getItem('ba_v2_pb_funk-dispatch_overclock')
+    for(const w of [large,phone]){
+      if(w.document.querySelector('#sound').ariaLabel==='Mute sound')w.document.querySelector('#sound').click()
+    }
+    large.document.querySelector('[data-diff="overclock"]').click()
+    large.document.getElementById('ba-start-btn').click()
+    await b.start()
+    await sleep(300)
+    a.pause()
+    check(a.getState().state==='paused'&&a.getState().difficulty==='overclock','Pause')
+    await a.resume()
+    check(a.getState().state==='playing','Resume')
+    await sleep(1750)
+    check(b.getState().health===90&&b.getState().misses===1&&b.getState().songTime<2.5,'Idle damage')
+    check(a.getState().hits>0,'Auto')
+    a.seek(27.9)
+    await sleep(1300)
+    check(a.getState().hits>=2&&a.getState().section==='drop','Seek')
+    a.setNoText(true)
+    check([...large.document.querySelectorAll('.ba-text-hud')].every(el=>large.getComputedStyle(el).opacity==='0'),'No text')
+    await b.restart()
+    check(b.getState().score===0&&b.getState().health===100,'Restart')
+    // Unranked practice from the first measured pickup.
+    b.seek(1.48)
+    const key=type=>phone.dispatchEvent(new phone.KeyboardEvent(type,{code:'KeyA'}))
+    key('keydown');key('keyup')
+    check(b.getState().ink===1&&b.getState().score===100,'Scratch')
+    b.setAutoPlay(true)
+    b.seek(66.45)
+    a.setNoText(false)
+    a.seek(73.5)
+    await sleep(2900)
+    check(a.getState().state==='finished'&&a.getState().staples[3]&&a.getState().echoCatches>0,'Final pair')
+    check(localStorage.getItem('ba_v2_pb_funk-dispatch_overclock')===before,'Unranked')
+    check(b.getState().health===100&&b.getState().staples[0],'Phone')
+    await a.restart()
+    a.seek(38)
+    await sleep(1450)
+    a.setNoText(true)
+    a.pause()
+    b.pause()
+    b.setNoText(true)
+    check(true,'PASS')
+  }catch(err){out.textContent+=' • FAIL '+err.message}
+  finally{run.disabled=false}
+}
+</script>
+</html>

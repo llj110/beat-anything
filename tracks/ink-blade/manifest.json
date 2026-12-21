@@ -1,0 +1,30 @@
+{
+  "id": "ink-blade",
+  "version": "2.0.0",
+  "mode": "native-v2",
+  "entry": "game/index.html",
+  "stylePack": "sumi-ukiyo",
+  "title": "Before the Ink Dries",
+  "titleZh": "墨未干",
+  "artist": "Kevin MacLeod / Custom ([Eastern]_Asian_Drums.mp3)",
+  "license": "CC BY 4.0 / Local Audio",
+  "genre": "Sumi-e rhythm sword duel",
+  "genreZh": "水墨节奏剑斗",
+  "mechanic": "The ronin’s blade is a loaded brush. Tap toward an attack to cut it and return to the scabbard. Hold through contact and the tip stays buried in wet ink. Strike a different direction with a fresh key while the first is still down to sweep directly from the last cut, then lift the old finger. Link left, right and overhead in any order without lifting the brush and the finished stroke paints back one lost health mark. At full health it leaves a gold-leaf impression worth a bonus. Every part of the stroke must pass through a real attack.",
+  "mechanicZh": "浪人以刀为笔。迎着来势点按，出刀后即归鞘。命中后按住不放，刀尖便留在湿墨里。下一击从另一方向袭来时，先按新键，再松旧键，刀锋就会顺着上一笔回转。左、右、上三向各接一刀，次序不限，一笔连成便能补回一道血墨。满血时则留下金箔印记，获得额外分数。每一刀都得接住实招，空挥不成笔。",
+  "tagline": "Three cuts. One unbroken brushstroke.",
+  "taglineZh": "三刀落，一笔成。",
+  "audio": "audio.mp3",
+  "bpm": 81,
+  "duration": 76,
+  "key": "E minor",
+  "palette": {
+    "paper": "#EFE7D6",
+    "paperWarm": "#E4D7BE",
+    "inkDeep": "#151412",
+    "inkWash": "#4E4A42",
+    "vermilion": "#C92A2A",
+    "goldLeaf": "#C89B3C",
+    "mist": "#D8CEB8"
+  }
+}

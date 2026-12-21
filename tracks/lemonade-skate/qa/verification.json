@@ -1,0 +1,178 @@
+{
+  "trackId": "lemonade-skate",
+  "buildId": "b824246dd4",
+  "version": "2.0.0",
+  "stylePack": "risograph-pop",
+  "title": "Digital Lemonade · Peel the Skyline",
+  "verifiedAt": "2026-12-21T14:23:07.193Z",
+  "allPassed": true,
+  "gates": {
+    "blueprint": {
+      "pass": true,
+      "stylePack": "risograph-pop",
+      "genre": "Side-scrolling rhythm skating · Rooftop graffiti",
+      "hasAllFields": true
+    },
+    "sync": {
+      "pass": true,
+      "noteCount": 207,
+      "hyperNoteCount": 249,
+      "syncRate": 100,
+      "meanErrorMs": 0
+    },
+    "groundTruth": {
+      "pass": true,
+      "realSyncRate": 100,
+      "counterfactualSyncRate": 0,
+      "deltaPct": 100
+    },
+    "controls": {
+      "pass": true,
+      "consoleErrors": [],
+      "startedState": "playing",
+      "pausedState": "paused",
+      "resumedState": "playing",
+      "restartedTime": 0.1787,
+      "autoPlayHits": 2
+    },
+    "antiDominance": {
+      "pass": true,
+      "idleDurationSec": 3,
+      "idleMisses": 1,
+      "idleHits": 0,
+      "idleHealth": 88,
+      "autoPlayHits": 2,
+      "verdict": "non-degenerate"
+    },
+    "visuals": {
+      "pass": true,
+      "frameCount": 392,
+      "animationByteDiffRatio": 0.9941,
+      "verseToDropDiffRatio": 0.9941,
+      "noTextBytes": 1100781,
+      "previewGif": "qa/preview.gif",
+      "screenshots": [
+        "qa/shot-title.png",
+        "qa/shot-verse.png",
+        "qa/shot-drop.png",
+        "qa/shot-notext.png"
+      ]
+    },
+    "visualJudge": {
+      "pass": true,
+      "verdict": "approve",
+      "canvasMetrics": {
+        "meanLum": 0.642,
+        "contrastStd": 0.259,
+        "colorfulness": 0.357,
+        "litCoverage": 1
+      },
+      "verseToDropShift": 0.9941,
+      "vlmCritic": {
+        "aesthetics": 9,
+        "originality": 9,
+        "mechanicDepth": 7,
+        "noTextClarity": 6,
+        "dropSpectacle": 8,
+        "verdict": "approve",
+        "summary": "The slanted cover type, three spot inks and curling peel give the skater a recognizable silhouette even at gameplay scale. The drop turns a line of rooftop jumps into a split between a huge cobalt billboard and a low wire against a newly coral skyline. The strongest idea is spending fresh graffiti ink on a risky grind. The ×4 multiplier is visible, but the stills never show what earned it or how later hazards change the choice. With text hidden, I can pick out the skater, roof and rattling vent immediately. The lemon wedges look like finished advertising, and the wire looks tucked behind a solid roof.",
+        "summaryZh": "封面斜体字、三色专墨和卷曲的柠檬皮一脉相承，轮滑少女缩到实机尺寸也一眼能认出。进入高潮，楼群染上珊瑚红，原先沿屋顶一路跳跃的路线分成了高处的巨幅钴蓝广告牌和低处的钢线。最有新意的取舍是要不要带着未干的喷墨冒险下切磨线。画面能看到四倍倍率，却看不出它是怎么赚到的，也看不到后期障碍如何改变选择。单看无字截图，角色、屋顶和震动的风机都很醒目，但柠檬瓣像已经印好的广告，钢线也像被实心屋顶挡在了后面。",
+        "critiques": [
+          "Leave untouched wedges as paper-white stencil outlines. Fill each one with marigold on contact and carry a matching wet fleck on the rear wheels until a bead spends it.",
+          "Cut a narrow opening in the roof lip above the first reachable bead and place the down chevron in that opening. The player should see a continuous path from the billboard to the wire.",
+          "Give the vent the same coral-and-black warning stripes as the wire end. Its three motion ticks currently do most of the work of identifying danger."
+        ]
+      }
+    },
+    "mastery": {
+      "pass": true,
+      "deterministic": true,
+      "masteryGain": 91.05,
+      "policies": {
+        "random": {
+          "score": 25500,
+          "accuracy": 8.95,
+          "maxCombo": 5,
+          "counts": {
+            "PERFECT": 8,
+            "GREAT": 17,
+            "GOOD": 14,
+            "MISS": 26
+          },
+          "falsePresses": 454,
+          "totalNotes": 65,
+          "totalReward": -63.4
+        },
+        "reactive": {
+          "score": 47600,
+          "accuracy": 75.02,
+          "maxCombo": 65,
+          "counts": {
+            "PERFECT": 7,
+            "GREAT": 58,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 65,
+          "totalReward": 47.6
+        },
+        "qLearning": {
+          "score": 65000,
+          "accuracy": 100,
+          "maxCombo": 65,
+          "counts": {
+            "PERFECT": 65,
+            "GREAT": 0,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 65,
+          "totalReward": 65
+        },
+        "oracle": {
+          "score": 65000,
+          "accuracy": 100,
+          "maxCombo": 65,
+          "counts": {
+            "PERFECT": 65,
+            "GREAT": 0,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 65,
+          "totalReward": 65
+        }
+      },
+      "learningCurve": [
+        {
+          "episode": 0,
+          "accuracy": 0,
+          "score": 0
+        },
+        {
+          "episode": 2,
+          "accuracy": 100,
+          "score": 65000
+        },
+        {
+          "episode": 5,
+          "accuracy": 100,
+          "score": 65000
+        },
+        {
+          "episode": 10,
+          "accuracy": 100,
+          "score": 65000
+        },
+        {
+          "episode": 22,
+          "accuracy": 100,
+          "score": 65000
+        }
+      ]
+    }
+  }
+}

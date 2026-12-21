@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prism Carom · BeatHub</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230e1016'/%3E%3Cpath fill='%2322e4d6' d='M16 2 31 28 16 21 1 28Z'/%3E%3Cpath fill='%23f4f1ea' d='M16 2V21L1 28Z'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--paper:#f4f1ea;--aqua:#22e4d6;--gold:#f7c948;--coral:#ff2e63;--matte:#0e1016;--rule:#ffffff28;--soft:#adb1bd;--gutter:clamp(22px,4vw,92px);--edge:clamp(14px,3.6vh,52px)}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;color:var(--paper);background:var(--matte);font:650 12px 'Space Grotesk','Inter',system-ui,sans-serif;letter-spacing:.11em;text-transform:uppercase;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+canvas,#grain{position:fixed;inset:0;width:100%;height:100%}
+#grain{opacity:.062;pointer-events:none;mix-blend-mode:screen;z-index:6}
+button,a{display:inline-flex;align-items:center;justify-content:center;gap:11px;background:none;border:0;text-decoration:none;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;padding:0;cursor:pointer;transition:color .16s,background .16s,border-color .16s}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+button:disabled{opacity:.36;cursor:default}
+button:hover:enabled,a:hover{color:var(--aqua)}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;flex:none}
+[hidden]{display:none!important}
+body.ba-notext #overlay{visibility:hidden}
+body.ba-notext .ba-text-hud { opacity: 0 !important; pointer-events: none !important; }
+header,footer{display:flex;align-items:center;justify-content:space-between;position:fixed;left:var(--gutter);right:var(--gutter);z-index:3}
+header{top:var(--edge);height:38px}
+nav{display:flex;align-items:center;gap:12px}
+header a{height:40px;font-weight:740;letter-spacing:.15em}
+header a svg{width:23px}
+#auto{gap:13px;font-size:11px;margin-right:10px;height:38px}
+.switch{width:34px;height:18px;border:1px solid #848997;border-radius:14px;padding:3px}
+.switch:after{content:'';display:block;width:10px;height:10px;border-radius:50%;background:#babfca;transition:transform .18s}
+[aria-pressed=true] .switch{border-color:var(--aqua)}
+[aria-pressed=true] .switch:after{background:var(--aqua);transform:translateX(16px)}
+.icon{width:38px;height:38px;border:1px solid var(--rule);border-radius:50%}
+.icon svg{width:17px;height:17px}
+.icon:hover:enabled{border-color:currentColor}
+#intro{position:fixed;left:8.2vw;top:49%;transform:translateY(-50%);width:min(36vw,59vh,650px)}
+.eyebrow{display:flex;align-items:center;gap:13px;font-size:clamp(10px,.85vw,15px);letter-spacing:.22em;font-weight:720}
+.shapes{display:inline-flex;align-items:center;gap:5px}
+.shapes i{height:11px;width:11px;background:var(--coral);border-radius:50%}
+.shapes i:nth-child(2){border-radius:0;background:var(--gold);clip-path:polygon(50% 0,100% 100%,0 100%);width:13px}
+.shapes i:last-child{background:var(--aqua);border-radius:0}
+h1{font:950 min(9.95vw,16.35vh,180px)/.825 'Space Grotesk',Inter,system-ui,sans-serif;letter-spacing:-.047em;margin:.21em 0 .185em -.048em}
+h1 span{display:block;color:var(--aqua)}
+.tagline{margin:0;color:#c6c8cf;letter-spacing:-.012em;font-size:clamp(13px,min(1.28vw,2.15vh),22px);text-transform:none;font-weight:450}
+.labels{display:flex;align-items:center;justify-content:space-between;margin:clamp(20px,4.9vh,64px) 0 12px;color:var(--soft);font-size:clamp(10px,.77vw,14px);letter-spacing:.15em}
+#best{color:var(--paper);margin-left:6px;font-variant-numeric:tabular-nums}
+#tiers{display:flex}
+#tiers button{flex:1;flex-direction:column;gap:3px;font-size:clamp(10px,.88vw,15px);letter-spacing:.065em;height:clamp(48px,7.7vh,86px);border:1px solid #ffffff3b;margin-left:-1px}
+#tiers button:first-child{margin:0}
+#tiers small{color:var(--soft);font-size:.92em;font-weight:500;letter-spacing:.035em}
+#tiers [aria-pressed=true]{position:relative;z-index:1;color:var(--aqua);background:#22e4d610;border-color:var(--aqua)}
+#tiers [aria-pressed=true] small{color:var(--aqua)}
+.primary{background:var(--aqua);width:100%;height:clamp(50px,8.25vh,92px);margin-top:clamp(12px,2.2vh,30px);color:var(--matte);font-size:clamp(14px,1.15vw,22px);letter-spacing:.09em;font-weight:820;position:relative}
+.primary:hover:enabled{background:var(--paper);color:var(--matte)}
+.primary svg{fill:currentColor;stroke:none;width:1.25em;height:1.25em}
+kbd{font:680 10px/1 system-ui;letter-spacing:.09em;padding:5px 7px;border:1px solid #0e101660;border-radius:4px}
+.primary kbd{position:absolute;right:5%}
+footer{bottom:var(--edge);border-top:1px solid var(--rule);padding-top:clamp(12px,2.4vh,30px)}
+.track{display:flex;align-items:center;font-weight:680;gap:12px}
+.track svg{color:var(--aqua);width:27px;height:27px}
+.meta{color:var(--soft);letter-spacing:.09em;font-size:11px;display:flex;align-items:center;gap:14px;margin-left:6px;font-weight:550}
+.meta:before{content:'';height:13px;width:1px;background:#ffffff40}
+.meta i{background:#797f8b;width:3px;height:3px;border-radius:50%}
+#guide{height:32px}
+#guide svg{width:18px}
+#live{position:fixed;top:50%;left:var(--gutter);transform:translateY(-50%);pointer-events:none}
+#live small,.stats dt{display:block;font-size:10px;color:var(--soft);letter-spacing:.17em}
+#live b{display:block;font-size:clamp(20px,2.65vw,57px);letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin:0 0 .55em}
+#risk{color:var(--gold)}
+#split{position:fixed;bottom:var(--edge);right:var(--gutter);height:42px;gap:8px;font-size:11px;color:var(--gold)}
+#split svg{width:32px;height:32px}
+#split kbd,.instructions kbd{border-color:#ffffff55;color:inherit;white-space:nowrap}
+#cue{position:fixed;bottom:calc(var(--edge) + 10px);left:var(--gutter);font-size:11px;color:var(--soft);pointer-events:none}
+#overlay{position:fixed;inset:0;display:grid;place-items:center;background:#07090edb;z-index:4;padding:20px;backdrop-filter:blur(6px)}
+.panel{width:min(445px,100%);max-height:100%;overflow:auto;text-align:left;touch-action:pan-y;padding:8px}
+h2{font-size:clamp(38px,6vh,65px);letter-spacing:-.055em;line-height:.98;margin:18px 0 24px;font-weight:900}
+.secondary{height:44px;width:100%;margin-top:6px}
+.instructions p{color:#ced0d8;text-transform:none;font-size:14px;letter-spacing:0;font-weight:450;line-height:1.55;margin:8px 0 19px}
+.instructions strong{display:flex;align-items:center;gap:9px;color:var(--aqua)}
+.instructions strong.echo{color:var(--gold)}
+.echo svg{width:28px;height:22px}
+.instructions strong:last-of-type{color:var(--gold)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}
+.stats div{padding-top:12px;border-top:1px solid var(--rule)}
+.stats dd{margin:4px 0 0;font-size:23px;letter-spacing:-.03em}
+#grade{color:var(--gold);float:right}
+#resultNote{font-size:11px;color:var(--aqua);line-height:1.7}
+@media(max-aspect-ratio:6/5){
+ #intro{left:5vw;width:43vw}
+ h1{font-size:12vw}
+ .tagline{font-size:1.5vw}
+ .primary kbd{display:none}
+ #live{top:calc(var(--edge) + 53px);transform:none;display:flex;gap:24px}
+}
+@media(max-aspect-ratio:4/5){
+ :root{--edge:2vh;--gutter:5vw}
+ header,footer{font-size:10px}
+ nav{gap:7px}
+ #auto{font-size:9px;gap:6px;margin-right:2px}
+ .icon{height:32px;width:32px}
+ #intro{left:8vw;width:84vw;top:auto;bottom:12.5vh;transform:none;text-align:center}
+ h1{font-size:min(19vw,9.5vh);margin:.14em 0 .18em}
+ .eyebrow{justify-content:center;font-size:9px}
+ .tagline{font-size:clamp(11px,3.2vw,17px)}
+ .labels{margin:2.4vh 0 8px;font-size:9px}
+ #tiers button{height:6vh;min-height:39px;font-size:10px}
+ .primary{height:6.4vh;min-height:40px;margin-top:1.5vh}
+ .track{gap:8px;display:grid;grid-template-columns:auto 1fr;row-gap:3px;font-size:9px}
+ .track svg{grid-row:span 2;width:21px}
+ .meta{font-size:9px;margin:0;gap:8px}
+ .meta:before{display:none}
+ #guide{font-size:9px;gap:5px}
+ footer{padding-top:1.4vh}
+ #cue{font-size:9px;max-width:50vw;line-height:1.6}
+ #split kbd{display:none}
+}
+@media(max-height:580px) and (orientation:landscape){
+ :root{--edge:10px}
+ header,footer{font-size:10px}
+ #intro{width:38vw;left:6vw;top:49%}
+ h1{font-size:14.5vh;margin:.12em 0 .14em}
+ .tagline{font-size:2.4vh}
+ .eyebrow,.labels{font-size:8px}
+ .labels{margin:3vh 0 6px}
+ #tiers button{font-size:9px;height:9vh;gap:0}
+ .primary{height:9vh;margin-top:2vh;font-size:11px}
+ .primary kbd{display:none}
+ footer{padding-top:4px}
+ .icon{width:30px;height:30px}
+ #cue{font-size:9px}
+}
+</style>
+</head>
+<body>
+<canvas id="stage" aria-label="Prism Carom orbital pinball table"></canvas>
+<div id="grain"></div>
+<header>
+ <a href="/beathub/" aria-label="Back to BeatHub"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span class="ba-text-hud">BeatHub</span></a>
+ <nav>
+  <button id="auto" aria-label="Auto-play" aria-pressed="false"><span class="ba-text-hud">Auto-play</span><span class="switch"></span></button>
+  <button class="icon" id="pause" aria-label="Pause" title="Pause (P)" disabled><svg viewBox="0 0 24 24"><path stroke-width="3.5" stroke-linecap="butt" d="M8 4v16M16 4v16"/></svg></button>
+  <button class="icon" id="restart" aria-label="Restart" title="Restart (R)"><svg viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 1.7 7M4 4v6h6"/></svg></button>
+ </nav>
+</header>
+<main id="intro" class="ba-text-hud">
+ <div class="eyebrow"><span class="shapes"><i></i><i></i><i></i></span>Orbital rhythm pinball</div>
+ <h1>Prism<span>Carom</span></h1>
+ <p class="tagline">Catch on the edge. Kiss the prism. Pocket the light.</p>
+ <div class="labels"><span>Difficulty</span><span>Personal best <b id="best">—</b></span></div>
+ <div id="tiers" role="group" aria-label="Difficulty">
+  <button data-level="standard" aria-pressed="true">Standard<small>1.0×</small></button>
+  <button data-level="master" aria-pressed="false">Master<small>1.5×</small></button>
+  <button data-level="overclock" aria-pressed="false">Overclock<small>2.0×</small></button>
+ </div>
+ <button class="primary" id="ba-start-btn" disabled><svg viewBox="0 0 24 24"><path d="M5 3 21 12 5 21Z"/></svg>Start game<kbd>Space</kbd></button>
+</main>
+<footer id="footer" class="ba-text-hud">
+ <div class="track"><svg viewBox="0 0 28 28"><path stroke-width="2.3" d="M2 12v5m5-9v12M12 3v22m5-16v10m5-12v15m5-11v6"/></svg>Neon Laser Horizon<span class="meta">161.5 BPM<i></i>01:16</span></div>
+ <button id="guide"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 5 2.3c-1.3 1-2 1-2 2.7m0 3h.01"/></svg>How to play</button>
+</footer>
+<div id="hud" hidden>
+ <div id="live" class="ba-text-hud"><div><small>Score</small><b id="score">000000</b></div><div><small>Chain</small><b id="chain">0</b></div><div><small>Risk</small><b id="risk">×1</b></div></div>
+ <div id="cue" class="ba-text-hud"></div>
+ <button id="split" aria-label="Prism split"><svg viewBox="0 0 32 32"><path d="M16 29V3m0 13L4 4m12 12L28 4M3 10V3h7m12 0h7v7M12 7l4-5 4 5"/></svg><span class="ba-text-hud">Split</span><kbd class="ba-text-hud">E</kbd></button>
+</div>
+<div id="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="heading" class="ba-text-hud">
+ <section class="panel">
+  <div class="eyebrow"><span class="shapes"><i></i><i></i><i></i></span>Prism Carom</div>
+  <h2><span id="grade"></span><span id="heading"></span></h2>
+  <div class="instructions" id="help">
+   <strong><kbd>A</kbd><kbd>D</kbd> Orbit</strong>
+   <p>Use the arrow keys, point, or drag to steer the turquoise mirror. Meet each red bolt at the rim. Four misses end the run.</p>
+   <strong><kbd>Space</kbd> Snap-lock</strong>
+   <p>Tap, click or press Space on contact. Catch near a tip to angle the return. Each gold tick doubles risk up to ×8. Miss the pocket and risk resets after scoring.</p>
+   <strong class="echo"><svg aria-hidden="true" viewBox="0 0 28 22"><path d="M7 5a9 9 0 1 1 0 12M7 5 2 4l7 4M7 17l-5 1 7-4"/><path fill="currentColor" d="m14 5 6 6-6 6-6-6z"/></svg>Pocket echo</strong>
+   <p>Bank a locked shot in an open corner to keep your multiplier. The gold diamond retraces your shot to intercept a matching bolt within eight beats.</p>
+   <strong><kbd>E</kbd><kbd>Shift</kbd> Prism split</strong>
+   <p>Fill three facets with pocket shots, then split returns for four beats. Shatter all three wall teeth or slip through the gap. Dodge sweeping beams or bank into their pivot.</p>
+  </div>
+  <div id="results" hidden><dl class="stats"></dl><div id="resultNote"></div></div>
+  <button class="primary" id="action"></button>
+  <button class="secondary" id="menu">Title screen</button>
+ </section>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

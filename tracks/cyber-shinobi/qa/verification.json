@@ -1,0 +1,178 @@
+{
+  "trackId": "cyber-shinobi",
+  "buildId": "4ad59114e3",
+  "version": "2.0.0",
+  "stylePack": "bauhaus-kinetic",
+  "title": "CYBORG NINJA · SCISSOR RISE",
+  "verifiedAt": "2026-12-21T14:43:03.644Z",
+  "allPassed": true,
+  "gates": {
+    "blueprint": {
+      "pass": true,
+      "stylePack": "bauhaus-kinetic",
+      "genre": "Vertical rhythm wall-runner and katana score attack",
+      "hasAllFields": true
+    },
+    "sync": {
+      "pass": true,
+      "noteCount": 280,
+      "hyperNoteCount": 318,
+      "syncRate": 100,
+      "meanErrorMs": 0
+    },
+    "groundTruth": {
+      "pass": true,
+      "realSyncRate": 100,
+      "counterfactualSyncRate": 0,
+      "deltaPct": 100
+    },
+    "controls": {
+      "pass": true,
+      "consoleErrors": [],
+      "startedState": "playing",
+      "pausedState": "paused",
+      "resumedState": "playing",
+      "restartedTime": 0.176,
+      "autoPlayHits": 3
+    },
+    "antiDominance": {
+      "pass": true,
+      "idleDurationSec": 3,
+      "idleMisses": 4,
+      "idleHits": 0,
+      "idleHealth": 20,
+      "autoPlayHits": 3,
+      "verdict": "non-degenerate"
+    },
+    "visuals": {
+      "pass": true,
+      "frameCount": 430,
+      "animationByteDiffRatio": 0.994,
+      "verseToDropDiffRatio": 0.994,
+      "noTextBytes": 1046788,
+      "previewGif": "qa/preview.gif",
+      "screenshots": [
+        "qa/shot-title.png",
+        "qa/shot-verse.png",
+        "qa/shot-drop.png",
+        "qa/shot-notext.png"
+      ]
+    },
+    "visualJudge": {
+      "pass": true,
+      "verdict": "approve",
+      "canvasMetrics": {
+        "meanLum": 0.162,
+        "contrastStd": 0.089,
+        "colorfulness": 0.353,
+        "litCoverage": 1
+      },
+      "verseToDropShift": 0.994,
+      "vlmCritic": {
+        "aesthetics": 9,
+        "originality": 9,
+        "mechanicDepth": 7,
+        "noTextClarity": 6,
+        "dropSpectacle": 8,
+        "verdict": "approve",
+        "summary": "The raked title lettering, angular ninja and sliced sun give the same blade a presence across both screens. The drop earns its wider shaft by putting a sniper sight across the slash while a drone crowds the landing. The strongest idea is using the height of a return cut to turn an earlier stroke into a trap. The stills show a banked ×4 and an available ×8, but neither the crossing payoff nor the later phases are visible. The mastery test establishes a timing advantage without showing whether banking Focus rewards strategic play. In the text-free frame, I can pick out the cyan diamond and the walls immediately. I lose the upper drone against the sun and can't tell whether the cyan line marks a past cut or my next move.",
+        "summaryZh": "倾斜的标题字、棱角分明的忍者和被一刀切开的落日，让封面与实战画面有了统一的刀锋感。高潮段拉宽井道，狙击瞄线与刀光交错，落点又有无人机逼近，空间和压力同时升级。最有新意的是用回斩高度把上一刀变成陷阱。画面能看出当前有 ×4、可发动 ×8，但没展示交刃收益和后两阶段。自动测试证明了精准踩拍的优势，尚不足以判断攒能量择机释放的策略价值。单看无字帧，青色菱形和两侧墙体一眼可辨，但上方无人机隐没在红日里，青线也难分是上一刀的残痕还是下一步的路线。",
+        "critiques": [
+          "Give coral drones a thin ivory outer rim when they overlap the sun. The upper drone in the text-free frame currently loses its silhouette against the disc.",
+          "Let a spent slash decay to a hairline with fixed end caps. Reserve the bright cyan arrowhead for the next reachable ledge so the player can distinguish history from direction.",
+          "Stage one clean scissor kill in the first drop. Keep the old stroke visible through the slam, flash the intersection on the return beat and split the drones along the old stroke together."
+        ]
+      }
+    },
+    "mastery": {
+      "pass": true,
+      "deterministic": true,
+      "masteryGain": 85.18,
+      "policies": {
+        "random": {
+          "score": 46100,
+          "accuracy": 14.82,
+          "maxCombo": 5,
+          "counts": {
+            "PERFECT": 21,
+            "GREAT": 25,
+            "GOOD": 19,
+            "MISS": 42
+          },
+          "falsePresses": 420,
+          "totalNotes": 107,
+          "totalReward": -50.5
+        },
+        "reactive": {
+          "score": 77300,
+          "accuracy": 74.09,
+          "maxCombo": 107,
+          "counts": {
+            "PERFECT": 8,
+            "GREAT": 99,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 107,
+          "totalReward": 77.3
+        },
+        "qLearning": {
+          "score": 107000,
+          "accuracy": 100,
+          "maxCombo": 107,
+          "counts": {
+            "PERFECT": 107,
+            "GREAT": 0,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 107,
+          "totalReward": 107
+        },
+        "oracle": {
+          "score": 107000,
+          "accuracy": 100,
+          "maxCombo": 107,
+          "counts": {
+            "PERFECT": 107,
+            "GREAT": 0,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 107,
+          "totalReward": 107
+        }
+      },
+      "learningCurve": [
+        {
+          "episode": 0,
+          "accuracy": 0,
+          "score": 0
+        },
+        {
+          "episode": 2,
+          "accuracy": 100,
+          "score": 107000
+        },
+        {
+          "episode": 5,
+          "accuracy": 100,
+          "score": 107000
+        },
+        {
+          "episode": 10,
+          "accuracy": 100,
+          "score": 107000
+        },
+        {
+          "episode": 22,
+          "accuracy": 100,
+          "score": 107000
+        }
+      ]
+    }
+  }
+}

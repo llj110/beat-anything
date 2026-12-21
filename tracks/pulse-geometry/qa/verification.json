@@ -1,0 +1,178 @@
+{
+  "trackId": "pulse-geometry",
+  "buildId": "9b48c26c19",
+  "version": "2.0.0",
+  "stylePack": "bauhaus-kinetic",
+  "title": "Double Cut",
+  "verifiedAt": "2026-12-21T12:55:04.084Z",
+  "allPassed": true,
+  "gates": {
+    "blueprint": {
+      "pass": true,
+      "stylePack": "bauhaus-kinetic",
+      "genre": "Free-movement rhythm bullet hell",
+      "hasAllFields": true
+    },
+    "sync": {
+      "pass": true,
+      "noteCount": 221,
+      "hyperNoteCount": 243,
+      "syncRate": 100,
+      "meanErrorMs": 0
+    },
+    "groundTruth": {
+      "pass": true,
+      "realSyncRate": 100,
+      "counterfactualSyncRate": 0,
+      "deltaPct": 100
+    },
+    "controls": {
+      "pass": true,
+      "consoleErrors": [],
+      "startedState": "playing",
+      "pausedState": "paused",
+      "resumedState": "playing",
+      "restartedTime": -0.2392,
+      "autoPlayHits": 13
+    },
+    "antiDominance": {
+      "pass": true,
+      "idleDurationSec": 3,
+      "idleMisses": 3,
+      "idleHits": 0,
+      "idleHealth": 25,
+      "autoPlayHits": 13,
+      "verdict": "non-degenerate"
+    },
+    "visuals": {
+      "pass": true,
+      "frameCount": 467,
+      "animationByteDiffRatio": 0.9936,
+      "verseToDropDiffRatio": 0.9936,
+      "noTextBytes": 266077,
+      "previewGif": "qa/preview.gif",
+      "screenshots": [
+        "qa/shot-title.png",
+        "qa/shot-verse.png",
+        "qa/shot-drop.png",
+        "qa/shot-notext.png"
+      ]
+    },
+    "visualJudge": {
+      "pass": true,
+      "verdict": "approve",
+      "canvasMetrics": {
+        "meanLum": 0.112,
+        "contrastStd": 0.079,
+        "colorfulness": 0.352,
+        "litCoverage": 1
+      },
+      "verseToDropShift": 0.9936,
+      "vlmCritic": {
+        "aesthetics": 9,
+        "originality": 9,
+        "mechanicDepth": 8,
+        "noTextClarity": 6,
+        "dropSpectacle": 8,
+        "verdict": "revise",
+        "summary": "The title’s twin slashes cut straight through its artwork, and the same crisp geometry and restrained palette carry into play. The standout idea is spending a dash close to danger to carve an escape route one beat later. The drop trades broad, broken arcs for a central spiral and crossing sweeps, making the choice of where to leave that cut more interesting. The multiplier is visible, though the frames give little indication of which risks raise it. In the text-free frame I can pick out the cyan player, coral hazards and arena boundary immediately. I can’t tell which of the overlapping cyan outlines will open a gap or how close the next beat is.",
+        "summaryZh": "标题里的双斜杠一路切进右侧主图，利落的几何造型和克制的配色也延续到了实战。最有新意的是冒险贴着弹幕冲刺，给下一拍的自己切出一条退路。高潮段从缺口宽阔的圆弧转为中央螺旋弹幕与交叉扫射，切痕留在哪里更值得权衡。画面能看见分数倍率，却很难看出哪些冒险动作能让倍率提升。只看无字画面，青色玩家、珊瑚红威胁和场地边界一眼可辨，但几道青色轮廓叠在一起，看不出哪一道会切开弹幕，也看不出离下一拍还有多久。",
+        "critiques": [
+          "Reserve the bright cyan capsule for the cut waiting to fire. Fade the expanding echoes to charcoal as soon as the gap opens, and mark the two freshly severed coral ends with short cyan caps for the gap’s lifetime.",
+          "Give the beat one consistent cue on the player. Move the two short ticks above the diamond together over each beat and flash them ivory at contact. Keep the hollow center dedicated to dash readiness.",
+          "Make the scoring tradeoff visible at the point of play. When a risky action earns multiplier progress, flash a small gold chevron at the contact point and echo it beside the multiplier. Leave ordinary movement and empty dashes unaccented."
+        ]
+      }
+    },
+    "mastery": {
+      "pass": true,
+      "deterministic": true,
+      "masteryGain": 86.94,
+      "policies": {
+        "random": {
+          "score": 39000,
+          "accuracy": 13.06,
+          "maxCombo": 6,
+          "counts": {
+            "PERFECT": 19,
+            "GREAT": 20,
+            "GOOD": 15,
+            "MISS": 31
+          },
+          "falsePresses": 438,
+          "totalNotes": 85,
+          "totalReward": -51.5
+        },
+        "reactive": {
+          "score": 63400,
+          "accuracy": 76.28,
+          "maxCombo": 85,
+          "counts": {
+            "PERFECT": 13,
+            "GREAT": 72,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 85,
+          "totalReward": 63.4
+        },
+        "qLearning": {
+          "score": 85000,
+          "accuracy": 100,
+          "maxCombo": 85,
+          "counts": {
+            "PERFECT": 85,
+            "GREAT": 0,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 85,
+          "totalReward": 85
+        },
+        "oracle": {
+          "score": 85000,
+          "accuracy": 100,
+          "maxCombo": 85,
+          "counts": {
+            "PERFECT": 85,
+            "GREAT": 0,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 85,
+          "totalReward": 85
+        }
+      },
+      "learningCurve": [
+        {
+          "episode": 0,
+          "accuracy": 0,
+          "score": 0
+        },
+        {
+          "episode": 2,
+          "accuracy": 83.2,
+          "score": 69700
+        },
+        {
+          "episode": 5,
+          "accuracy": 100,
+          "score": 85000
+        },
+        {
+          "episode": 10,
+          "accuracy": 100,
+          "score": 85000
+        },
+        {
+          "episode": 22,
+          "accuracy": 100,
+          "score": 85000
+        }
+      ]
+    }
+  }
+}

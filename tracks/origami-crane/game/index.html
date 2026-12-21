@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Senbazuru · 千羽鶴</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23bf3325'/%3E%3Cpath fill='%23fff7e1' d='M5 26l21 6L16 9l23 24 12-14 9 6-9-2-14 18-16 12 5-15Z'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#221e18;--red:#af3022;--gold:#b18c46;--paper:#f5ecdb;--rule:#79634273;--serif:Georgia,'Songti SC','Noto Serif SC',serif;--display:Baskerville,'Times New Roman','Songti SC',serif}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font-family:var(--serif);user-select:none;-webkit-user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+button,a{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;border:0;padding:0;background:none;text-decoration:none;touch-action:none}
+button:disabled{opacity:.38;cursor:default}
+button:enabled:hover,a:hover{color:var(--red)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+body.ba-notext .ba-text-hud { opacity: 0 !important; pointer-events: none !important; }
+canvas,#grain{position:fixed;inset:0;width:100%;height:100%}
+#grain{pointer-events:none;z-index:10;opacity:.22;mix-blend-mode:multiply}
+svg{width:1.4em;height:1.4em;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+nav,.tools,#auto,nav a,.row,.keys,.button,.options,footer,.best,.heading,.eyebrow,.actions{display:flex;align-items:center}
+nav{position:fixed;inset:max(env(safe-area-inset-top),3.4vh) 3.5vw auto;justify-content:space-between;z-index:4;font-size:clamp(14px,1.21vw,21px)}
+nav a,#auto,.tools{gap:.75em}
+nav button,nav a{min-height:38px;display:grid;place-items:center}
+nav a{display:flex}
+.tools>button:not(#auto){width:2em}
+#auto{margin-right:.45em}
+.switch{width:2.25em;height:1.17em;border:1px solid;border-radius:1em;padding:.15em;display:flex;align-items:center}
+.switch::before{content:"";width:.73em;height:.73em;border-radius:100%;background:currentColor;transition:transform .2s}
+[aria-pressed=true] .switch{color:var(--red)}
+[aria-pressed=true] .switch:before{transform:translateX(1.06em)}
+.separator{height:1.2em;border-left:1px solid var(--rule);margin-right:.3em}
+#title{position:absolute;top:47%;left:10%;transform:translateY(-50%);width:36vw;font-size:min(1.19vw,2.22vh)}
+.heading{gap:1.1em;margin:.68em 0 .8em}
+h1,h2,p{margin:0;font-weight:400}
+h1{font:normal 6.56em/.99 var(--display);letter-spacing:-.06em;margin-left:-.052em}
+.seal{display:inline-block;writing-mode:vertical-rl;border-radius:.13em;color:var(--paper);background:var(--red);padding:.25em .12em;font:600 1.26em/1.09 'STKaiti','Songti SC',serif;letter-spacing:.09em;box-shadow:0 0 0 1.2px var(--paper),0 0 0 2.4px var(--red);transform:rotate(3deg)}
+.eyebrow,.options button,.kicker{font:600 .8em var(--serif);text-transform:uppercase;letter-spacing:.19em}
+.eyebrow{color:var(--red);gap:1.35em;letter-spacing:.29em}
+.eyebrow:before{content:"";width:3.5em;height:1px;background:var(--red)}
+.subtitle{font:italic 1.58em/1.35 var(--display);color:#4f4335}
+.options{margin:3.2em 0 2.2em;gap:2em;width:max-content}
+.options button{position:relative;letter-spacing:.11em;line-height:1.65;min-width:7em;padding:.4em 0 .65em;border-bottom:1px solid var(--rule);color:#594e41}
+.options button span{display:block;font-size:1.15em;font-weight:400;letter-spacing:.045em}
+.options button[aria-pressed=true]{color:var(--red);border-bottom:2px solid}
+.options button[aria-pressed=true]:after{content:"";position:absolute;width:.54em;height:.54em;bottom:0;left:50%;background:currentColor;transform:translate(-50%,75%) rotate(45deg)}
+.button{position:relative;justify-content:center;color:#fff6e4;gap:1em;padding:.85em 1.95em;font:normal 1.42em/1.2 var(--display);letter-spacing:.045em;isolation:isolate}
+.button:before{content:"";position:absolute;inset:-4% -2%;z-index:-1;background:linear-gradient(96deg,#a62c1ed9,#b72f20 21%,#bb3420 85%,#bc3c23c7);clip-path:polygon(0 7%,13% 5%,3% 2%,81% 3%,97% 0,92% 4%,100% 6%,98% 14%,99% 24%,97% 25%,99% 29%,97% 59%,100% 60%,97% 67%,99% 92%,88% 93%,98% 97%,66% 96%,36% 100%,2% 97%,9% 92%,0 95%,2% 89%,1% 76%,3% 73%,0 70%,2% 18%,0 20%,3% 13%)}
+.button:hover:enabled{color:white;filter:brightness(1.1)}
+.button svg{fill:currentColor;stroke:none;width:1.52em}
+kbd{font:normal .83em var(--serif);line-height:1;letter-spacing:.06em;padding:.33em .5em;min-width:1.95em;text-align:center;border:1px solid;border-radius:3px}
+.button kbd{font:normal .55em var(--serif);border-color:#fff9;letter-spacing:.12em}
+.best{margin-top:1.65em;gap:.7em;color:#584931;font-size:.96em;letter-spacing:.025em}
+.best svg{color:#987025;width:1.19em}
+.best b{font-weight:400;color:var(--ink)}
+footer{position:absolute;bottom:max(4.8vh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);gap:2.2em;font-size:clamp(13px,1.14vw,20px);white-space:nowrap}
+.keys{gap:.64em}
+.keys kbd{background:#fff4df55;border-color:#59463199}
+.keys i{font-size:.84em;opacity:.74}
+footer .guide{border-bottom:1px solid var(--rule);padding:.35em 0}
+#hud{position:absolute;top:3.7vh;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none;font-variant-numeric:tabular-nums}
+#score{font:clamp(24px,2.4vw,40px) var(--display);letter-spacing:.06em}
+#combo{margin-left:.55em;color:white;background:var(--red);padding:.18em .44em;display:inline-block;transform:rotate(-3deg);font-size:.9em}
+#phase{font-size:.72em;letter-spacing:.19em;text-transform:uppercase;margin-top:.35em}
+.storm{--ink:#fff4e1;--red:#ff8b65;--rule:#fff5d986}
+.storm #combo{background:#b53427}
+#stamp{position:absolute;pointer-events:none;font:700 clamp(25px,3vw,55px) 'STKaiti','Songti SC',serif;color:var(--red);border:.055em solid;padding:.04em;line-height:1.02}
+#panel{position:fixed;inset:0;background:#1e1b1566;display:grid;place-items:center;z-index:5}
+.sheet{width:min(92vw,29em);max-height:94vh;overflow:auto;touch-action:pan-y;background:linear-gradient(115deg,#f9f1df,#ede0c9);padding:2em 2.4em;box-shadow:0 12px 45px #24170f38;outline:1px solid #a883446e;outline-offset:-.55em;color:#261f17;--red:#aa3421;--rule:#79634273;font-size:clamp(14px,2.15vh,20px)}
+h2{font:normal 2.35em var(--display);letter-spacing:-.035em;margin:.24em 0 .4em}
+.sheet p{line-height:1.48;margin:.75em 0}
+.sheet .kicker,.sheet strong{color:var(--red)}
+.actions{margin-top:1.35em;justify-content:space-between;gap:1em}
+.actions .button{font-size:1.16em;padding:.7em 1.5em}
+.row{justify-content:space-between;padding:.45em 0;border-bottom:1px solid var(--rule)}
+#touch{position:absolute;bottom:max(env(safe-area-inset-bottom),2vh);inset-inline:4vw;display:flex;justify-content:space-between;pointer-events:none}
+#touch button{pointer-events:auto;display:flex;align-items:center;gap:.5em;font-size:clamp(13px,1.2vw,19px);padding:.7em .9em;background:#efe5cfdf;color:#33291b;border:1px solid #9a805a95;border-radius:3px}
+#touch button:active,#touch .down{background:#af3022;color:white}
+#touch button:first-child{margin-right:auto}
+#touch button:last-child{margin-left:1.1em}
+@media(max-aspect-ratio:1/1){
+ #title{font-size:min(2.55vw,1.49vh);top:64%;left:50%;width:max-content;transform:translate(-50%,-50%);text-align:center}
+ .heading,.best,.eyebrow{justify-content:center}
+ .eyebrow:before{display:none}
+ .options{margin:2.25em auto 1.85em;gap:2.55em}
+ .options button{font-size:1em}
+ #ba-start-btn{margin:auto;font-size:1.7em}
+ .best{font-size:1.18em}
+ footer{font-size:12px;gap:1.1em;flex-wrap:wrap;justify-content:center;width:92vw;bottom:3vh}
+ footer .separator,.keys i{display:none}
+ #hud{top:10vh}
+ nav{top:max(env(safe-area-inset-top),1.8vh)}
+ .tools{gap:.4em}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #title{font-size:min(1.3vw,2.48vh);top:49%}
+ .options{margin:1.65em 0}
+ .best{margin-top:1.2em}
+ footer{bottom:3vh;font-size:11px}
+ nav{top:1vh;font-size:12px}
+ .sheet{font-size:13px}
+}
+</style>
+</head>
+<body>
+<canvas id="world" aria-label="Paper crane flying through the mountains"></canvas>
+<div id="grain"></div>
+<nav class="ba-text-hud">
+ <a href="/beathub/" aria-label="Back to BeatHub"><svg viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg>BeatHub</a>
+ <div class="tools">
+  <button id="auto" aria-pressed="false">Auto-Play<span class="switch"></span></button>
+  <span class="separator"></span>
+  <button id="pause" disabled title="Pause (P)" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></svg></button>
+  <button id="restart" title="Restart (R)" aria-label="Restart"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.4 8.4 0 1 1 1 7"/></svg></button>
+ </div>
+</nav>
+<main id="title" class="ba-text-hud">
+ <div class="eyebrow">Rhythm flight</div>
+ <div class="heading"><h1>Senbazuru</h1><span class="seal" lang="ja">千羽鶴</span></div>
+ <p class="subtitle">Fold the sky beneath your wings.</p>
+ <div class="options" role="group" aria-label="Difficulty">
+  <button data-diff="standard" aria-pressed="true">Standard<span>1.0×</span></button>
+  <button data-diff="master" aria-pressed="false">Master<span>1.5×</span></button>
+  <button data-diff="overclock" aria-pressed="false">Overclock<span>2.0×</span></button>
+ </div>
+ <button id="ba-start-btn" class="button" disabled><svg viewBox="0 0 36 28"><path d="M0 10l15 5L8 1l15 14L31 7l5 4-5-1-10 12-10 5 4-8zm16 9-4 6 9-8z" fill-rule="evenodd"/></svg>Begin Flight<kbd>SPACE</kbd></button>
+ <div class="best"><svg viewBox="0 0 24 24"><path d="M6 4h12v3c0 10-12 10-12 0ZM6 6H2q0 6 6 6m10-6h4q0 6-6 6m-4 3v5m-5 1h10"/></svg>Personal Best <b id="best">—</b></div>
+</main>
+<footer id="legend" class="ba-text-hud">
+ <span class="keys"><kbd>W</kbd> Flap</span>
+ <span class="keys"><kbd>S</kbd> Fold <i>hold</i></span>
+ <span class="keys"><kbd>D</kbd> Gust</span>
+ <span class="separator"></span>
+ <button class="guide" id="guide">Flight guide</button>
+</footer>
+<div id="hud" class="ba-text-hud" hidden><div><span class="ba-text-hud" id="score"></span><span class="ba-text-hud" id="combo"></span></div><div class="ba-text-hud" id="phase"></div></div>
+<div id="stamp" class="ba-text-hud" hidden></div>
+<div id="touch" hidden>
+ <button data-action="flap" aria-label="Flap"><svg viewBox="0 0 24 24"><path d="m2 17 10-11 10 11-10-5z"/></svg><span class="ba-text-hud">Flap</span></button>
+ <button data-action="fold" aria-label="Hold to fold"><svg viewBox="0 0 24 24"><path d="m2 6 10 13L22 6 12 11z"/></svg><span class="ba-text-hud">Fold</span></button>
+ <button data-action="gust" aria-label="Gust"><svg viewBox="0 0 24 24"><path d="M2 9h10a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3m-12 6h10a3 3 0 1 1-3 3"/></svg><span class="ba-text-hud">Gust</span></button>
+</div>
+<div id="panel" class="ba-text-hud" role="dialog" aria-modal="true" aria-labelledby="panelTitle" hidden>
+ <div class="sheet">
+  <div class="kicker" id="kicker"></div>
+  <h2 id="panelTitle"></h2>
+  <div id="content"></div>
+  <div class="actions"><button class="button" id="primary"></button><button id="secondary"></button></div>
+ </div>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

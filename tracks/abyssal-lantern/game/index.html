@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#041e20">
+<link rel="preload" href="nave.png" as="image">
+<title>Ripples · The Lantern Koi</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23051e21' rx='9'/%3E%3Cpath d='M20 33Q6 22 20 5Q34 22 20 33M20 33Q3 33 3 16Q17 17 20 33M20 33Q37 33 37 16Q23 17 20 33' fill='%23f8bf61' stroke='%23051e21'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{--gold:#edc47d;--paper:#fff3d8;--edge:clamp(15px,3.15vw,62px);--unit:min(1vw,1.72vh);--serif:'Cinzel',Georgia,'Songti SC',serif;color:var(--paper);font:16px var(--serif);background:#041c20}
+body{margin:0;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+[hidden]{display:none!important}
+body.ba-notext .ba-text-hud { opacity: 0 !important; pointer-events: none !important; }
+.ba-notext .ba-text-hud *{pointer-events:none!important}
+button,a{color:inherit;text-decoration:none;font:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .2s,filter .2s,background-color .2s,transform .2s}
+button:hover,a:hover{color:#ffe2a2;filter:brightness(1.2)}
+button:active{transform:scale(.97)}
+button:focus-visible,a:focus-visible{outline:2px solid #ffda88;outline-offset:5px}
+button:disabled{cursor:wait;filter:saturate(.5)}
+svg{width:21px;height:21px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+#cover,#water,.shade{position:fixed;inset:0;width:100%;height:100%}
+#cover{background:url(lantern.png) center/100% 100% no-repeat}
+#cover:after{content:"";position:absolute;inset:0;background:linear-gradient(#001717aa,transparent 14%,transparent 84%,#001317cd),radial-gradient(ellipse 32% 55% at 25% 50%,#00161955,transparent)}
+body:not(.menu) #cover{display:none}
+#water{touch-action:none}
+.menu #water{pointer-events:none}
+header,footer{position:fixed;left:var(--edge);right:var(--edge);display:flex;align-items:center;justify-content:space-between;pointer-events:none;text-shadow:0 2px 8px #001011}
+header{top:clamp(10px,3vh,40px);z-index:5}
+footer{bottom:clamp(10px,3.5vh,45px)}
+header>*,footer>*{pointer-events:auto}
+header button,header a,footer button,footer span,.row{display:flex;align-items:center;gap:11px;min-height:40px}
+header button,header a,footer button,footer span{font-size:clamp(13px,1.15vw,18px);letter-spacing:.035em;text-shadow:inherit}
+header svg,footer svg,#record svg{color:var(--gold)}
+header .row{gap:clamp(14px,1.8vw,36px)}
+#auto i{position:relative;display:inline-block;width:35px;height:18px;border:1px solid #ecc988be;border-radius:18px;background:#051e20c9}
+#auto i:before{content:"";position:absolute;width:10px;height:10px;background:var(--gold);border-radius:50%;top:3px;left:4px;transition:transform .2s}
+#auto[aria-pressed=true] i{background:#287362;border-color:#ffde8f}
+#auto[aria-pressed=true] i:before{transform:translateX(15px);background:#fff5c4;box-shadow:0 0 7px #ffdb68}
+#sound{border-left:1px solid #fae1ae66;min-height:19px;padding-left:clamp(14px,1.6vw,32px)}
+body.menu .in-game,body:not(.menu) .in-menu{display:none!important}
+#front{position:absolute;top:49%;left:25%;transform:translate(-50%,-50%);text-align:center;width:calc(37 * var(--unit));font-size:var(--unit)}
+.crest{display:flex;align-items:center;justify-content:center;color:var(--gold);gap:1.1em}
+.crest svg{width:6.8em;height:4.6em;stroke-width:1.55;filter:drop-shadow(0 0 9px #ffb12435)}
+.crest i,.line{position:relative;width:7em;height:1px;background:linear-gradient(90deg,transparent,#d7ac64)}
+.crest i:after,.line:after{content:"";position:absolute;right:-.12em;top:50%;width:.41em;height:.41em;transform:translateY(-50%) rotate(45deg);background:#efc378}
+.crest i:last-child,.line:last-child{transform:scaleX(-1)}
+h1,h2,p{font-weight:400;margin:0}
+h1{font-family:'Cinzel',Georgia,'Songti SC',serif;font-size:7.45em;letter-spacing:.044em;text-indent:.044em;line-height:1.13;text-transform:uppercase;background:linear-gradient(#fffef0 16%,#fff4d1 52%,#dfad64 95%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 9px #071918)}
+#sub{display:flex;gap:.95em;justify-content:center;align-items:center;color:var(--gold);text-transform:uppercase;letter-spacing:.29em;font-size:1.62em;line-height:1.5}
+#sub .line{width:2.2em}
+#sub .line:after{width:.29em;height:.29em}
+#tag{font-style:italic;line-height:1.48;font-size:max(14px,1.43em);margin:1.12em 0 1.58em;color:#f2e8d6;text-shadow:0 1px 5px #02141c}
+#tiers{display:flex;justify-content:center;gap:.8em}
+#tiers button{position:relative;width:31.8%;height:5.5em;font-size:1em;background:#041e20bb;border:1px solid #baab7e73;border-radius:3px;display:grid;align-content:center;gap:.37em}
+#tiers button[aria-pressed=true]{border-color:#ffda88;background:linear-gradient(110deg,#296655ae,#194838cf);box-shadow:inset 0 0 0 3px #0a2a24,inset 0 0 0 4px #caa15366,0 0 18px #ffbd4c17;color:#ffde99}
+#tiers [aria-pressed=true]:before{content:"";position:absolute;top:0;left:50%;width:.6em;height:.6em;background:#ffdc8c;transform:translate(-50%,-50%) rotate(45deg);outline:2px solid #15372c}
+#tiers b{font-weight:400;font-size:max(10px,1.06em);letter-spacing:.08em;text-transform:uppercase}
+#tiers small{font-size:max(11px,1.15em);letter-spacing:.09em;color:var(--gold)}
+.start{--shape:polygon(0 50%,5% 0,95% 0,100% 50%,95% 100%,5% 100%);position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:.87em;width:16.8em;height:3.06em;margin-top:1.45em;font-size:1.55em;letter-spacing:.16em;text-transform:uppercase;color:#262616;background:linear-gradient(#fff1b3,#cf9034);clip-path:var(--shape);font-weight:500}
+.start:before,.start:after{content:"";position:absolute;inset:1px;z-index:-1;clip-path:var(--shape);background:#443619}
+.start:after{inset:4px;background:linear-gradient(105deg,#d59945,#f6d589 30%,#fff0b7 52%,#f3cc79 79%,#d5943e)}
+.start svg{width:.83em;height:.83em;fill:currentColor;stroke:none}
+.start:hover{color:#151f15;filter:brightness(1.13)}
+#record{display:flex;align-items:center;gap:.65em;justify-content:center;margin:1.22em auto 0;font-size:max(12px,1.13em);letter-spacing:.055em;color:#dfd7be}
+#record svg{width:1.24em;height:1.24em}
+#pb{color:#f5d38b;font-variant-numeric:lining-nums;letter-spacing:.08em}
+footer span{font-size:clamp(12px,1.03vw,17px);font-style:italic;color:#eee0c5}
+.shade{display:grid;place-items:center;z-index:6;background:#001316a8;backdrop-filter:blur(6px);padding:16px}
+.panel{width:min(465px,94vw);max-height:93vh;overflow-y:auto;touch-action:pan-y;background:radial-gradient(ellipse at top,#133f39,#041e21 74%);border:1px solid #d5ad60;outline:1px solid #d5ad6066;outline-offset:-6px;text-align:center;padding:clamp(20px,4vh,38px) clamp(22px,4vw,44px);box-shadow:0 24px 80px #001215aa}
+.panel h2{font-size:clamp(26px,4.4vh,40px);color:#ffe3ab}
+.panel .start{font-size:16px;max-width:96%}
+.panel p{line-height:1.5;color:#e2e1d1;margin-top:1em}
+.panel .secondary{margin:20px auto 0;display:block;font-size:15px;color:var(--gold)}
+.panel strong{color:var(--gold);font-weight:normal}
+#guide p{text-align:left;font-size:15px}
+#stats{margin:15px 0 0;font-variant-numeric:lining-nums tabular-nums}
+#stats div{display:flex;justify-content:space-between;border-bottom:1px solid #caa46633;padding:7px 1px;color:#e9ddc6}
+#stats dd{color:#ffdc98}
+#rank{font-size:36px;color:#ffda84;margin-top:.35em;letter-spacing:.08em}
+#readout,#hint,#skills{position:fixed;left:50%;transform:translateX(-50%);text-align:center;text-shadow:0 2px 6px #001415,0 0 12px #001415;pointer-events:none}
+#readout{top:2.4vh;white-space:nowrap;font-size:clamp(20px,3.7vh,42px);letter-spacing:.12em;font-variant-numeric:lining-nums tabular-nums}
+#chain{font-size:13px;display:block;color:var(--gold);margin-top:4px;letter-spacing:.1em}
+#hint{bottom:10.8vh;color:#fff1cc;font-size:clamp(14px,2.1vh,23px);width:95%;letter-spacing:.035em}
+#skills{bottom:2.5vh;display:flex;gap:1.1em;align-items:center}
+#skills button{pointer-events:auto;white-space:nowrap;color:#ffeac1;display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px;text-shadow:inherit;transition:opacity .16s,color .16s,filter .16s,transform .12s}
+#skills svg{color:var(--gold);height:26px;width:26px}
+#skills button.dim{opacity:.48}
+#skills button.ready{filter:drop-shadow(0 0 5px #f7b628);color:#fff3c9}
+#bloom .seed{fill:#78502e;stroke:#dfb670;transition:fill .16s,stroke .16s}
+#bloom.ready .seed{fill:#ffbe22;stroke:#fff9bf}
+#bloom.harvest .seed{stroke:#ff365b;stroke-width:2.8}
+#bloom.harvest kbd{color:#2d1d0b;background:#ffda7e}
+#skills kbd{font:12px var(--serif);border:1px solid #e1bf7d99;padding:3px 7px;border-radius:4px}
+@media (max-aspect-ratio: 6/5){
+:root{--unit:min(1.19vw,1.45vh)}
+#front{left:26%}
+#cover{background-size:cover;background-position:48% center}
+#cover:after{background:linear-gradient(90deg,#001518df,transparent 65%),linear-gradient(transparent 77%,#001317bf)}
+}
+@media (max-aspect-ratio: 4/5){
+:root{--unit:min(2.24vw,1.33vh)}
+#cover{background-position:78% top;background-size:auto 52%}
+#cover:after{background:linear-gradient(#031b20b3,transparent 10%,transparent 25%,#041c20 51%,transparent 80%,#001418)}
+#front{left:50%;top:64%}
+#tag{margin:.65em 0 1.18em}
+#record{margin-top:.88em}
+#front .crest{font-size:.75em}
+footer span{font-size:11px;gap:6px}
+#readout{top:9vh}
+#skills kbd{display:none}
+#hint{bottom:15vh}
+body:not(.menu) header .row{gap:16px}
+body:not(.menu) header a span{display:none}
+}
+@media (max-height:540px) and (orientation:landscape){
+#tag{font-size:2em;margin:.6em 0 1em}
+#tiers b,#tiers small{font-size:1.38em}
+#record{font-size:1.56em}
+header,footer{--edge:14px}
+header{top:4px}footer{bottom:4px}
+#skills{bottom:0}#hint{bottom:10vh}
+#readout{font-size:18px}
+}
+@media (pointer:coarse){#skills kbd{display:none}#skills button{padding:4px 12px;background:#021b20ba;border-radius:20px}}
+</style>
+</head>
+<body class="menu">
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+<defs>
+<symbol id="lotus" viewBox="0 0 100 64">
+<path d="M50 50Q29 31 50 6Q71 31 50 50M50 50Q27 47 23 16Q38 20 42 30M50 50Q73 47 77 16Q62 20 58 30M50 50Q20 56 6 30Q32 30 50 50M50 50Q80 56 94 30Q68 30 50 50M12 52Q28 45 44 53L50 59L56 53Q72 45 88 52"/>
+<path fill="currentColor" d="M50 43Q41 33 50 20Q59 33 50 43M50 53L54 57 50 61 46 57Z"/>
+<circle cx="15" cy="22" r="1"/><circle cx="85" cy="22" r="1"/>
+</symbol>
+<symbol id="play" viewBox="0 0 20 20"><path d="M3 1L19 10 3 19Z"/></symbol>
+<symbol id="volume" viewBox="0 0 24 24"><path d="M3 9H7L13 4V20L7 15H3Z M16 8Q20 12 16 16 M19 5Q26 12 19 19"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9H7L13 4V20L7 15H3Z M17 9L23 15M23 9L17 15"/></symbol>
+</defs></svg>
+<div id="cover"></div>
+<canvas id="water" aria-label="Swim the lantern koi through the lotus arches"></canvas>
+<header class="ba-text-hud">
+<a href="/beathub/"><svg viewBox="0 0 24 24"><path d="M22 12H2L10 4M2 12L10 20"/></svg><span>BeatHub</span></a>
+<div class="row">
+<button id="auto" aria-pressed="false">Auto-Play <i></i></button>
+<button class="in-game" id="pause" aria-label="Pause (P)" title="Pause (P)"><svg viewBox="0 0 24 24" stroke-width="3"><path d="M7 4V20M17 4V20"/></svg></button>
+<button class="in-game" id="restart" aria-label="Restart (R)" title="Restart (R)"><svg viewBox="0 0 24 24"><path d="M3 4V10H9M3 10A9 9 0 1 1 4 17"/></svg></button>
+<button id="sound" title="Mute" aria-label="Mute"><svg><use href="#volume"/></svg></button>
+</div></header>
+<main id="front" class="ba-text-hud in-menu">
+<div class="crest" aria-hidden="true"><i></i><svg><use href="#lotus"/></svg><i></i></div>
+<h1>Ripples</h1>
+<div id="sub"><i class="line"></i>The Lantern Koi<i class="line"></i></div>
+<p id="tag">Draw the jellies into your wake.<br>Turn the whole reef to gold.</p>
+<div id="tiers" role="group" aria-label="Difficulty">
+<button data-tier="standard" aria-pressed="true"><b>Standard</b><small>1.0×</small></button>
+<button data-tier="master" aria-pressed="false"><b>Master</b><small>1.5×</small></button>
+<button data-tier="overclock" aria-pressed="false"><b>Overclock</b><small>2.0×</small></button>
+</div>
+<button class="start" id="ba-start-btn" disabled><svg><use href="#play"/></svg>Start Dive</button>
+<div id="record"><svg viewBox="0 0 24 24"><path d="M6 3H18V9Q18 14 12 16Q6 14 6 9ZM6 5H2Q2 12 7 12M18 5H22Q22 12 17 12M12 16V20M7 21H17"/></svg>Personal Best <span id="pb">—</span></div>
+</main>
+<footer class="ba-text-hud in-menu">
+<button id="help"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg>How to Play</button>
+<span><svg viewBox="0 0 24 24"><path d="M9 17V6L21 3V15M9 9L21 6"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="18" cy="15.5" rx="3" ry="2.5"/></svg>Ripples · Kevin MacLeod</span>
+</footer>
+<div id="readout" class="ba-text-hud in-game"><span id="score">000000</span><span id="chain"></span></div>
+<div id="hint" class="ba-text-hud in-game"></div>
+<div id="skills" class="in-game ba-text-hud">
+<button id="sonar" title="Pulse on beat to open gold buds and repel jellies"><svg viewBox="0 0 28 28"><path d="M14 4Q5 18 14 20Q23 18 14 4M7 9Q2 14 7 19M4 6Q-3 14 4 22M21 9Q26 14 21 19M24 6Q31 14 24 22"/></svg>Sonar <kbd>Space</kbd></button>
+<button id="bloom" title="Harvest stingers with amber cores"><svg viewBox="0 0 28 28"><path d="M14 24Q3 23 2 11Q9 12 14 21Q19 12 26 11Q25 23 14 24ZM5 8L3 5M23 8L25 5"/><path class="seed" d="M14 2L19 10L14 18L9 10Z"/></svg>Bloom <kbd>E</kbd></button>
+</div>
+<div class="shade ba-text-hud" id="veil" hidden>
+<section class="panel" id="guide" hidden>
+<h2>How to Play</h2>
+<p><strong>Swim</strong> with WASD or the arrow keys, or point or drag to steer. Follow the pollen arrows between the flowers. Guide the lantern behind your gills through the bright middle on the beat. The curl shows which way the current turns.</p>
+<p><strong>Sonar</strong> opens a gold bud one beat before crossing. Press Space, click, or tap Sonar as the ripples meet the bud. Sonar pushes jellies out of reach for two beats while it recharges.</p>
+<p><strong>Bloom</strong> charges in four precise passes. Swim close until ruby tips glow amber. They still sting! Press E or Shift, right-click, or tap Bloom to draw pearls into your lantern and score ×8 for four beats.</p>
+<p>Avoid ruby blades, tips and vortex cores. Five broken petals end the dive. <strong>P / Esc</strong> pauses. <strong>R</strong> restarts.</p>
+<button class="start" id="understood">Got it</button>
+</section>
+<section class="panel" id="report" hidden>
+<h2 id="heading"></h2><div id="rank"></div><dl id="stats"></dl><p id="note"></p>
+<button class="start" id="again"></button>
+<button class="secondary" id="home">Return to title</button>
+</section></div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

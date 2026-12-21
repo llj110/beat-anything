@@ -1,0 +1,178 @@
+{
+  "trackId": "ink-blade",
+  "buildId": "b5b3fd036d",
+  "version": "2.0.0",
+  "stylePack": "sumi-ukiyo",
+  "title": "Before the Ink Dries",
+  "verifiedAt": "2026-12-21T12:54:54.875Z",
+  "allPassed": true,
+  "gates": {
+    "blueprint": {
+      "pass": true,
+      "stylePack": "sumi-ukiyo",
+      "genre": "Sumi-e rhythm sword duel",
+      "hasAllFields": true
+    },
+    "sync": {
+      "pass": true,
+      "noteCount": 84,
+      "hyperNoteCount": 124,
+      "syncRate": 100,
+      "meanErrorMs": 0
+    },
+    "groundTruth": {
+      "pass": true,
+      "realSyncRate": 100,
+      "counterfactualSyncRate": 0,
+      "deltaPct": 100
+    },
+    "controls": {
+      "pass": true,
+      "consoleErrors": [],
+      "startedState": "playing",
+      "pausedState": "paused",
+      "resumedState": "playing",
+      "restartedTime": 0.1787,
+      "autoPlayHits": 4
+    },
+    "antiDominance": {
+      "pass": true,
+      "idleDurationSec": 3,
+      "idleMisses": 3,
+      "idleHits": 0,
+      "idleHealth": 40,
+      "autoPlayHits": 4,
+      "verdict": "non-degenerate"
+    },
+    "visuals": {
+      "pass": true,
+      "frameCount": 675,
+      "animationByteDiffRatio": 0.9941,
+      "verseToDropDiffRatio": 0.994,
+      "noTextBytes": 1364383,
+      "previewGif": "qa/preview.gif",
+      "screenshots": [
+        "qa/shot-title.png",
+        "qa/shot-verse.png",
+        "qa/shot-drop.png",
+        "qa/shot-notext.png"
+      ]
+    },
+    "visualJudge": {
+      "pass": true,
+      "verdict": "approve",
+      "canvasMetrics": {
+        "meanLum": 0.236,
+        "contrastStd": 0.181,
+        "colorfulness": 0.13,
+        "litCoverage": 1
+      },
+      "verseToDropShift": 0.994,
+      "vlmCritic": {
+        "aesthetics": 9,
+        "originality": 8,
+        "mechanicDepth": 7,
+        "noTextClarity": 6,
+        "dropSpectacle": 9,
+        "verdict": "revise",
+        "summary": "The title’s serif lettering, red seal and windblown scarf carry beautifully into the duel. The eclipse turns one grounded ambush into a striking three-way attack from blade, arrow and talons. The most original decision is whether to keep a cut wet across a change of direction for healing or bonus points. The stills barely reveal that choice, and the mastery test measures timing without isolating the value of linking cuts. With text hidden, I can pick out the ronin, the armored attacker and the ledge immediately. My eye goes to the bright dot on the enemy’s weapon, while the tiny mark at the sword tip leaves me guessing when to strike.",
+        "summaryZh": "标题页的衬线字、朱印和迎风飘动的红巾，与实战画面浑然一体。日蚀一到，地面单敌突袭变成刀、箭、利爪三面夹击，极具冲击力。最有新意的抉择在于是否冒险按住上一刀，换向续笔，争取回血或满血加分。截图里很难看出这层取舍，熟练度测试也没有单独验证连笔的收益。隐藏文字后，我一眼就能认出浪人、披甲来敌和脚下的崖台。可敌方刀尖的亮点先抢走了视线，己方刀尖的接触标记又太小，出刀时机仍得靠猜。",
+        "critiques": [
+          "Give the contact point visual priority. Broaden the tiny chevron at the ronin’s blade tip into a dry-brush notch, dim the white rim on the incoming red dot and let the notch snap shut on the beat. Use the same cue above the hat for dives.",
+          "Make a held cut leave a glossy ink filament on the blade. Carry it through each linked turn, break it visibly on early release and send the completed stroke into either a missing health mark or the gold score seal.",
+          "Replay the same three-direction phrase with identical hit times using separate taps and then overlapping holds. Compare health and score both wounded and at full health, and verify that an early release forfeits the link reward while preserving the individual hits."
+        ]
+      }
+    },
+    "mastery": {
+      "pass": true,
+      "deterministic": true,
+      "masteryGain": 93.11,
+      "policies": {
+        "random": {
+          "score": 18400,
+          "accuracy": 6.89,
+          "maxCombo": 10,
+          "counts": {
+            "PERFECT": 10,
+            "GREAT": 8,
+            "GOOD": 7,
+            "MISS": 9
+          },
+          "falsePresses": 475,
+          "totalNotes": 34,
+          "totalReward": -60.05
+        },
+        "reactive": {
+          "score": 25300,
+          "accuracy": 76.12,
+          "maxCombo": 34,
+          "counts": {
+            "PERFECT": 5,
+            "GREAT": 29,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 34,
+          "totalReward": 25.3
+        },
+        "qLearning": {
+          "score": 34000,
+          "accuracy": 100,
+          "maxCombo": 34,
+          "counts": {
+            "PERFECT": 34,
+            "GREAT": 0,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 34,
+          "totalReward": 34
+        },
+        "oracle": {
+          "score": 34000,
+          "accuracy": 100,
+          "maxCombo": 34,
+          "counts": {
+            "PERFECT": 34,
+            "GREAT": 0,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 34,
+          "totalReward": 34
+        }
+      },
+      "learningCurve": [
+        {
+          "episode": 0,
+          "accuracy": 0,
+          "score": 0
+        },
+        {
+          "episode": 2,
+          "accuracy": 83.53,
+          "score": 28000
+        },
+        {
+          "episode": 5,
+          "accuracy": 100,
+          "score": 34000
+        },
+        {
+          "episode": 10,
+          "accuracy": 100,
+          "score": 34000
+        },
+        {
+          "episode": 22,
+          "accuracy": 100,
+          "score": 34000
+        }
+      ]
+    }
+  }
+}

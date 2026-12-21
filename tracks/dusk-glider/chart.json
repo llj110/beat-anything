@@ -1,0 +1,2406 @@
+{
+  "schemaVersion": "1.0.0",
+  "duration": 76,
+  "bpm": 107.67,
+  "cues": [],
+  "difficulties": {
+    "normal": [
+      {
+        "t": 2.8561,
+        "lane": 3,
+        "duration": 0,
+        "section": "intro",
+        "kind": "tap"
+      },
+      {
+        "t": 3.9706,
+        "lane": 2,
+        "duration": 0,
+        "section": "intro",
+        "kind": "tap"
+      },
+      {
+        "t": 5.0852,
+        "lane": 1,
+        "duration": 0.502,
+        "section": "intro",
+        "kind": "hold"
+      },
+      {
+        "t": 6.2229,
+        "lane": 2,
+        "duration": 0,
+        "section": "intro",
+        "kind": "tap"
+      },
+      {
+        "t": 7.3375,
+        "lane": 0,
+        "duration": 0,
+        "section": "intro",
+        "kind": "tap"
+      },
+      {
+        "t": 8.4753,
+        "lane": 3,
+        "duration": 0,
+        "section": "intro",
+        "kind": "tap"
+      },
+      {
+        "t": 9.5898,
+        "lane": 0,
+        "duration": 0.502,
+        "section": "intro",
+        "kind": "hold"
+      },
+      {
+        "t": 10.1471,
+        "lane": 3,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 10.7044,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 10.983,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 11.2617,
+        "lane": 0,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 11.819,
+        "lane": 0,
+        "duration": 0,
+        "section": "drop",
+        "kind": "chord"
+      },
+      {
+        "t": 11.819,
+        "lane": 3,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 12.1092,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 12.3995,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 12.6781,
+        "lane": 0,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 12.9567,
+        "lane": 3,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 13.514,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 13.7927,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 14.0713,
+        "lane": 0,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 14.0713,
+        "lane": 3,
+        "duration": 0,
+        "section": "drop",
+        "kind": "chord"
+      },
+      {
+        "t": 14.6286,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 15.1859,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 15.4761,
+        "lane": 3,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 15.7663,
+        "lane": 0,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 16.0333,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 16.3004,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 16.3004,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "chord"
+      },
+      {
+        "t": 16.5907,
+        "lane": 3,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 16.8809,
+        "lane": 0,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 17.1595,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 17.4382,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 17.9955,
+        "lane": 3,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 18.5527,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 18.5527,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "chord"
+      },
+      {
+        "t": 18.8314,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 19.11,
+        "lane": 0,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 19.6673,
+        "lane": 3,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 19.9576,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 20.2478,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 20.7819,
+        "lane": 0,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 20.7819,
+        "lane": 3,
+        "duration": 0,
+        "section": "drop",
+        "kind": "chord"
+      },
+      {
+        "t": 21.0722,
+        "lane": 3,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 21.3624,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 21.641,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 21.9196,
+        "lane": 0,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 22.1983,
+        "lane": 3,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 22.4769,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 23.0342,
+        "lane": 0,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 23.0342,
+        "lane": 3,
+        "duration": 0,
+        "section": "drop",
+        "kind": "chord"
+      },
+      {
+        "t": 23.6147,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 24.172,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 24.4506,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 24.7293,
+        "lane": 0,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 25.0079,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 25.2865,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "chord"
+      },
+      {
+        "t": 25.2865,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 25.5652,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 25.8438,
+        "lane": 0,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 26.4011,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 26.9584,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 27.5156,
+        "lane": 0,
+        "duration": 0,
+        "section": "drop",
+        "kind": "chord"
+      },
+      {
+        "t": 27.5156,
+        "lane": 3,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 27.8058,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 28.0961,
+        "lane": 1,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 28.6534,
+        "lane": 0,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 29.2107,
+        "lane": 3,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 29.768,
+        "lane": 2,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 30.9058,
+        "lane": 1,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 31.4398,
+        "lane": 0,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 31.9971,
+        "lane": 3,
+        "duration": 0.502,
+        "section": "bridge",
+        "kind": "hold"
+      },
+      {
+        "t": 32.5776,
+        "lane": 2,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 33.1349,
+        "lane": 1,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 33.6922,
+        "lane": 2,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 34.2494,
+        "lane": 3,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 35.3872,
+        "lane": 2,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 35.9445,
+        "lane": 1,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 36.4785,
+        "lane": 3,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 37.059,
+        "lane": 2,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 37.6163,
+        "lane": 1,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 38.1736,
+        "lane": 2,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 38.7309,
+        "lane": 3,
+        "duration": 0.502,
+        "section": "bridge",
+        "kind": "hold"
+      },
+      {
+        "t": 39.8687,
+        "lane": 2,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 40.4259,
+        "lane": 1,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 40.9832,
+        "lane": 0,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 41.5405,
+        "lane": 1,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 42.121,
+        "lane": 2,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 42.6783,
+        "lane": 3,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 43.2356,
+        "lane": 0,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 44.3501,
+        "lane": 1,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 44.9074,
+        "lane": 2,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 45.4647,
+        "lane": 0,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 46.0452,
+        "lane": 3,
+        "duration": 0,
+        "section": "build",
+        "kind": "tap"
+      },
+      {
+        "t": 46.6024,
+        "lane": 1,
+        "duration": 0,
+        "section": "build",
+        "kind": "tap"
+      },
+      {
+        "t": 47.1597,
+        "lane": 2,
+        "duration": 0,
+        "section": "build",
+        "kind": "tap"
+      },
+      {
+        "t": 47.717,
+        "lane": 0,
+        "duration": 0,
+        "section": "build",
+        "kind": "tap"
+      },
+      {
+        "t": 47.9956,
+        "lane": 3,
+        "duration": 0,
+        "section": "build",
+        "kind": "tap"
+      },
+      {
+        "t": 48.2743,
+        "lane": 1,
+        "duration": 0,
+        "section": "build",
+        "kind": "tap"
+      },
+      {
+        "t": 48.8316,
+        "lane": 2,
+        "duration": 0,
+        "section": "build",
+        "kind": "tap"
+      },
+      {
+        "t": 49.1102,
+        "lane": 0,
+        "duration": 0,
+        "section": "build",
+        "kind": "tap"
+      },
+      {
+        "t": 49.3888,
+        "lane": 3,
+        "duration": 0,
+        "section": "build",
+        "kind": "tap"
+      },
+      {
+        "t": 49.9461,
+        "lane": 3,
+        "duration": 0,
+        "section": "build",
+        "kind": "tap"
+      },
+      {
+        "t": 50.5266,
+        "lane": 2,
+        "duration": 0,
+        "section": "build",
+        "kind": "tap"
+      },
+      {
+        "t": 51.0839,
+        "lane": 1,
+        "duration": 0,
+        "section": "build",
+        "kind": "tap"
+      },
+      {
+        "t": 51.6412,
+        "lane": 0,
+        "duration": 0,
+        "section": "build",
+        "kind": "tap"
+      },
+      {
+        "t": 52.1985,
+        "lane": 3,
+        "duration": 0,
+        "section": "build",
+        "kind": "tap"
+      },
+      {
+        "t": 52.4771,
+        "lane": 2,
+        "duration": 0,
+        "section": "build",
+        "kind": "tap"
+      },
+      {
+        "t": 52.7557,
+        "lane": 1,
+        "duration": 0,
+        "section": "build",
+        "kind": "tap"
+      },
+      {
+        "t": 53.3362,
+        "lane": 0,
+        "duration": 0,
+        "section": "build",
+        "kind": "tap"
+      },
+      {
+        "t": 53.6149,
+        "lane": 3,
+        "duration": 0,
+        "section": "build",
+        "kind": "tap"
+      },
+      {
+        "t": 53.8935,
+        "lane": 2,
+        "duration": 0,
+        "section": "build",
+        "kind": "tap"
+      },
+      {
+        "t": 54.4276,
+        "lane": 0,
+        "duration": 0,
+        "section": "build",
+        "kind": "tap"
+      },
+      {
+        "t": 54.7178,
+        "lane": 1,
+        "duration": 0,
+        "section": "build",
+        "kind": "tap"
+      },
+      {
+        "t": 55.0081,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 55.5654,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 55.844,
+        "lane": 0,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 56.1226,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 56.6799,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "chord"
+      },
+      {
+        "t": 56.6799,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 56.9702,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 57.2604,
+        "lane": 0,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 57.5391,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 57.8177,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 58.375,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 58.6536,
+        "lane": 0,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 58.9322,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 58.9322,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "chord"
+      },
+      {
+        "t": 59.2109,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 59.4895,
+        "lane": 0,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 60.0468,
+        "lane": 3,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 60.3255,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 60.6041,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 61.1614,
+        "lane": 0,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 61.1614,
+        "lane": 3,
+        "duration": 0,
+        "section": "drop",
+        "kind": "chord"
+      },
+      {
+        "t": 61.4517,
+        "lane": 3,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 61.7419,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 62.0205,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 62.2991,
+        "lane": 0,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 62.5778,
+        "lane": 3,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 62.8564,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 63.4137,
+        "lane": 0,
+        "duration": 0,
+        "section": "drop",
+        "kind": "chord"
+      },
+      {
+        "t": 63.4137,
+        "lane": 3,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 63.6923,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 64.5283,
+        "lane": 1,
+        "duration": 0,
+        "section": "outro",
+        "kind": "tap"
+      },
+      {
+        "t": 65.6428,
+        "lane": 2,
+        "duration": 0,
+        "section": "outro",
+        "kind": "tap"
+      },
+      {
+        "t": 66.7806,
+        "lane": 3,
+        "duration": 0,
+        "section": "outro",
+        "kind": "tap"
+      },
+      {
+        "t": 67.8951,
+        "lane": 0,
+        "duration": 0,
+        "section": "outro",
+        "kind": "tap"
+      },
+      {
+        "t": 69.0329,
+        "lane": 3,
+        "duration": 0,
+        "section": "outro",
+        "kind": "tap"
+      },
+      {
+        "t": 70.1243,
+        "lane": 1,
+        "duration": 0,
+        "section": "outro",
+        "kind": "tap"
+      },
+      {
+        "t": 71.262,
+        "lane": 2,
+        "duration": 0,
+        "section": "outro",
+        "kind": "tap"
+      },
+      {
+        "t": 72.3766,
+        "lane": 0,
+        "duration": 0,
+        "section": "outro",
+        "kind": "tap"
+      },
+      {
+        "t": 73.5144,
+        "lane": 1,
+        "duration": 0,
+        "section": "outro",
+        "kind": "tap"
+      }
+    ],
+    "hyper": [
+      {
+        "t": 2.2988,
+        "lane": 1,
+        "duration": 0,
+        "section": "intro",
+        "kind": "tap"
+      },
+      {
+        "t": 2.8561,
+        "lane": 2,
+        "duration": 0,
+        "section": "intro",
+        "kind": "tap"
+      },
+      {
+        "t": 3.4133,
+        "lane": 1,
+        "duration": 0,
+        "section": "intro",
+        "kind": "tap"
+      },
+      {
+        "t": 3.9706,
+        "lane": 2,
+        "duration": 0,
+        "section": "intro",
+        "kind": "tap"
+      },
+      {
+        "t": 4.5279,
+        "lane": 1,
+        "duration": 0,
+        "section": "intro",
+        "kind": "tap"
+      },
+      {
+        "t": 5.0852,
+        "lane": 0,
+        "duration": 0,
+        "section": "intro",
+        "kind": "tap"
+      },
+      {
+        "t": 5.6657,
+        "lane": 1,
+        "duration": 0,
+        "section": "intro",
+        "kind": "tap"
+      },
+      {
+        "t": 6.2229,
+        "lane": 2,
+        "duration": 0,
+        "section": "intro",
+        "kind": "tap"
+      },
+      {
+        "t": 6.7802,
+        "lane": 1,
+        "duration": 0,
+        "section": "intro",
+        "kind": "tap"
+      },
+      {
+        "t": 7.3375,
+        "lane": 0,
+        "duration": 0.502,
+        "section": "intro",
+        "kind": "hold"
+      },
+      {
+        "t": 8.4753,
+        "lane": 1,
+        "duration": 0,
+        "section": "intro",
+        "kind": "tap"
+      },
+      {
+        "t": 9.0326,
+        "lane": 2,
+        "duration": 0,
+        "section": "intro",
+        "kind": "tap"
+      },
+      {
+        "t": 9.5898,
+        "lane": 0,
+        "duration": 0.502,
+        "section": "intro",
+        "kind": "hold"
+      },
+      {
+        "t": 10.1471,
+        "lane": 3,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 10.4258,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 10.7044,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 10.983,
+        "lane": 0,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 11.2617,
+        "lane": 3,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 11.5404,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 11.819,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "chord"
+      },
+      {
+        "t": 11.819,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 12.1092,
+        "lane": 0,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 12.3995,
+        "lane": 3,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 12.6781,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 12.9567,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 13.2354,
+        "lane": 0,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 13.514,
+        "lane": 3,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 13.7927,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 14.0713,
+        "lane": 0,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 14.0713,
+        "lane": 3,
+        "duration": 0,
+        "section": "drop",
+        "kind": "chord"
+      },
+      {
+        "t": 14.3499,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 14.6286,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 14.9073,
+        "lane": 3,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 15.1859,
+        "lane": 0,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 15.4761,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 15.7663,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 16.0333,
+        "lane": 3,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 16.3004,
+        "lane": 0,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 16.3004,
+        "lane": 3,
+        "duration": 0,
+        "section": "drop",
+        "kind": "chord"
+      },
+      {
+        "t": 16.5907,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 16.8809,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 17.1595,
+        "lane": 3,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 17.4382,
+        "lane": 0,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 17.7169,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 17.9955,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 18.2741,
+        "lane": 3,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 18.5527,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 18.5527,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "chord"
+      },
+      {
+        "t": 18.8314,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 19.11,
+        "lane": 0,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 19.3886,
+        "lane": 3,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 19.6673,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 19.9576,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 20.2478,
+        "lane": 0,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 20.5149,
+        "lane": 3,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 20.7819,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 20.7819,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "chord"
+      },
+      {
+        "t": 21.0722,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 21.3624,
+        "lane": 0,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 21.641,
+        "lane": 3,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 21.9196,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 22.1983,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 22.4769,
+        "lane": 0,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 22.7555,
+        "lane": 3,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 23.0342,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 23.0342,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "chord"
+      },
+      {
+        "t": 23.3244,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 23.6147,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 23.8933,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 24.172,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 24.4506,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 24.7293,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 25.0079,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 25.2865,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 25.2865,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "chord"
+      },
+      {
+        "t": 25.5652,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 25.8438,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 26.1225,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 26.4011,
+        "lane": 0,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 26.6797,
+        "lane": 3,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 26.9584,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 27.237,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 27.5156,
+        "lane": 0,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 27.5156,
+        "lane": 3,
+        "duration": 0,
+        "section": "drop",
+        "kind": "chord"
+      },
+      {
+        "t": 27.8058,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 28.0961,
+        "lane": 1,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 28.6534,
+        "lane": 3,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 29.2107,
+        "lane": 0,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 29.768,
+        "lane": 2,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 30.9058,
+        "lane": 1,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 31.4398,
+        "lane": 3,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 31.9971,
+        "lane": 0,
+        "duration": 0.502,
+        "section": "bridge",
+        "kind": "hold"
+      },
+      {
+        "t": 32.5776,
+        "lane": 2,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 33.1349,
+        "lane": 0,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 33.6922,
+        "lane": 3,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 34.2494,
+        "lane": 1,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 35.3872,
+        "lane": 2,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 35.9445,
+        "lane": 0,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 36.4785,
+        "lane": 0,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 37.059,
+        "lane": 1,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 37.6163,
+        "lane": 2,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 38.1736,
+        "lane": 1,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 38.7309,
+        "lane": 0,
+        "duration": 0.502,
+        "section": "bridge",
+        "kind": "hold"
+      },
+      {
+        "t": 39.8687,
+        "lane": 3,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 40.4259,
+        "lane": 2,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 40.9832,
+        "lane": 0,
+        "duration": 0.502,
+        "section": "bridge",
+        "kind": "hold"
+      },
+      {
+        "t": 41.5405,
+        "lane": 3,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 42.121,
+        "lane": 1,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 42.6783,
+        "lane": 3,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 43.2356,
+        "lane": 0,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 44.3501,
+        "lane": 2,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 44.9074,
+        "lane": 1,
+        "duration": 0,
+        "section": "bridge",
+        "kind": "tap"
+      },
+      {
+        "t": 45.4647,
+        "lane": 0,
+        "duration": 0.502,
+        "section": "bridge",
+        "kind": "hold"
+      },
+      {
+        "t": 46.0452,
+        "lane": 1,
+        "duration": 0,
+        "section": "build",
+        "kind": "tap"
+      },
+      {
+        "t": 46.6024,
+        "lane": 2,
+        "duration": 0,
+        "section": "build",
+        "kind": "tap"
+      },
+      {
+        "t": 46.8811,
+        "lane": 3,
+        "duration": 0,
+        "section": "build",
+        "kind": "tap"
+      },
+      {
+        "t": 47.1597,
+        "lane": 0,
+        "duration": 0,
+        "section": "build",
+        "kind": "tap"
+      },
+      {
+        "t": 47.717,
+        "lane": 1,
+        "duration": 0,
+        "section": "build",
+        "kind": "tap"
+      },
+      {
+        "t": 47.9956,
+        "lane": 2,
+        "duration": 0,
+        "section": "build",
+        "kind": "tap"
+      },
+      {
+        "t": 48.2743,
+        "lane": 3,
+        "duration": 0,
+        "section": "build",
+        "kind": "tap"
+      },
+      {
+        "t": 48.8316,
+        "lane": 0,
+        "duration": 0,
+        "section": "build",
+        "kind": "tap"
+      },
+      {
+        "t": 49.1102,
+        "lane": 1,
+        "duration": 0,
+        "section": "build",
+        "kind": "tap"
+      },
+      {
+        "t": 49.3888,
+        "lane": 2,
+        "duration": 0,
+        "section": "build",
+        "kind": "tap"
+      },
+      {
+        "t": 49.9461,
+        "lane": 0,
+        "duration": 0,
+        "section": "build",
+        "kind": "tap"
+      },
+      {
+        "t": 50.2364,
+        "lane": 2,
+        "duration": 0,
+        "section": "build",
+        "kind": "tap"
+      },
+      {
+        "t": 50.5266,
+        "lane": 1,
+        "duration": 0,
+        "section": "build",
+        "kind": "tap"
+      },
+      {
+        "t": 51.0839,
+        "lane": 3,
+        "duration": 0,
+        "section": "build",
+        "kind": "tap"
+      },
+      {
+        "t": 51.6412,
+        "lane": 0,
+        "duration": 0,
+        "section": "build",
+        "kind": "tap"
+      },
+      {
+        "t": 52.1985,
+        "lane": 2,
+        "duration": 0,
+        "section": "build",
+        "kind": "tap"
+      },
+      {
+        "t": 52.4771,
+        "lane": 1,
+        "duration": 0,
+        "section": "build",
+        "kind": "tap"
+      },
+      {
+        "t": 52.7557,
+        "lane": 3,
+        "duration": 0,
+        "section": "build",
+        "kind": "tap"
+      },
+      {
+        "t": 53.0459,
+        "lane": 0,
+        "duration": 0,
+        "section": "build",
+        "kind": "tap"
+      },
+      {
+        "t": 53.3362,
+        "lane": 2,
+        "duration": 0,
+        "section": "build",
+        "kind": "tap"
+      },
+      {
+        "t": 53.6149,
+        "lane": 1,
+        "duration": 0,
+        "section": "build",
+        "kind": "tap"
+      },
+      {
+        "t": 53.8935,
+        "lane": 3,
+        "duration": 0,
+        "section": "build",
+        "kind": "tap"
+      },
+      {
+        "t": 54.4276,
+        "lane": 3,
+        "duration": 0,
+        "section": "build",
+        "kind": "tap"
+      },
+      {
+        "t": 54.7178,
+        "lane": 2,
+        "duration": 0,
+        "section": "build",
+        "kind": "tap"
+      },
+      {
+        "t": 55.0081,
+        "lane": 0,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 55.2867,
+        "lane": 3,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 55.5654,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 55.844,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 56.1226,
+        "lane": 0,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 56.4013,
+        "lane": 3,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 56.6799,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 56.6799,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "chord"
+      },
+      {
+        "t": 56.9702,
+        "lane": 3,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 57.2604,
+        "lane": 0,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 57.5391,
+        "lane": 3,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 57.8177,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 58.0964,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 58.375,
+        "lane": 0,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 58.6536,
+        "lane": 3,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 58.9322,
+        "lane": 0,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 58.9322,
+        "lane": 3,
+        "duration": 0,
+        "section": "drop",
+        "kind": "chord"
+      },
+      {
+        "t": 59.2109,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 59.4895,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 59.7681,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 60.0468,
+        "lane": 0,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 60.3255,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 60.6041,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 60.8828,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 61.1614,
+        "lane": 0,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 61.1614,
+        "lane": 3,
+        "duration": 0,
+        "section": "drop",
+        "kind": "chord"
+      },
+      {
+        "t": 61.4517,
+        "lane": 3,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 61.7419,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 62.0205,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 62.2991,
+        "lane": 0,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 62.5778,
+        "lane": 3,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 62.8564,
+        "lane": 2,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 63.135,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 63.4137,
+        "lane": 0,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 63.4137,
+        "lane": 3,
+        "duration": 0,
+        "section": "drop",
+        "kind": "chord"
+      },
+      {
+        "t": 63.6923,
+        "lane": 1,
+        "duration": 0,
+        "section": "drop",
+        "kind": "tap"
+      },
+      {
+        "t": 63.971,
+        "lane": 2,
+        "duration": 0,
+        "section": "outro",
+        "kind": "tap"
+      },
+      {
+        "t": 64.5283,
+        "lane": 3,
+        "duration": 0,
+        "section": "outro",
+        "kind": "tap"
+      },
+      {
+        "t": 65.1088,
+        "lane": 0,
+        "duration": 0,
+        "section": "outro",
+        "kind": "tap"
+      },
+      {
+        "t": 65.6428,
+        "lane": 1,
+        "duration": 0,
+        "section": "outro",
+        "kind": "tap"
+      },
+      {
+        "t": 66.7806,
+        "lane": 2,
+        "duration": 0,
+        "section": "outro",
+        "kind": "tap"
+      },
+      {
+        "t": 67.3379,
+        "lane": 3,
+        "duration": 0,
+        "section": "outro",
+        "kind": "tap"
+      },
+      {
+        "t": 67.8951,
+        "lane": 0,
+        "duration": 0,
+        "section": "outro",
+        "kind": "tap"
+      },
+      {
+        "t": 68.4756,
+        "lane": 2,
+        "duration": 0,
+        "section": "outro",
+        "kind": "tap"
+      },
+      {
+        "t": 69.0329,
+        "lane": 0,
+        "duration": 0,
+        "section": "outro",
+        "kind": "tap"
+      },
+      {
+        "t": 69.5902,
+        "lane": 3,
+        "duration": 0,
+        "section": "outro",
+        "kind": "tap"
+      },
+      {
+        "t": 70.1243,
+        "lane": 1,
+        "duration": 0,
+        "section": "outro",
+        "kind": "tap"
+      },
+      {
+        "t": 71.262,
+        "lane": 2,
+        "duration": 0,
+        "section": "outro",
+        "kind": "tap"
+      },
+      {
+        "t": 71.8193,
+        "lane": 0,
+        "duration": 0,
+        "section": "outro",
+        "kind": "tap"
+      },
+      {
+        "t": 72.3766,
+        "lane": 1,
+        "duration": 0,
+        "section": "outro",
+        "kind": "tap"
+      },
+      {
+        "t": 72.9571,
+        "lane": 2,
+        "duration": 0,
+        "section": "outro",
+        "kind": "tap"
+      },
+      {
+        "t": 73.5144,
+        "lane": 1,
+        "duration": 0,
+        "section": "outro",
+        "kind": "tap"
+      },
+      {
+        "t": 74.0717,
+        "lane": 2,
+        "duration": 0,
+        "section": "outro",
+        "kind": "tap"
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Clockwork Crypt: The Thirteenth Toll",
+  "titleZh": "发条地宫·第十三响",
+  "tagline": "Break twelve teeth. Strike the heart before the last note.",
+  "taglineZh": "敲断十二枚齿，在尾音落下前刺穿钟心。",
+  "stylePack": "amber-noir-pixel",
+  "genre": "Turn-on-beat tactical dungeon crawl",
+  "genreZh": "逐拍回合制地宫战术冒险",
+  "mechanic": "The floating Clockwork Lich is the clock at the center of a 9×7 stone floor. A split brass rim exposes one side, initially south. Bump it from that side to snap a tooth and turn the opening one quarter clockwise. Your boots stay planted. From the south, step west, then north, then thrust east for the next tooth. The corner you just crossed is where a trap can cut that route short. Lure a pursuer onto it and take the long way round.",
+  "mechanicZh": "发条巫妖悬在 9×7 石砖地宫正中，黄铜钟壳最初朝下露出一道缺口。从缺口一侧撞击，骑士原地收剑，钟齿断落一枚，缺口顺时针转过四分之一圈。第一次从下方得手后，向左、向上各跳一格，再向右刺，就能敲断下一枚齿。若转角的地砖亮起金色锯齿，便绕远路，把追兵引上陷阱。",
+  "coreLoop": "Read the next landing squares as two mirrored bars close on the pulsing heart at bottom center. On all 171 analysis.beats timestamps, swap the warm amber and deep violet glow across the entire checkerboard, even on a missed turn. Resolve the knight first, then surviving enemies' committed moves, then fire the marked tiles. Skeleton Guards raise a blade over one crimson footprint, then step or strike there on the second beat. Slimes squash toward their next square and bounce one tile every beat. A bump deals one damage without advancing and interrupts that foe. Slimes have one HP, guards and phantoms two. Fallen foes leave spinning gold coins. Each pickup adds 1× to the score multiplier up to 4× until a missed turn or wound. Only damage dealt and coins score. Break the twelve visible teeth, then land a thirteenth blow through the exposed heart in the outro to win. Zero hearts or time running out loses. Render on 2D Canvas with imageSmoothingEnabled = false, integer nearest-neighbor scaling and pixel-snapped sprites. Keep flickering radial amber bloom behind the wall torches and silhouettes. Give the teal knight a 90 ms hop, sword recoil, a two-frame white flash on the victim and rising pixel damage numbers. Limit the HUD to five hearts, coins with multiplier and the heartbeat bar. Use 'Courier New', ui-monospace, monospace throughout.",
+  "controls": "Tap W/A/S/D or an arrow as the bars meet the heart. One fresh press per beat moves one cardinal tile or bump-attacks its occupant. Buffer up to 100 ms early and accept up to 100 ms late against the actual beat timestamp. Resolve an unanswered turn at the window's end. No held repeats, diagonals or extra attack key.",
+  "controlsZh": "两侧节拍条抵达心形时，轻按 W/A/S/D 或方向键。每拍只认一次新按键，沿上下左右移动一格，遇敌则原地撞击。按实际拍点判定，最多提前 100 毫秒预输入，或延后 100 毫秒出手。窗口结束仍未输入就空过一回合。长按不连发，不能斜走，无需另按攻击键。",
+  "foleyPlan": "Keep the A♯ minor track in front. Alternate quiet boot ticks with sdk.fx.playChip(233, 0.035, 'triangle', 0.04) and its fifth at 349 Hz. Give a bump a dry square chip at 466 Hz. Layer sdk.fx.playDrum(92, 0.15) under each broken tooth and a deeper 65 Hz drum under the final blow. Coins chirp at 932 then 1397 Hz, 55 ms apart. A trap clicks once on arming and thumps on ignition. On a wound, cut the boot tick and play sdk.fx.playDamage(0.16) once.",
+  "verseToDropShift": "8bit Dungeon Boss runs 76 seconds at 136 BPM. Beats 1–32 teach pursuit and the exposed south tooth. At 12.608 s the torch flames lean inward and sawtooth seams trace the first corner. On beat 33 (14.373 s), Phase 2 splits the Lich's cloak into clock hands, ignites that golden trap and summons the first phantom knight at a wall. Every four beats, mark a corner of the inner eight-tile circuit two beats before it burns for one beat. Fire hurts hero and foes alike. A phantom points its lance down a fixed three-tile strip for two beats, then charges along it and rests for one. At beat 65 (28.700 s), the louder second drop adds a second phantom and staggers opposite corner fires two beats apart. Keep one escape step open. Beat 97 (43.050 s) cools the floor and dismisses phantoms for the bass-led bridge. Beat 129 (57.353 s) restores the single-trap pattern and unlocks the heart if all teeth are gone. If the twelfth breaks later, open it immediately. The thirteenth strike stops the hands and turns remaining beats into a torchlit victory dance. Beat 171 (75.9989 s) is the closing bell.",
+  "antiDominanceRule": "Start the knight three tiles south of the Lich with a slime three tiles to the left. The first pulse shows its landing shadow. On beats 2, 3 and 4 it closes, closes and bites an idle knight by 1.3932 s. Adjacent attackers keep striking on their own cadence. Each wound costs one heart with one beat of recovery. Empty turns, wall bumps and blows against intact armor earn no points, break the multiplier and still advance every enemy. Replenish defeated pursuers at lit wall gates with a beat of warning. Holding a key stalls, repeating a direction hits stone or armor, and farming coins cannot open the heart.",
+  "palette": {
+    "void": "#0F0D14",
+    "stoneDark": "#1E1A26",
+    "stoneLit": "#2C2638",
+    "tileBeatA": "#362E47",
+    "tileBeatB": "#251F33",
+    "torchAmber": "#FFB347",
+    "heroTeal": "#4ECDC4",
+    "enemyCrimson": "#E63946",
+    "gold": "#F4D35E",
+    "ink": "#F7F3E9"
+  }
+}

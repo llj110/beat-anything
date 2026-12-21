@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Digital Lemonade · Peel the Skyline</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Ccircle cx='30' cy='30' r='27' fill='%23F5B427' stroke='%2318181F' stroke-width='5'/%3E%3Cpath d='M9 18L51 42M30 6V54M9 42L51 18' stroke='%23F5EFE2' stroke-width='4'/%3E%3C/svg%3E">
+<style>
+:root{--k:#18181f;--b:#1e4dd8;--r:#ff4858;--y:#f5b427;--p:#f5efe2;--bold:'Syne','Impact','Arial Black','PingFang SC',sans-serif;--u:min(1vw,1.78vh)}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;overscroll-behavior:none;background:var(--p);color:var(--k);font:700 15px Arial,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+[hidden]{display:none!important}
+button,a{background:none;color:inherit;cursor:pointer;border:0;padding:0;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:.55em;letter-spacing:.04em;text-transform:uppercase;font-family:'Arial Black',Arial,sans-serif;font-weight:900;font-size:inherit;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:3px solid var(--b);outline-offset:5px}
+button:active{transform:translate(2px,2px)}
+button:disabled{cursor:wait}
+svg{display:block;width:1.4em;height:1.4em;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+#scene,#grain,#cover{position:fixed;inset:0;width:100%;height:100%}
+#grain{pointer-events:none;z-index:9;opacity:.17;mix-blend-mode:multiply}
+nav{position:fixed;top:3.9vh;left:3.6vw;right:3.6vw;display:flex;align-items:center;gap:clamp(14px,2vw,34px);font-size:clamp(12px,1vw,18px);z-index:3}
+nav a{margin-right:auto}
+nav button,nav a{min-height:34px}
+nav a svg{width:1.8em}
+nav button:hover,nav a:hover,.link:hover{color:var(--b)}
+#toggle{display:inline-flex;border:2px solid var(--k);border-radius:25px;width:2.7em;height:1.53em;align-items:center;padding:2px;background:var(--p)}
+#toggle:before{content:"";display:block;height:100%;aspect-ratio:1;background:var(--k);border-radius:50%}
+[aria-pressed=true] #toggle{background:var(--y);justify-content:flex-end}
+nav .icon{height:39px;width:39px;min-height:0;border:2px solid var(--k);background:var(--p);border-radius:50%}
+#cover{pointer-events:none;display:grid;align-content:center;justify-items:start;padding-left:max(6vw,calc(50vw - var(--u)*44));padding-top:3vh}
+#cover button{pointer-events:auto}
+#logo{display:block;margin:0 0 calc(2.8 * var(--u)) calc(-.9 * var(--u));width:calc(45.5 * var(--u));transform:rotate(-6deg) skew(-6deg)}
+#letters{display:block;width:100%;height:auto;overflow:visible;fill:currentColor;stroke:none;filter:drop-shadow(2px 3px 0 #ff485870)}
+#subtitle{width:max-content;transform:skew(-4deg) rotate(2deg);margin:1.7% 0 0 1%;font:italic 900 calc(1.91 * var(--u))/1.17 'Arial Black',Arial,sans-serif;letter-spacing:-.045em;background:var(--y);padding:.16em .68em .22em;clip-path:polygon(0 8%,100% 0,98% 30%,100% 64%,98% 95%,0 100%,2% 70%,0 49%,2% 23%)}
+#choices{width:calc(37.5 * var(--u));display:grid;gap:calc(1.3 * var(--u));margin-top:calc(.6 * var(--u))}
+#legend,#music,#stats,.mono{font:700 clamp(11px,1.04vw,20px)/1.2 'Courier New',monospace;letter-spacing:.045em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
+#legend{font-size:calc(1.04 * var(--u))}
+#legend span,#music span{display:flex;gap:.45em;align-items:center}
+#legend svg{width:1.3em;fill:var(--y);stroke-width:2}
+#levels{display:flex;gap:calc(.85 * var(--u));margin-top:calc(-.5 * var(--u))}
+#levels button{flex:1;display:grid;gap:.15em;line-height:1.2;text-align:center;background:var(--p);border:2px solid var(--k);font-size:calc(1.06 * var(--u));padding:.7em 0;letter-spacing:0}
+#levels small{font:700 .95em 'Courier New',monospace;letter-spacing:.02em;text-transform:none}
+#levels [aria-pressed=true]{background:var(--k);color:var(--p);box-shadow:3px 3px var(--y)}
+#levels [aria-pressed=true] small{color:var(--y)}
+#levels button:hover{box-shadow:3px 3px var(--r)}
+.primary{display:flex;background:var(--r);border:3px solid var(--k);box-shadow:5px 5px 0 var(--k);padding:.53em .9em .58em;font:italic 900 calc(2.04 * var(--u))/1.22 'Arial Black',Arial,sans-serif;letter-spacing:-.04em;gap:.6em}
+.primary:hover{background:var(--y)}
+.primary:active{box-shadow:2px 2px var(--k)}
+.primary svg{width:.9em;height:.9em;fill:currentColor}
+kbd{border:1.7px solid currentColor;box-shadow:0 1px currentColor;border-radius:4px;padding:.23em .55em;font:700 13px 'Courier New',monospace;letter-spacing:.05em}
+.primary kbd{margin-left:auto;font-size:.49em;letter-spacing:.09em}
+#music{position:absolute;bottom:4.2vh;left:3.6vw;font-size:clamp(10px,.93vw,17px);gap:1em}
+#music b{height:1.2em;width:1.2em;background:var(--k);border-radius:50%;display:grid;place-items:center}
+#music b:after{content:"";background:var(--p);border:2px solid var(--y);width:15%;height:15%;border-radius:100%}
+#music i{width:4.5em;border-top:1.5px solid}
+#stats{position:fixed;left:3.55vw;top:13vh;display:grid;gap:5px;justify-items:start;pointer-events:none}
+#points{font:italic 900 clamp(23px,2.8vw,48px)/1 'Arial Black',Arial,sans-serif;letter-spacing:-.055em}
+#risk{background:var(--y);padding:4px 8px;transform:rotate(-3deg)}
+#pads{position:fixed;bottom:max(3.6vh,env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;gap:12px;pointer-events:none}
+#pads button{pointer-events:auto;border:2px solid var(--k);background:var(--p);box-shadow:3px 3px var(--k);padding:10px 16px;font-size:clamp(11px,.94vw,18px)}
+#pads button.down,#pads button:active,#power.lit{background:var(--y)}
+#pads svg{width:1.55em;height:1.55em}
+#pads kbd{font-size:1em}
+#sheet{position:fixed;inset:0;background:#18181f55;display:grid;place-items:center;z-index:5}
+#paper{width:min(480px,93vw);background:var(--p);border:3px solid;box-shadow:9px 9px var(--k);padding:clamp(18px,4vh,36px);max-height:95dvh;overflow:auto;touch-action:pan-y;position:relative}
+#paper:before{content:"";position:absolute;top:0;left:0;right:0;height:9px;background:repeating-linear-gradient(115deg,var(--k) 0 8px,transparent 8px 16px)}
+h2{font:italic 900 clamp(28px,5vh,52px)/1.1 var(--bold);text-transform:uppercase;letter-spacing:-.02em;margin:.28em 0;color:var(--b)}
+#paper p{line-height:1.45;font-weight:500;margin:.7em 0}
+#paper .primary{width:100%;font-size:21px;margin:1em 0 .85em}
+.link{width:100%;font-size:13px;padding:4px}
+#report{display:grid;grid-template-columns:1fr auto;gap:8px;font:700 15px monospace}
+#report b{text-align:right}
+#strip{width:100%;height:68px;margin:5px 0 12px}
+#grade{float:right;font:italic 900 44px/1 var(--bold);transform:rotate(8deg);color:var(--r)}
+body.ba-notext .ba-text-hud { opacity: 0 !important; pointer-events: none !important; }
+body.ba-notext #sheet,body.ba-notext #cover,body.ba-notext #pads kbd,body.ba-notext #pads span,body.ba-notext nav span.ba-text-hud{display:none}
+@media(max-aspect-ratio: 6/5){
+ :root{--u:min(1.23vw,1.4vh)}
+ #cover{padding-left:4.8vw}
+ #choices{width:calc(41 * var(--u))}
+ #levels button,#legend{font-size:calc(1.24 * var(--u))}
+}
+@media(min-aspect-ratio:4/5) and (max-aspect-ratio:6/5){
+ #logo{width:45vw}
+ #choices{width:42vw}
+}
+@media(max-aspect-ratio: 4/5){
+ :root{--u:min(1.87vw,.91vh)}
+ nav{top:max(1.5vh,env(safe-area-inset-top));gap:14px;font-size:11px}
+ #cover{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10vh 0 7.2vh}
+ #logo{width:calc(40 * var(--u));margin-left:-8vw}
+ #subtitle{font-size:calc(2.2 * var(--u))}
+ #choices{width:88vw;gap:1.6vh}
+ #levels button,#legend{font-size:clamp(10px,2.9vw,15px)}
+ #levels{gap:2vw}
+ .primary{font-size:clamp(18px,4.7vw,26px)}
+ #music{bottom:2.3vh;left:auto}
+ #pads{gap:2vw}#pads button{padding:12px 3vw;display:grid}#pads kbd{display:none}
+}
+@media(pointer:coarse){kbd{display:none}#pads button{min-height:48px}}
+@media(max-height:520px) and (orientation:landscape){
+ nav{top:1.8vh}#music{bottom:2vh;font-size:9px}#levels button,#legend{font-size:calc(1.42 * var(--u))}#choices{width:calc(42 * var(--u))}#pads button{padding:5px 10px;min-height:34px}
+ #stats{top:17vh}
+}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-label="Skate across the rooftops"></canvas>
+<nav>
+ <a href="/beathub/" aria-label="Back to BeatHub"><svg viewBox="0 0 28 24"><path d="M11 4L3 12l8 8M4 12h21"/></svg><span class="ba-text-hud">BeatHub</span></a>
+ <button id="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4 2.83q-1 .35-1 2M12 17h.01"/></svg><span class="ba-text-hud">How to play</span></button>
+ <button id="auto" aria-label="Auto-play" aria-pressed="false"><span class="ba-text-hud">Auto-play</span><i id="toggle"></i></button>
+ <button id="restart" class="icon" hidden aria-label="Restart" title="Restart (R)"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
+ <button id="pause" class="icon" hidden aria-label="Pause" title="Pause (P)"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg></button>
+</nav>
+<main id="cover">
+ <h1 id="logo" class="ba-text-hud" aria-label="Digital Lemonade · Peel the Skyline">
+  <svg id="letters" viewBox="0 0 600 229" aria-hidden="true"></svg>
+  <div id="subtitle" class="ba-text-hud">PEEL THE SKYLINE</div>
+ </h1>
+ <div id="choices" class="ba-text-hud">
+  <div id="legend" class="ba-text-hud"><span>Difficulty</span><span><svg viewBox="0 0 24 24"><path d="M6 3h12v7a6 6 0 0 1-12 0ZM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 5v4m-5 0h10"/></svg>Best <b id="best" class="ba-text-hud">—</b></span></div>
+  <div id="levels" role="group" aria-label="Difficulty">
+   <button class="ba-text-hud" data-diff="standard" aria-pressed="true">Standard<small class="ba-text-hud">1.0×</small></button>
+   <button class="ba-text-hud" data-diff="master">Master<small class="ba-text-hud">1.5×</small></button>
+   <button class="ba-text-hud" data-diff="overclock">Overclock<small class="ba-text-hud">2.0×</small></button>
+  </div>
+  <button class="primary ba-text-hud" id="ba-start-btn" disabled><svg viewBox="0 0 20 20"><path d="M4 2L18 10 4 18Z"/></svg>Start skating<kbd class="ba-text-hud">Space</kbd></button>
+ </div>
+ <div id="music" class="ba-text-hud"><span><b></b> Kevin MacLeod</span><i></i><span>123 BPM &nbsp; / &nbsp; 01:16</span></div>
+</main>
+<div id="stats" class="ba-text-hud" hidden><span id="points" class="ba-text-hud"></span><span class="ba-text-hud" id="risk"></span></div>
+<div id="pads" hidden>
+ <button id="leap" aria-label="Leap or hold to spray"><svg viewBox="0 0 24 24"><path d="M4 19Q11-5 20 10M13 10h7V3"/></svg><kbd class="ba-text-hud">SPACE</kbd><span class="ba-text-hud">Leap / Hold to spray</span></button>
+ <button id="dive" aria-label="Grind"><svg viewBox="0 0 24 24"><path d="M12 2v13l-6-6m6 6 6-6M2 19q10 4 20 0"/></svg><kbd class="ba-text-hud">S</kbd><span class="ba-text-hud">Grind</span></button>
+ <button id="power" aria-label="Overdrive"><svg viewBox="0 0 24 24"><path d="M14 2L4 14h7l-1 8 10-13h-7Z"/></svg><kbd class="ba-text-hud">E</kbd><span class="ba-text-hud">Overdrive</span></button>
+</div>
+<section id="sheet" hidden>
+ <div id="paper" role="dialog" aria-modal="true" aria-labelledby="heading">
+  <div id="edition" class="mono ba-text-hud"></div><span id="grade" class="ba-text-hud"></span>
+  <h2 id="heading" class="ba-text-hud"></h2>
+  <div id="guide" class="ba-text-hud">
+   <p class="ba-text-hud"><strong>Leap · Space / W</strong><br>Jump at the painted chevrons. Hold through a curled sign to spray a slice on each beat.</p>
+   <p class="ba-text-hud"><strong>Grind · S / ↓</strong><br>Release and dive at a down arrow. Dive early for a bead or stay high for more spray. Wet stamps double Risk up to ×8. Ride under shutters and leap at the up arrow.</p>
+   <p class="ba-text-hud"><strong>Overdrive · E / Shift</strong><br>Fill six slices, then spend them for eight beats of free prints and double exit points.</p>
+   <p class="ba-text-hud">Tap the matching controls or hold the scene to jump. P / Esc pauses. R restarts.</p>
+  </div>
+  <canvas id="strip" hidden></canvas><div id="report" class="ba-text-hud"></div>
+  <button class="primary ba-text-hud" id="continue"></button><button class="link ba-text-hud" id="menu">Back to cover</button>
+ </div>
+</section>
+<div id="grain"></div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

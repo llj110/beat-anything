@@ -1,0 +1,32 @@
+{
+  "id": "monument-silhouette",
+  "name": "Monument Sunset Silhouette",
+  "nameZh": "落日剪影诗意美学",
+  "renderer": "2D Canvas layered atmospheric parallax + flowing scarf ribbon physics + sun/moon glow",
+  "palette": {
+    "skyTop": "#1B1A3A",
+    "skyMid": "#6D3B5E",
+    "skyHorizon": "#F29C6B",
+    "sun": "#FFF1D0",
+    "farRidge": "#4B2E4E",
+    "midRidge": "#2D1D3B",
+    "foreground": "#120D1D",
+    "scarf": "#FF5C58",
+    "gold": "#FFD166",
+    "ink": "#FAF3E8"
+  },
+  "typography": "'Georgia', 'Songti SC', serif for poetic titles; ultra-light spaced sans-serif for subtle score",
+  "artRules": [
+    "5+ distinct atmospheric depth layers scrolling at true parallax speeds (sky stars, sun/moon disk, distant temple spires, mid dunes, crisp dark foreground slope).",
+    "Smooth Hermite/spline undulating desert dunes & floating ancient stone arches aligned strictly to librosa musical phrases.",
+    "Animated flowing verlet-chain crimson scarf trailing behind the silhouetted glider + drifting wind motes & golden dust puffs on beat landings.",
+    "Sky palette transitions organically across song sections (dusk -> amber sunset -> indigo twilight -> radiant aurora on Drop)."
+  ],
+  "forbidden": [
+    "No blocky untextured 3D characters",
+    "No bright neon HUD clutter",
+    "No rhythm-note highway or converging click rings"
+  ],
+  "summary": "Atmospheric dusk-to-aurora silhouette parallax",
+  "summaryZh": "暮色极光多层剪影视差"
+}

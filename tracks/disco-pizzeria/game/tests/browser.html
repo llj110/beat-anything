@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>Disco Pizzeria browser checks</title>
+<style>
+body{margin:16px;background:#eee;font:16px system-ui}
+main{display:flex;gap:12px;align-items:flex-start}section{width:960px;height:540px}
+iframe{background:white;border:0}#desktop{transform-origin:top left;transform:scale(.75)}
+button{font:inherit;padding:6px 14px;margin-bottom:10px}
+output{display:block;white-space:pre-wrap}
+</style>
+<main>
+<iframe title="Phone" id="phone" width="390" height="844" src="../index.html"></iframe>
+<div>
+<button id="run">Run browser checks</button>
+<button id="text">Toggle text</button>
+<button id="finale">Preview finale</button>
+<section><iframe title="Desktop" id="desktop" width="1280" height="720" src="../index.html?auto=1"></iframe></section>
+<output id="report"></output>
+</div>
+</main>
+<script type="module">
+const report=document.querySelector('output')
+const desk=document.querySelector('#desktop').contentWindow
+const phone=document.querySelector('#phone').contentWindow
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms))
+const api=()=>desk.__BA_GAME__
+function check(condition,label){
+  report.textContent+=(condition?'PASS  ':'FAIL  ')+label+'\n'
+  if(!condition)throw new Error(label)
+}
+let hidden=false
+document.querySelector('#text').onclick=()=>api().setNoText(hidden=!hidden)
+document.querySelector('#finale').onclick=async()=>{
+  api().setAutoPlay(true)
+  await api().start(71.84)
+}
+document.querySelector('#run').onclick=async e=>{
+  report.textContent=''
+  const btn=e.currentTarget
+  btn.disabled=true
+  try{
+    const game=api()
+    check(game&&phone.__BA_GAME__,'Both viewports loaded')
+    const state=game.getState
+    game.setAutoPlay(false)
+    await game.restart()
+    await wait(2450)
+    check(state().misses===1&&state().health===90,'Idle opening loses 10 health')
+    game.pause()
+    const t=state().songTime
+    await wait(150)
+    check(state().state==='paused'&&state().songTime===t,'Pause freezes the clock')
+    // Exercise both input paths against the real audio clock after a seek.
+    game.seek(4.05)
+    await game.resume()
+    const until=async time=>{
+      while(state().songTime<time && state().state==='playing')await new Promise(requestAnimationFrame)
+    }
+    await until(4.15)
+    desk.dispatchEvent(new desk.KeyboardEvent('keydown',{code:'ArrowLeft'}))
+    await until(4.66)
+    desk.dispatchEvent(new desk.KeyboardEvent('keydown',{code:'Space'}))
+    await until(5.17)
+    desk.document.querySelector('[data-move="slide"]').dispatchEvent(new desk.PointerEvent('pointerdown',{button:0}))
+    check(state().score===100&&state().hits===1,'Keyboard toss and slap, pointer slide')
+    game.pause()
+    game.setAutoPlay(true)
+    game.seek(17.96)
+    await game.resume()
+    await wait(1350)
+    check(state().state==='playing'&&state().hits===3,'Resume after seek delivers both star trays')
+    await game.restart()
+    check(!state().score&&!state().misses&&state().health===100,'Restart clears the shift')
+    game.seek(71.8)
+    game.setNoText(hidden=true)
+    await wait(2300)
+    const ui=desk.document.querySelectorAll('.ba-text-hud')
+    check([...ui].every(el=>desk.getComputedStyle(el).opacity==='0'),'No-text hides all marked labels')
+    await wait(1250)
+    check(state().hits===2&&state().misses===0&&state().starPairs===1,'Final pair skips the olive and avoids the cinder')
+    game.pause()
+  }finally{btn.disabled=false}
+}
+</script>
+</html>

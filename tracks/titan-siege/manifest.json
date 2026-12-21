@@ -1,0 +1,29 @@
+{
+  "id": "titan-siege",
+  "version": "2.0.0",
+  "mode": "native-v2",
+  "entry": "game/index.html",
+  "stylePack": "obsidian-monolith",
+  "title": "Aegis of the Last Rank",
+  "titleZh": "孤盾成阵",
+  "artist": "Kevin MacLeod / Custom ([Epic]_Strength_of_the_Titans.mp3)",
+  "license": "CC BY 4.0 / Local Audio",
+  "genre": "Side-view rhythm siege · shield-and-spear boss duel",
+  "genreZh": "横版节奏攻坚 · 盾矛巨像决战",
+  "mechanic": "One warrior holds a mountain pass. Every blow caught on the lip of the Aegis leaves a standing echo of the shield behind you. Your last three echoes form a phalanx, each carrying a spare lightning spear. Across the valley the Stone Titan wears three overlapping slabs, each pinned by four iron teeth. When the Titan twists, the slab lifts and a wedge of gold shows between its jaws. Throw from your heels to pin the lower jaw or from a vault to pin the upper. The spear stays in the stone. Put the next spear in the opposite jaw and a bolt jumps between the shafts, ripping out an extra tooth. Throw low again for a safer single break. With three echoes, turn the whole rank loose to peel off a slab, or keep the formation and fight for a bigger payout.",
+  "mechanicZh": "一人守住山口。用盾沿在触敌一瞬截住重击，身后便留下一面持矛盾影，最多三面，列成方阵。峡谷对岸，石巨人身披三层叠甲，每层由四枚铁榫咬合。巨人拧身时，甲缝张开，露出楔形金印。站稳投矛钉入下颚，腾空投矛钉入上颚。矛会留在石里。下一矛若钉在对颚，两矛之间的雷弧就会多崩掉一枚铁榫；留在地面连投更稳，每次只破一榫。三面盾影齐备后，可以齐射掀掉一整层甲，也可以保留方阵，赌下一次破印的高倍率。",
+  "tagline": "Plant your shield. Leave the spears in. Call down the sky.",
+  "taglineZh": "立盾，留矛，引天雷。",
+  "audio": "audio.mp3",
+  "bpm": 86,
+  "duration": 62,
+  "key": "C minor",
+  "palette": {
+    "obsidian": "#08080A",
+    "basalt": "#16161C",
+    "boneChalk": "#ECE6DB",
+    "moltenGold": "#F0942E",
+    "crimsonCore": "#DF2935",
+    "ashMuted": "#595763"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "disco-pizzeria",
+  "version": "2.0.0",
+  "mode": "native-v2",
+  "entry": "game/index.html",
+  "stylePack": "risograph-pop",
+  "title": "Disco Pizzeria: Crust on 45",
+  "titleZh": "迪斯科披萨屋·转速四十五",
+  "artist": "Kevin MacLeod / Custom ([Electro]_Electro_Cabello.mp3)",
+  "license": "CC BY 4.0 / Local Audio",
+  "genre": "Rhythm juggling · Two-pie kitchen arcade",
+  "genreZh": "节奏杂耍 · 双饼厨房街机",
+  "mechanic": "The oven is a turntable. Its tonearm ends in a tiny fork. Toss a spinning disc of dough, slap the flying toppings onto it at the crest, then skim the steaming pie off the peel as a conveyor tray slides under its lip. See a second lump of dough bouncing on the handle? Toss it instead of serving. The kick flips your first pie onto the fork. Top the newcomer, then slide twice in time with two passing trays. The fork can carry one pie, and a falling cinder can ruin both.",
+  "mechanicZh": "烤炉是台黑胶唱机，唱臂末端装着一把小叉。把旋转的面饼抛上天，趁它飞到最高处把配料拍上去。传送带上的托盘刚好接到铲沿时，顺势滑出热披萨。铲柄上又蹦出一个面团？先别出餐，借抛起第二张饼的反冲，把头一张挑到唱臂的小叉上。拍好第二张，等两只托盘接连滑过，连出两铲。小叉只挂得住一张饼，一颗炭火弹却能毁掉两张。",
+  "tagline": "One pie on the peel. One on the needle. Here comes the fire.",
+  "taglineZh": "铲上一张，唱针上还挂一张。小心，炉火追上来了！",
+  "audio": "audio.mp3",
+  "bpm": 117,
+  "duration": 76,
+  "key": "G minor",
+  "palette": {
+    "paperStock": "#F5EFE2",
+    "paperShadow": "#E5DBC6",
+    "inkBlack": "#18181F",
+    "risoCobalt": "#1E4DD8",
+    "risoCoral": "#FF4858",
+    "risoMarigold": "#F5B427",
+    "risoMint": "#16A684"
+  }
+}

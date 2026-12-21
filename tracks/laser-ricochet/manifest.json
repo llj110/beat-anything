@@ -1,0 +1,30 @@
+{
+  "id": "laser-ricochet",
+  "version": "2.0.0",
+  "mode": "native-v2",
+  "entry": "game/index.html",
+  "stylePack": "bauhaus-kinetic",
+  "title": "Prism Carom",
+  "titleZh": "棱镜连撞",
+  "artist": "Kevin MacLeod / Custom ([Synthwave]_Neon_Laser_Horizon.mp3)",
+  "license": "CC BY 4.0 / Local Audio",
+  "genre": "Orbital rhythm pinball & beam billiards",
+  "genreZh": "环轨节奏弹球与光束台球",
+  "mechanic": "Orbit a cyan diamond carrying a shallow convex mirror. Meet a bolt dead center to send it straight back through the crystal. Catch it closer to either tip to cut the return left or right by up to 60°. A fine cyan hairline projects the first bank. SNAP-LOCK on the catch beat to drive a super-ricochet through rotating prism faces into a corner capacitor. Each pocket keeps a copy of your last shot. When the core fires down that line again, the pocket plays the path backwards, intercepting the bolt and freeing you to chase its twin.",
+  "mechanicZh": "青色菱形带着一面微凸镜绕晶核运行。用镜心接球，光束会沿原路穿过晶核。越靠近镜刃两端，回球越偏向左或右，最大偏角为 60°。青色细线预示第一次反弹的路线。接球那一拍锁定镜面，让强力回光在旋转的棱镜间连撞，最后落入角袋电容。每个角袋会记住上一杆的光路。晶核再次沿同一方向发射时，角袋会逆放这条光路，替你截下一球，腾出手去追另一球。",
+  "tagline": "Catch on the edge. Kiss the prism. Pocket the light.",
+  "taglineZh": "刃尖接光，擦过棱镜，一杆入袋。",
+  "audio": "audio.mp3",
+  "bpm": 162,
+  "duration": 76,
+  "key": "G# major",
+  "palette": {
+    "canvas": "#0E1016",
+    "surface": "#181B24",
+    "ink": "#F4F1EA",
+    "player": "#22E4D6",
+    "hazard": "#FF2E63",
+    "accent": "#F7C948",
+    "muted": "#5C6478"
+  }
+}

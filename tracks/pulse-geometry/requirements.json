@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "2.0.0",
+  "createdAt": "2026-12-21T11:58:25.935Z",
+  "userWords": "Double Cut — Slice through one wave. Leave a gap in the next.",
+  "revisions": [
+    {
+      "rev": 1,
+      "at": "2026-12-21T11:58:25.935Z",
+      "note": "Initial release"
+    },
+    {
+      "rev": 2,
+      "at": "2026-12-21T12:27:30.236Z",
+      "note": "Gameplay depth & difficulty progression",
+      "buildId": "4d38e75371",
+      "verified": false
+    },
+    {
+      "rev": 3,
+      "at": "2026-12-21T12:45:34.503Z",
+      "note": "Visual & timing clarity polish",
+      "buildId": "9b48c26c19",
+      "verified": false
+    }
+  ]
+}

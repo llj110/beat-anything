@@ -1,0 +1,177 @@
+{
+  "trackId": "cathedral-bell",
+  "buildId": "7a7a90d5d9",
+  "version": "2.0.0",
+  "stylePack": "botanical-stained-glass",
+  "title": "Crusade · The Bell in the Rose",
+  "verifiedAt": "2026-12-21T14:53:58.513Z",
+  "allPassed": true,
+  "gates": {
+    "blueprint": {
+      "pass": true,
+      "stylePack": "botanical-stained-glass",
+      "genre": "Pendulum rhythm defense",
+      "hasAllFields": true
+    },
+    "sync": {
+      "pass": true,
+      "noteCount": 102,
+      "hyperNoteCount": 146,
+      "syncRate": 100,
+      "meanErrorMs": 0
+    },
+    "groundTruth": {
+      "pass": true,
+      "realSyncRate": 100,
+      "counterfactualSyncRate": 0,
+      "deltaPct": 100
+    },
+    "controls": {
+      "pass": true,
+      "consoleErrors": [],
+      "startedState": "playing",
+      "pausedState": "paused",
+      "resumedState": "playing",
+      "restartedTime": 0.1867,
+      "autoPlayHits": 4
+    },
+    "antiDominance": {
+      "pass": true,
+      "idleDurationSec": 3,
+      "idleMisses": 2,
+      "idleHits": 0,
+      "idleHealth": 60,
+      "autoPlayHits": 4,
+      "verdict": "non-degenerate"
+    },
+    "visuals": {
+      "pass": true,
+      "frameCount": 325,
+      "animationByteDiffRatio": 0.9941,
+      "verseToDropDiffRatio": 0.9941,
+      "noTextBytes": 1594291,
+      "previewGif": "qa/preview.gif",
+      "screenshots": [
+        "qa/shot-title.png",
+        "qa/shot-verse.png",
+        "qa/shot-drop.png",
+        "qa/shot-notext.png"
+      ]
+    },
+    "visualJudge": {
+      "pass": true,
+      "verdict": "approve",
+      "canvasMetrics": {
+        "meanLum": 0.299,
+        "contrastStd": 0.207,
+        "colorfulness": 0.562,
+        "litCoverage": 0.972
+      },
+      "verseToDropShift": 0.9941,
+      "vlmCritic": {
+        "aesthetics": 9,
+        "originality": 8,
+        "mechanicDepth": 8,
+        "noTextClarity": 7,
+        "dropSpectacle": 7,
+        "verdict": "approve",
+        "summary": "The title’s engraved serifs, brass filigree and jewel tones carry beautifully into play. Three fixed targets still suggest lane rhythm, but leaving a prism behind to defend two leaves with one swing gives the pendulum a reason to exist. The four-phase design layers armored rebounds and paired drops over a real scoring choice: keep ×8 or spend it on a toll. In the silent still, the bell, arc and incoming rubies read immediately; the floating gold diamond could just as easily be another projectile. The drop floods the nave with light, yet the frame shows fewer threats than the verse. The strongest mechanical reveal is in the design, not the shot.",
+        "summaryZh": "标题的雕刻感衬线字、黄铜花饰与宝石色调自然延续到游玩画面。三个固定落点仍有轨道音游的影子，但留下一枚棱镜、让钟摆一荡守住两片铜叶，才真正让钟摆成为玩法核心。四个阶段逐步加入破甲后的反弹与成对坠击，玩家还要权衡保住八倍倍率，还是消耗蓄能鸣钟。单看无字静帧，铜钟、摆动弧线和来袭的红晶一目了然，悬空的金色菱晶却也像另一枚来袭物。高潮时金光灌满教堂，画面里的威胁反而比主歌更少。最精彩的双点回击在设计稿里比在截图里更鲜明。",
+        "critiques": [
+          "Seat the held prism in a brass socket on the leaf’s outer wing, clear of the bell silhouette. Keep a thin gold filament taut between socket and bell until the return expires, so the prism cannot be mistaken for falling glass.",
+          "Time the first drop’s brightest floor reflection to the 34.0405 s bonus return. Light both struck leaves together and capture that beat with the reflected beam still visible, rather than showing the bell alone at center."
+        ]
+      }
+    },
+    "mastery": {
+      "pass": true,
+      "deterministic": true,
+      "masteryGain": 93.38,
+      "policies": {
+        "random": {
+          "score": 17800,
+          "accuracy": 6.62,
+          "maxCombo": 8,
+          "counts": {
+            "PERFECT": 8,
+            "GREAT": 6,
+            "GOOD": 14,
+            "MISS": 11
+          },
+          "falsePresses": 472,
+          "totalNotes": 39,
+          "totalReward": -61.8
+        },
+        "reactive": {
+          "score": 29100,
+          "accuracy": 76.31,
+          "maxCombo": 39,
+          "counts": {
+            "PERFECT": 6,
+            "GREAT": 33,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 39,
+          "totalReward": 29.1
+        },
+        "qLearning": {
+          "score": 39000,
+          "accuracy": 100,
+          "maxCombo": 39,
+          "counts": {
+            "PERFECT": 39,
+            "GREAT": 0,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 39,
+          "totalReward": 39
+        },
+        "oracle": {
+          "score": 39000,
+          "accuracy": 100,
+          "maxCombo": 39,
+          "counts": {
+            "PERFECT": 39,
+            "GREAT": 0,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 39,
+          "totalReward": 39
+        }
+      },
+      "learningCurve": [
+        {
+          "episode": 0,
+          "accuracy": 0,
+          "score": 0
+        },
+        {
+          "episode": 2,
+          "accuracy": 82.05,
+          "score": 31500
+        },
+        {
+          "episode": 5,
+          "accuracy": 100,
+          "score": 39000
+        },
+        {
+          "episode": 10,
+          "accuracy": 100,
+          "score": 39000
+        },
+        {
+          "episode": 22,
+          "accuracy": 100,
+          "score": 39000
+        }
+      ]
+    }
+  }
+}

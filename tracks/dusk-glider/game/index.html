@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
+    <meta name="theme-color" content="#1b1938" />
+    <link rel="icon" href="data:," />
+    <title>Cloud Dancer · BeatHub</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --ivory: #fff2d6;
+        --gold: #ffd28f;
+        --edge: max(3.5vw, env(safe-area-inset-left), 20px);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #1b1938;
+        color: var(--ivory);
+        font-family: 'Helvetica Neue', Arial, 'PingFang SC', sans-serif;
+        user-select: none;
+        -webkit-user-select: none;
+        overflow: hidden;
+        touch-action: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      canvas,
+      main {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      main {
+        pointer-events: none;
+      }
+      button,
+      a {
+        appearance: none;
+        border: none;
+        background: none;
+        color: inherit;
+        text-decoration: none;
+        padding: 0;
+        font: inherit;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: auto;
+        min-width: 40px;
+        min-height: 44px;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 1px solid var(--gold);
+        outline-offset: 4px;
+      }
+      button:hover,
+      a:hover {
+        color: var(--gold);
+      }
+      svg {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.5;
+        stroke-linejoin: round;
+        stroke-linecap: round;
+        width: 21px;
+        height: 21px;
+        flex: none;
+      }
+      nav,
+      #meter,
+      footer {
+        position: absolute;
+        display: flex;
+        align-items: center;
+      }
+      nav {
+        top: max(2.5vh, env(safe-area-inset-top), 10px);
+        left: var(--edge);
+        right: var(--edge);
+        gap: clamp(2px, 1vw, 20px);
+        color: #fff3dfec;
+      }
+      nav a {
+        margin-right: auto;
+        gap: 11px;
+      }
+      .small {
+        font-size: 11px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.19em;
+        line-height: 1.3;
+      }
+      #auto {
+        gap: 12px;
+        padding: 0 8px;
+      }
+      #auto i {
+        display: block;
+        width: 31px;
+        height: 16px;
+        border: 1px solid currentColor;
+        border-radius: 15px;
+        opacity: 0.8;
+        position: relative;
+      }
+      #auto i:after {
+        content: '';
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 8px;
+        height: 8px;
+        border-radius: 9px;
+        background: currentColor;
+        transition: transform 0.25s;
+      }
+      #auto[aria-pressed='true'] {
+        color: var(--gold);
+      }
+      #auto[aria-pressed='true'] i:after {
+        transform: translateX(15px);
+        box-shadow: 0 0 7px var(--gold);
+      }
+      #mute .off,
+      #mute[aria-pressed='true'] .on,
+      #pause .go,
+      [data-state='paused'] #pause .stop {
+        display: none;
+      }
+      #mute[aria-pressed='true'] .off,
+      [data-state='paused'] #pause .go {
+        display: block;
+      }
+      #screen {
+        position: absolute;
+        left: 10.5%;
+        top: 47.5%;
+        transform: translateY(-50%);
+        text-align: left;
+      }
+      #eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 17px;
+        color: var(--gold);
+        letter-spacing: 0.32em;
+        font-size: clamp(10px, 0.83vw, 15px);
+        text-shadow: 0 1px 10px #37172566;
+      }
+      #eyebrow:before {
+        content: '';
+        width: clamp(27px, 3.5vw, 65px);
+        height: 1px;
+        background: currentColor;
+      }
+      h1 {
+        font-family: Georgia, 'Songti SC', serif;
+        font-size: min(10.4vw, 17.4vh);
+        font-weight: 400;
+        letter-spacing: -0.06em;
+        line-height: 0.87;
+        margin: 0.22em 0 0.36em -0.045em;
+        text-shadow: 0 3px 25px #32143824;
+      }
+      h1 span {
+        display: block;
+      }
+      h1 em {
+        font-weight: 400;
+        letter-spacing: -0.067em;
+      }
+      #ba-start-btn {
+        position: relative;
+        gap: 17px;
+        min-width: clamp(200px, 17vw, 290px);
+        height: clamp(51px, 6.8vh, 75px);
+        background: linear-gradient(105deg, #321a32e0, #59253dba);
+        border: 1px solid #ffda9fcb;
+        box-shadow:
+          inset 0 0 0 4px #49233566,
+          0 5px 28px #29122427;
+        letter-spacing: 0.26em;
+        color: var(--ivory);
+        transition:
+          background 0.35s,
+          box-shadow 0.35s;
+      }
+      #ba-start-btn:hover {
+        background: #402039;
+        box-shadow: 0 0 24px #ffd89677;
+      }
+      #ba-start-btn:before,
+      #ba-start-btn:after {
+        content: '';
+        width: 6px;
+        height: 6px;
+        background: var(--gold);
+        transform: rotate(45deg);
+        position: absolute;
+        left: -3.5px;
+      }
+      #ba-start-btn:after {
+        left: auto;
+        right: -3.5px;
+      }
+      #ba-start-btn svg {
+        width: 13px;
+        fill: var(--gold);
+        stroke: none;
+      }
+      #ba-start-btn:disabled {
+        opacity: 0.6;
+      }
+      #meter {
+        left: var(--edge);
+        bottom: 5%;
+        gap: 18px;
+        letter-spacing: 0.22em;
+        font-weight: 300;
+        font-size: 18px;
+        font-variant-numeric: tabular-nums;
+      }
+      #combo {
+        font-size: 12px;
+        color: var(--gold);
+      }
+      footer {
+        bottom: max(5%, env(safe-area-inset-bottom), 12px);
+        width: 100%;
+        justify-content: center;
+        gap: clamp(12px, 1.5vw, 28px);
+        font-size: clamp(12px, 1vw, 17px);
+        letter-spacing: 0.055em;
+        color: #fff1d8db;
+        font-weight: 400;
+      }
+      footer i {
+        width: 4px;
+        height: 4px;
+        transform: rotate(45deg);
+        background: var(--gold);
+      }
+      #keys {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--gold);
+      }
+      #keys svg:first-child {
+        width: 30px;
+      }
+      #keys svg + svg {
+        width: 15px;
+      }
+      .launch-mark {
+        width: 24px;
+        height: 18px;
+        margin-right: -0.7em;
+        fill: var(--gold);
+        stroke: none;
+      }
+      #hint {
+        margin: -12px 5vw 24px;
+        font:
+          14px/1.4 'Helvetica Neue',
+          Arial,
+          sans-serif;
+        color: var(--gold);
+      }
+      #stats {
+        font:
+          italic 19px Georgia,
+          'Songti SC',
+          serif;
+        margin: 0 0 32px;
+        color: var(--ivory);
+      }
+      [hidden],
+      body:not([data-state='playing']) #meter,
+      [data-state='ready'] .in-ride,
+      [data-state='playing'] #screen,
+      [data-state='playing'] footer,
+      [data-state='failed'] #pause,
+      [data-state='finished'] #pause {
+        display: none !important;
+      }
+      body:not([data-state='ready']) #screen {
+        top: 48%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 100%;
+        text-align: center;
+      }
+      body:not([data-state='ready']) #eyebrow {
+        justify-content: center;
+      }
+      body:not([data-state='ready']) #eyebrow:before {
+        display: none;
+      }
+      body:not([data-state='ready']) h1 {
+        font-size: min(9vw, 14vh);
+        margin: 0.35em 0;
+        letter-spacing: -0.05em;
+      }
+      body.ba-notext .ba-text-hud {
+        opacity: 0 !important;
+        pointer-events: none !important;
+      }
+      body.ba-notext main {
+        visibility: hidden;
+      }
+      :lang(zh) h1 {
+        letter-spacing: 0.06em;
+        line-height: 1.06;
+      }
+      @media (max-aspect-ratio: 1/1) {
+        #screen {
+          top: 29%;
+          left: 9%;
+        }
+        h1 {
+          font-size: min(17vw, 12.5vh);
+        }
+        #eyebrow {
+          font-size: 9px;
+          gap: 11px;
+          letter-spacing: 0.21em;
+        }
+        #ba-start-btn {
+          min-width: 175px;
+          height: 46px;
+          font-size: 10px;
+        }
+        footer {
+          font-size: 11px;
+          gap: 10px;
+          letter-spacing: 0.01em;
+        }
+        #keys {
+          display: none;
+        }
+        nav {
+          gap: 0;
+        }
+        .small {
+          font-size: 10px;
+        }
+        nav a {
+          gap: 6px;
+        }
+        #stats {
+          font-size: 16px;
+        }
+      }
+      @media (max-height: 500px) {
+        nav {
+          top: 1%;
+        }
+        footer {
+          bottom: 4%;
+          font-size: 11px;
+        }
+        #screen {
+          top: 48%;
+        }
+        #ba-start-btn {
+          height: 42px;
+          min-height: 36px;
+          min-width: 168px;
+          font-size: 10px;
+        }
+        #eyebrow {
+          font-size: 9px;
+        }
+        #stats {
+          margin-bottom: 14px;
+        }
+      }
+      #route {
+        display: flex;
+        align-items: center;
+        gap: clamp(14px, 1.6vw, 30px);
+        margin: 0 0 1.6vh;
+      }
+      #route button {
+        text-transform: uppercase;
+        display: grid;
+        justify-items: start;
+        gap: 3px;
+        font-size: clamp(10px, 0.8vw, 14px);
+        letter-spacing: 0.15em;
+        text-shadow: 0 1px 4px #291224;
+        color: #fff1d8ce;
+        border-bottom: 1px solid #ffe1b44a;
+        padding: 6px 0;
+      }
+      #route b {
+        font-weight: 400;
+        letter-spacing: 0.08em;
+        font-variant-numeric: tabular-nums;
+      }
+      #route button[aria-pressed='true'],
+      #route button:hover {
+        color: var(--gold);
+        border-color: currentColor;
+      }
+      #best {
+        font-size: clamp(10px, 0.8vw, 14px);
+        letter-spacing: 0.15em;
+        margin-top: 1.9vh;
+        text-shadow: 0 1px 5px #1b1938;
+      }
+      [data-state='ready'] h1 {
+        margin-bottom: 0.21em;
+      }
+      [data-state='ready'] #screen {
+        top: 49%;
+      }
+      body:not([data-state='ready']) #best,
+      body:not([data-state='ready']) #route,
+      [data-state='failed'] footer,
+      [data-state='finished'] footer {
+        display: none;
+      }
+      #change {
+        display: block;
+        margin: 8px auto 0;
+        color: var(--gold);
+        font-size: 10px;
+      }
+      [data-state='ready'] #message,
+      body:not([data-state='ready']) #cover,
+      [data-state='ready'] #change,
+      [data-state='paused'] #change {
+        display: none;
+      }
+      #results {
+        display: flex;
+        justify-content: center;
+        gap: clamp(16px, 3vw, 54px);
+        margin: 0 auto 4vh;
+        color: var(--gold);
+      }
+      #results div {
+        display: grid;
+        gap: 6px;
+      }
+      #results b {
+        font:
+          italic clamp(24px, 3vw, 42px) Georgia,
+          serif;
+        color: var(--ivory);
+      }
+      #results span {
+        font-size: 10px;
+        letter-spacing: 0.14em;
+      }
+      @media (max-width: 600px) {
+        #results {
+          flex-wrap: wrap;
+          max-width: 330px;
+        }
+        #results span {
+          font-size: 9px;
+        }
+        #route {
+          gap: 15px;
+        }
+        #route button {
+          font-size: 9px;
+          letter-spacing: 0.1em;
+        }
+        footer {
+          flex-wrap: wrap;
+          row-gap: 4px;
+        }
+        footer span:last-child {
+          width: 100%;
+          text-align: center;
+        }
+        footer i:last-of-type {
+          display: none;
+        }
+        #combo {
+          font-size: 10px;
+        }
+      }
+      @media (max-aspect-ratio: 1/1) {
+        [data-state='ready'] #screen {
+          top: 30%;
+        }
+        [data-state='ready'] h1 {
+          font-size: min(16vw, 10vh);
+        }
+      }
+      @media (max-height: 540px) {
+        [data-state='ready'] #screen {
+          top: 48%;
+          left: 7%;
+        }
+        [data-state='ready'] h1 {
+          font-size: min(9vw, 14vh);
+        }
+        #route button {
+          min-height: 32px;
+          font-size: 9px;
+          gap: 0;
+          padding: 3px 0;
+        }
+        #best {
+          margin-top: 6px;
+          font-size: 9px;
+        }
+        #results {
+          margin-bottom: 18px;
+        }
+        #results span {
+          font-size: 9px;
+        }
+        #hint {
+          margin: 0 12px 14px;
+        }
+        footer {
+          gap: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body data-state="ready">
+    <canvas id="world" aria-label="Cloud Dancer"></canvas>
+    <main>
+      <nav>
+        <a href="/beathub/" class="small"
+          ><svg viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7" /></svg
+          ><span id="home" class="ba-text-hud">BeatHub</span></a
+        >
+        <button id="auto" class="small" aria-pressed="false">
+          <span class="ba-text-hud">Auto-play</span><i></i>
+        </button>
+        <button id="mute" aria-label="Mute" aria-pressed="false">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 9h4l5-4v14l-5-4H3Z" />
+            <path class="on" d="M16 8q4 4 0 8m3-11q7 7 0 14" />
+            <path class="off" d="M16 9l6 6m0-6-6 6" />
+          </svg>
+        </button>
+        <button id="restart" class="in-ride" aria-label="Restart">
+          <svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 5v5h5" /></svg>
+        </button>
+        <button id="pause" class="in-ride" aria-label="Pause">
+          <svg viewBox="0 0 24 24">
+            <path class="stop" stroke-width="3" d="M8 5v14m8-14v14" />
+            <path class="go" d="M6 4v16l13-8Z" />
+          </svg>
+        </button>
+      </nav>
+      <section id="screen" class="ba-text-hud">
+        <div class="small ba-text-hud" id="eyebrow">Rhythm sandboarding</div>
+        <h1 id="cover" class="ba-text-hud">
+          <span class="ba-text-hud">Cloud</span><em class="ba-text-hud">Dancer</em>
+        </h1>
+        <h1 id="message" class="ba-text-hud"></h1>
+        <div id="route" class="small" role="group" aria-label="Difficulty">
+          <button data-diff="standard" aria-pressed="true"><span>Standard</span><b>1.0×</b></button>
+          <button data-diff="master" aria-pressed="false"><span>Master</span><b>1.5×</b></button>
+          <button data-diff="overclock" aria-pressed="false"><span>Overclock</span><b>2.0×</b></button>
+        </div>
+        <p id="stats" class="ba-text-hud" hidden></p>
+        <div id="results" class="small" hidden>
+          <div><b id="grade"></b><span>Rank</span></div>
+          <div><b id="peak"></b><span>Peak multiplier</span></div>
+          <div><b id="flips"></b><span>Flips</span></div>
+          <div><b id="grinds"></b><span>Arch grinds</span></div>
+          <div><b id="shatters"></b><span>Dive-shatters</span></div>
+        </div>
+        <p id="hint" class="ba-text-hud" hidden></p>
+        <button id="ba-start-btn" class="small ba-text-hud" disabled>
+          <svg viewBox="0 0 14 16"><path d="M1 1v14l12-7Z" /></svg><span class="ba-text-hud">Begin ride</span>
+        </button>
+        <button id="change" class="small ba-text-hud">Change difficulty</button>
+        <div id="best" class="small" aria-live="polite"></div>
+      </section>
+      <div id="meter" class="ba-text-hud">
+        <span id="score" class="ba-text-hud"></span><span id="combo" class="ba-text-hud"></span>
+      </div>
+      <footer class="ba-text-hud">
+        <div id="keys" aria-hidden="true">
+          <svg viewBox="0 0 32 20">
+            <rect x="1" y="2" width="30" height="16" rx="3" />
+            <path d="M7 9v3h18V9" /></svg
+          ><svg viewBox="0 0 16 24">
+            <rect x="1" y="1" width="14" height="22" rx="7" />
+            <path d="M8 5v5" />
+          </svg>
+        </div>
+        <svg class="launch-mark" viewBox="0 0 28 20" aria-hidden="true">
+          <path d="M0 19Q6 15 10 7Q8 17 3 19ZM8 18Q14 13 18 4Q16 16 11 18ZM16 17Q22 12 26 1Q24 15 19 17Z" />
+        </svg>
+        <span class="ba-text-hud">Tap to jump</span><i></i><span class="ba-text-hud">Hold to flip</span><i></i
+        ><span class="ba-text-hud">Release to glide</span><i></i>
+        <span id="dive-hint" class="ba-text-hud">S / ↓ / Right-click to dive</span>
+      </footer>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

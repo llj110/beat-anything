@@ -1,0 +1,177 @@
+{
+  "trackId": "vortex-breaker",
+  "buildId": "24684ff412",
+  "version": "2.0.0",
+  "stylePack": "obsidian-monolith",
+  "title": "VORTEX BREAKER",
+  "verifiedAt": "2026-12-21T14:56:19.726Z",
+  "allPassed": true,
+  "gates": {
+    "blueprint": {
+      "pass": true,
+      "stylePack": "obsidian-monolith",
+      "genre": "Orbital rhythm shooter with polarity parries",
+      "hasAllFields": true
+    },
+    "sync": {
+      "pass": true,
+      "noteCount": 210,
+      "hyperNoteCount": 278,
+      "syncRate": 100,
+      "meanErrorMs": 0
+    },
+    "groundTruth": {
+      "pass": true,
+      "realSyncRate": 100,
+      "counterfactualSyncRate": 0,
+      "deltaPct": 100
+    },
+    "controls": {
+      "pass": true,
+      "consoleErrors": [],
+      "startedState": "playing",
+      "pausedState": "paused",
+      "resumedState": "playing",
+      "restartedTime": 0.184,
+      "autoPlayHits": 3
+    },
+    "antiDominance": {
+      "pass": true,
+      "idleDurationSec": 3,
+      "idleMisses": 4,
+      "idleHits": 0,
+      "idleHealth": 40,
+      "autoPlayHits": 3,
+      "verdict": "non-degenerate"
+    },
+    "visuals": {
+      "pass": true,
+      "frameCount": 322,
+      "animationByteDiffRatio": 0.9941,
+      "verseToDropDiffRatio": 0.9941,
+      "noTextBytes": 1335954,
+      "previewGif": "qa/preview.gif",
+      "screenshots": [
+        "qa/shot-title.png",
+        "qa/shot-verse.png",
+        "qa/shot-drop.png",
+        "qa/shot-notext.png"
+      ]
+    },
+    "visualJudge": {
+      "pass": true,
+      "verdict": "approve",
+      "canvasMetrics": {
+        "meanLum": 0.098,
+        "contrastStd": 0.103,
+        "colorfulness": 0.275,
+        "litCoverage": 0.767
+      },
+      "verseToDropShift": 0.9941,
+      "vlmCritic": {
+        "aesthetics": 9,
+        "originality": 9,
+        "mechanicDepth": 8,
+        "noTextClarity": 7,
+        "dropSpectacle": 7,
+        "verdict": "approve",
+        "summary": "The cuts through the chalk lettering echo the fractures in the basalt, and the restrained use of crimson makes danger legible at a glance. The orbit is a firing position. The standout idea is that a parry lets you leave a gun on the line you just had to abandon. Alternating fault ends and risking a charged Nova for a larger payout give that positioning real stakes. The idle test confirms pressure, though the stills never show the two guns firing together. With text hidden, I can pick out my ship, its rail, the red teeth and the incoming spear immediately. I can't tell whether the gold tip behind two rows of stone is shootable. The Drop adds a second shield and longer ember streaks, but the unchanged silhouette of the arena mutes the impact.",
+        "summaryZh": "骨白标题上的斜切口呼应了玄武岩的裂纹，克制使用的猩红色让危险一眼可辨。环轨上的位置决定射击角度。最有新意的是，弹反能把一门炮留在玩家被迫撤离的射线上。交替击穿裂隙两端、冒险留着蓄满的星核新星等更高分，都让站位选择有了分量。挂机测试证实了生存压力，但截图里还看不到双炮齐射。隐藏文字后，我一眼能认出自己的飞船、环轨、红色锯齿和来袭的尖矛，却看不出两层岩甲后的金色尖端此刻能否击中。高潮段多了一层岩甲，火星拖尾也更长，但场地轮廓几乎没变，削弱了爆发感。",
+        "critiques": [
+          "Draw the fault tip as a hollow outline while either shield blocks it. Fill it with solid gold and connect it to the rail marker only when both gaps align.",
+          "At the first Drop downbeat, split the existing jaw into two visibly separated rows. Give their leading edges short ember trails in opposite directions so the new counter-rotation reads even in a still."
+        ]
+      }
+    },
+    "mastery": {
+      "pass": true,
+      "deterministic": true,
+      "masteryGain": 81.93,
+      "policies": {
+        "random": {
+          "score": 57500,
+          "accuracy": 18.07,
+          "maxCombo": 9,
+          "counts": {
+            "PERFECT": 25,
+            "GREAT": 27,
+            "GOOD": 34,
+            "MISS": 38
+          },
+          "falsePresses": 402,
+          "totalNotes": 124,
+          "totalReward": -33.2
+        },
+        "reactive": {
+          "score": 90400,
+          "accuracy": 74.71,
+          "maxCombo": 124,
+          "counts": {
+            "PERFECT": 12,
+            "GREAT": 112,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 124,
+          "totalReward": 90.4
+        },
+        "qLearning": {
+          "score": 124000,
+          "accuracy": 100,
+          "maxCombo": 124,
+          "counts": {
+            "PERFECT": 124,
+            "GREAT": 0,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 124,
+          "totalReward": 124
+        },
+        "oracle": {
+          "score": 124000,
+          "accuracy": 100,
+          "maxCombo": 124,
+          "counts": {
+            "PERFECT": 124,
+            "GREAT": 0,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 124,
+          "totalReward": 124
+        }
+      },
+      "learningCurve": [
+        {
+          "episode": 0,
+          "accuracy": 0,
+          "score": 0
+        },
+        {
+          "episode": 2,
+          "accuracy": 47.81,
+          "score": 56800
+        },
+        {
+          "episode": 5,
+          "accuracy": 100,
+          "score": 124000
+        },
+        {
+          "episode": 10,
+          "accuracy": 100,
+          "score": 124000
+        },
+        {
+          "episode": 22,
+          "accuracy": 100,
+          "score": 124000
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moonlight Express · The Midnight Switchboard</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='6' fill='%230b1e33'/%3E%3Cpath d='M25 4a16 16 0 1 0 10 23A16 16 0 0 1 25 4' fill='%23f4c152'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--paper:#0b1e33;--gold:#f4c152;--ink:#f2f7fc;--fine:#567c9e;--soft:#a3bed6;font:14px 'IBM Plex Mono','SF Mono',Menlo,Consolas,monospace}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);margin:0;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#sheet{position:absolute;transform-origin:0 0}
+button,a{font:inherit;letter-spacing:1.1px;cursor:pointer;touch-action:none;color:inherit;text-decoration:none;background:none;border:0;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:0;text-transform:uppercase;transition:color .16s,background-color .16s,border-color .16s}
+button:hover,a:hover,button[aria-pressed=true]{color:var(--gold)}button:focus-visible,a:focus-visible{outline:2px solid white;outline-offset:4px}
+button:disabled{opacity:.38;cursor:default}
+svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+header,footer{position:absolute;left:54px;right:54px;display:flex;align-items:center;justify-content:space-between}
+header{top:28px;height:54px;font-weight:600}
+nav{display:flex;gap:12px;align-items:center}nav button,header a{height:44px;min-width:42px}nav i{height:22px;width:1px;background:var(--fine)}
+#auto{padding:0 9px}#auto b{width:34px;height:18px;display:flex;padding:3px;border:1.5px solid currentColor;border-radius:12px;align-items:center}
+#auto b:after{content:'';width:10px;height:10px;background:currentColor;border-radius:50%}
+#auto[aria-pressed=true] b:after{margin-left:auto}
+footer{bottom:30px;height:46px;color:var(--soft);font-size:14px;letter-spacing:.6px}
+footer span{display:flex;align-items:center;gap:13px}footer strong{font-weight:500;color:var(--ink)}
+footer svg{color:var(--gold)}
+#booking{position:absolute;width:540px;left:94px;top:472px}
+#level{display:flex;justify-content:space-between;align-items:center;letter-spacing:2px;color:var(--soft);font-size:14px}
+#level span{letter-spacing:1px}#best{color:var(--ink)}
+#choices{display:flex;gap:12px;margin:14px 0 25px}
+#choices button{flex:1;height:69px;border:1px solid var(--fine);background:#0b2036df;flex-direction:column;gap:4px;font-size:16px;font-weight:600;position:relative}
+#choices button:hover{border-color:var(--gold)}
+#choices small{font-size:14px;letter-spacing:1px;font-weight:400;color:var(--soft)}
+#choices [aria-pressed=true]{border:2px solid var(--gold);background:#f4c15213}
+#choices [aria-pressed=true] small{color:var(--gold)}
+#choices [aria-pressed=true]:before{content:'';position:absolute;top:0;left:0;border:7px solid transparent;border-top-color:var(--gold);border-left-color:var(--gold)}
+.actions{display:flex;align-items:center;justify-content:space-between}
+.ticket{height:69px;width:334px;position:relative;color:#0a2036;background:var(--gold);font-size:20px;letter-spacing:1.3px;font-weight:800;gap:19px;mask:radial-gradient(circle at 0 50%,transparent 6px,#000 6.6px) left/52% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 6px,#000 6.6px) right/52% 100% no-repeat}
+.ticket:hover{color:var(--paper);background:#ffdb85}
+.ticket:active{transform:translateY(2px)}.ticket svg{width:19px;fill:currentColor}
+.ticket small{font:600 13px 'SF Mono',Menlo,monospace;border-left:2px dashed #866b30;padding:14px 0 14px 19px}
+#guide{font-size:15px;font-weight:600;width:185px;height:65px}
+#board{position:absolute;inset:0;pointer-events:none}
+#board button{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;border-radius:50%;width:150px;height:150px}
+@media (hover:hover){#board button:hover{background:radial-gradient(circle,transparent 38%,#bad5e917 41%,transparent 59%)}}
+#board button:focus-visible{outline:2px dashed var(--soft);outline-offset:-13px}
+#shade{position:absolute;inset:0;display:grid;place-items:center;background:#061526bf}
+#panel{background:#0c243e;border:1px solid var(--soft);outline:1px solid var(--fine);outline-offset:-9px;padding:48px 54px;width:670px;box-shadow:0 16px 55px #0004}
+h2{font-size:32px;margin:4px 0 25px;letter-spacing:1px}
+#stamp{color:var(--gold);letter-spacing:2px;margin-bottom:11px}
+#details{line-height:1.5;font-size:17px;color:#c0d4e5}#details b{color:var(--ink)}
+#details p{margin:13px 0}#details div{display:flex;justify-content:space-between;border-top:1px solid #507296;padding:8px 0}
+#details em{font-style:normal;color:var(--gold)}
+.fare{display:inline-block;width:24px;height:16px;vertical-align:-2px;background:var(--gold);mask:radial-gradient(circle at center,transparent 3px,#000 3.5px),radial-gradient(circle at 0 50%,transparent 3px,#000 3.5px),radial-gradient(circle at 100% 50%,transparent 3px,#000 3.5px);mask-composite:intersect}
+#panel .actions{margin-top:28px}#panel button{height:56px;font-weight:bold;font-size:16px}#primary{width:275px}
+[hidden]{display:none!important}
+body.ba-notext .ba-text-hud { opacity: 0 !important; pointer-events: none !important; }
+body.ba-notext .ba-text-hud *{pointer-events:none!important}
+.portrait #booking{left:54px;top:auto;bottom:126px}
+.portrait header,.portrait footer{left:34px;right:34px}
+.portrait footer{flex-direction:column;gap:8px;height:53px}
+.portrait #panel{width:600px;padding:36px}
+.portrait #board button{width:125px;height:125px}
+.portrait header{font-size:17px}.portrait #level,.portrait footer{font-size:16px}
+</style>
+</head>
+<body>
+<canvas id="world" aria-label="Moonlight Express railway switchboard"></canvas>
+<canvas id="ink" class="ba-text-hud" aria-hidden="true"></canvas>
+<main id="sheet">
+<header class="ba-text-hud">
+<a class="ba-text-hud" href="/beathub/"><svg viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg>BeatHub</a>
+<nav>
+<button class="ba-text-hud" id="auto" aria-pressed="false">Auto-play <b></b></button><i></i>
+<button class="ba-text-hud" id="pause" title="Pause (P)" aria-label="Pause" disabled><svg viewBox="0 0 24 24"><path d="M7.5 5v14m9-14v14" stroke-width="3"/></svg></button>
+<button class="ba-text-hud" id="restart" title="Restart (R)" aria-label="Restart"><svg viewBox="0 0 24 24"><path d="M4 10a8.4 8.4 0 1 1 1.5 7M4 4v6h6"/></svg></button>
+</nav>
+</header>
+<section id="booking" class="ba-text-hud" aria-label="Moonlight Express · The Midnight Switchboard">
+<div id="level" class="ba-text-hud">DIFFICULTY<span class="ba-text-hud">PERSONAL BEST &nbsp;<b class="ba-text-hud" id="best">—</b></span></div>
+<div id="choices" class="ba-text-hud" role="group" aria-label="Difficulty">
+<button class="ba-text-hud" data-tier="standard" aria-pressed="true">Standard<small class="ba-text-hud">1.0×</small></button>
+<button class="ba-text-hud" data-tier="master" aria-pressed="false">Master<small class="ba-text-hud">1.5×</small></button>
+<button class="ba-text-hud" data-tier="overclock" aria-pressed="false">Overclock<small class="ba-text-hud">2.0×</small></button>
+</div>
+<div class="actions ba-text-hud">
+<button id="ba-start-btn" class="ticket ba-text-hud" disabled><svg viewBox="0 0 24 24"><path d="M5 3 21 12 5 21Z"/></svg>Start dispatch<small class="ba-text-hud">SPACE</small></button>
+<button id="guide" class="ba-text-hud"><svg viewBox="0 0 24 24"><path d="M2 5q5-2 10 1 5-3 10-1v15q-5-2-10 1-5-3-10-1zM12 6v15"/></svg>How to play</button>
+</div>
+</section>
+<footer id="credits" class="ba-text-hud"><span class="ba-text-hud"><svg viewBox="0 0 24 24"><path d="M8 17V5l13-3v12M8 9l13-3"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></svg><strong class="ba-text-hud">Mining by Moonlight</strong> / Kevin MacLeod</span><span class="ba-text-hud">161.5 BPM &nbsp; · &nbsp; D MAJOR &nbsp; · &nbsp; 01:16</span></footer>
+<div id="board" hidden role="group" aria-label="Railway switches and shared winch">
+<button aria-label="Left switch, hold to tow" aria-keyshortcuts="A ArrowLeft" data-lever="0"></button>
+<button aria-label="Lower switch, hold to tow" aria-keyshortcuts="Space ArrowDown" data-lever="1"></button>
+<button aria-label="Right switch, hold to tow" aria-keyshortcuts="D ArrowRight" data-lever="2"></button>
+<button aria-label="Sweep sidings when the drum is full" aria-keyshortcuts="E" data-lever="3"></button>
+</div>
+<div class="ba-text-hud" id="shade" hidden>
+<section id="panel" class="ba-text-hud" role="dialog" aria-modal="true" aria-labelledby="heading">
+<div id="stamp" class="ba-text-hud"></div><h2 id="heading" class="ba-text-hud"></h2>
+<div id="details" class="ba-text-hud"></div>
+<div class="actions ba-text-hud"><button class="ticket ba-text-hud" id="primary"></button><button class="ba-text-hud" id="secondary"></button></div>
+</section>
+</div>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>

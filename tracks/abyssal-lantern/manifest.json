@@ -1,0 +1,30 @@
+{
+  "id": "abyssal-lantern",
+  "version": "2.0.0",
+  "mode": "native-v2",
+  "entry": "game/index.html",
+  "stylePack": "botanical-stained-glass",
+  "title": "Ripples · The Lantern Koi",
+  "titleZh": "涟漪·灯鲤引潮",
+  "artist": "Kevin MacLeod / Custom ([Eastern]_Ripples.mp3)",
+  "license": "CC BY 4.0 / Local Audio",
+  "genre": "Free-swimming rhythm action · Underwater reef conducting",
+  "genreZh": "自由游弋节奏动作 · 深海灯礁指挥",
+  "mechanic": "Swim an amber-glass koi with hinged brass fins across a submerged cathedral rose window. A strand of light records the last two beats of your swim. Ruby jellyfish reach for the oldest glint, tracing your turns two beats late. Draw a wide S to leave them behind or double back around a lotus to gather their stinging tips. Cross an emerald arch for a leftward kick or a sapphire arch for a rightward kick, relative to your heading. The curled petal shows where the current will carry you. On the beat before a gold lotus is due, send a Lantern Sonar Ripple from the koi. It opens nearby buds and flings tendrils away. Four precise crossings light four lantern scales. Now the same tendrils you would usually repel are treasure. Slip inside the bend of your own wake and ignite Cathedral Reef Bloom to turn every nearby tendril into an ×8 amber pearl.",
+  "mechanicZh": "沉入海底教堂的玫瑰花窗，摆动黄铜鳍，驾着琥珀灯鲤穿过海带林。身后两拍的游迹会留下一缕金光，红宝石水母的触须追着最早的光点，慢两拍复现你的转弯。游出大弧线就能甩开它们，也可以绕莲折返，把刺尖聚到一处。穿过翡翠莲拱，水流会顺着鱼头朝向推你左转，蓝宝石莲拱则推你右转。卷起的花瓣预示水流的去向。金莲盛开前一拍，踩拍发出「灯笼声呐」，震开附近的花苞，也把触须推远。四次精准穿心，点亮四枚灯鳞。此时收住声呐，切回尾波内弯，发动「穹顶灯礁盛放」，把身边每条触须都化作八倍计分的琥珀珍珠。",
+  "tagline": "Draw the jellies into your wake. Turn the whole reef to gold.",
+  "taglineZh": "引水母入尾波，让整座珊瑚礁绽出金光。",
+  "audio": "audio.mp3",
+  "bpm": 117,
+  "duration": 76,
+  "key": "E minor",
+  "palette": {
+    "naveDark": "#091514",
+    "emeraldGlass": "#17594A",
+    "sapphireGlass": "#1D3E6E",
+    "rubyThreat": "#E03A4E",
+    "amberLight": "#F5B841",
+    "brassLead": "#CFA861",
+    "ivory": "#F8F2E4"
+  }
+}

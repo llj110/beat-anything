@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0e1016">
+<title>Scissor Rise · Cyborg Ninja</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%230e1016' d='M0 0H40V40H0Z'/%3E%3Cpath fill='%2322e4d6' d='M20 1 36 19 20 39 4 21ZM20 11 13 21 20 28 27 19Z' fill-rule='evenodd'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#f4f1ea;--aqua:#22e4d6;--red:#ff2e63;--muted:#a1a7b8;--rule:#363a46;--bg:#0e1016;--edge:4.4vw;--unit:min(1vw,1.75vh)}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font:700 12px 'Space Grotesk',Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;user-select:none;-webkit-user-select:none;touch-action:none}
+body.ba-notext .ba-text-hud { opacity: 0 !important; pointer-events: none !important; }
+[hidden]{display:none!important}
+button,a{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;cursor:pointer;background:none;border:none;padding:0;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:hover,a:hover{color:var(--aqua)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:5px}
+button:disabled{cursor:wait;opacity:.55}
+svg{display:block;fill:currentColor}
+.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+#field,#paper,#cover,#print{position:fixed;inset:0;width:100%;height:100%}
+#paper{pointer-events:none;opacity:.065;z-index:9;mix-blend-mode:screen}
+#cover{pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 64% 46%,#1c1e28,transparent 61%),var(--bg)}
+#print{background:url(ascent.svg) no-repeat right 43%/min(64vw,110vh) auto;animation:appear .6s ease-out}
+@keyframes appear{from{transform:translate(1%,1%);opacity:.3}}
+header,footer,#tools,.group,.action,.track,.level-head,#guide,.hint{display:flex;align-items:center}
+header,footer{position:fixed;left:var(--edge);right:var(--edge);justify-content:space-between;z-index:5}
+header{top:max(17px,3.45vh);font-size:11px;letter-spacing:.13em}
+.group{gap:10px;min-height:34px}
+#tools{gap:25px}
+#tools button{min-width:28px;min-height:32px}
+#auto i{width:31px;height:16px;position:relative;border:1px solid #707786;border-radius:16px}
+#auto i:after{content:"";position:absolute;left:3px;top:2px;width:10px;height:10px;background:#a6aab5;border-radius:50%;transition:.15s}
+#auto[aria-pressed=true] i{border-color:var(--aqua)}
+#auto[aria-pressed=true] i:after{transform:translateX(13px);background:var(--aqua)}
+#guide{border:1.5px solid #777d8e;border-radius:50%;min-width:21px!important;width:21px;min-height:21px!important;height:21px;justify-content:center;letter-spacing:0;font-size:13px}
+#guide:hover{border-color:currentColor}
+#menu{position:absolute;left:7.35vw;top:49%;width:calc(var(--unit)*34);transform:translateY(-50%);pointer-events:auto}
+.eyebrow{display:flex;align-items:center;gap:13px;color:var(--aqua);letter-spacing:.31em;font-size:clamp(12px,1.12vw,19px);font-weight:800}
+.mark{width:2.45em}
+h1{margin:calc(var(--unit)*1.22) 0 calc(var(--unit)*1.5) -1.4%;width:109%;position:relative}
+h1 svg{width:100%}
+.seal{position:absolute;left:68%;bottom:5%;writing-mode:vertical-rl;transform:rotate(7deg);font:bold calc(var(--unit)*1.8)/1.04 'Hiragino Mincho ProN','Songti SC',serif;letter-spacing:.05em;color:var(--red);border:.095em solid;padding:.17em .08em .09em}
+.track{gap:1.25em;font-size:clamp(10px,.87vw,14px);color:#c0c4cc;letter-spacing:.15em}
+.track svg{width:40px;height:18px;color:var(--aqua)}
+.track i{width:3px;height:3px;background:#767d90;transform:rotate(45deg)}
+.level-head{margin:calc(var(--unit)*3.05) 0 calc(var(--unit)*.82);justify-content:space-between;letter-spacing:.18em;color:var(--muted);font-size:clamp(9px,.76vw,14px)}
+#best{letter-spacing:.1em}
+#levels{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#levels button{height:calc(var(--unit)*4.65);min-height:45px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:1px solid var(--rule);background:#181b24a6;font-size:clamp(10px,.88vw,16px);letter-spacing:.075em}
+#levels small{font-size:.93em;color:var(--muted);font-weight:500}
+#levels button[aria-pressed=true]{color:var(--aqua);background:#22e4d611;border-color:var(--aqua);box-shadow:inset 0 -2px}
+#levels button[aria-pressed=true] small{color:var(--aqua)}
+.action{width:100%;background:var(--aqua);color:#0b1117;justify-content:center;position:relative;min-height:46px;height:calc(var(--unit)*4.85);font-size:clamp(14px,1.15vw,20px);font-weight:900;letter-spacing:.16em;gap:13px;clip-path:polygon(0 0,100% 0,100% 76%,96.8% 100%,0 100%);margin-top:calc(var(--unit)*1.22);transition:.18s}
+.action:hover{background:var(--ink);color:var(--bg);transform:translateY(-2px)}
+.action:focus-visible{background:var(--ink)}
+.action svg{width:14px}
+.action kbd{position:absolute;right:6%;border-color:#0e10165c;color:inherit;font-size:10px}
+footer{bottom:3.4vh;border-top:1px solid #ffffff21;padding-top:2.6vh}
+#bindings{display:flex;gap:clamp(18px,3.3vw,64px)}
+.hint{gap:6px;color:#bdc1cb;font-size:clamp(10px,.81vw,14px);letter-spacing:.09em}
+kbd{font:700 11px/1.8 'Inter',system-ui,sans-serif;letter-spacing:.06em;display:inline-block;text-align:center;padding:0 6px;min-width:23px;border:1px solid #505665;border-radius:3px;color:var(--ink)}
+.hint span{margin-left:5px}
+#credit{font-size:10px;letter-spacing:.15em;color:var(--muted)}
+#credit svg{width:14px}
+#scoreboard{position:absolute;top:14%;left:var(--edge);pointer-events:none;display:grid;gap:6px;font-variant-numeric:tabular-nums}
+#score{font-weight:850;font-size:clamp(21px,3.2vw,60px);letter-spacing:-.05em}
+#chain{color:var(--aqua);font-size:clamp(11px,1.1vw,17px)}
+#phase{font-size:10px;color:var(--muted);letter-spacing:.2em}
+#cue{position:fixed;bottom:13%;left:50%;transform:translateX(-50%);text-align:center;letter-spacing:.17em;white-space:nowrap;text-shadow:0 2px 6px black;pointer-events:none}
+#pads{position:fixed;bottom:max(3vh,env(safe-area-inset-bottom));display:flex;gap:min(1.5vw,16px);left:50%;transform:translateX(-50%)}
+#pads button{width:clamp(50px,14vw,68px);aspect-ratio:1.12;background:#0e1016bd;border:1px solid #4e5361;display:grid;place-content:center;justify-items:center;gap:3px}
+#pads svg{width:22px;height:22px}
+#pads span{font-size:9px}
+#pads button.next{color:var(--ink);border-color:var(--ink);box-shadow:inset 0 -2px var(--aqua);background:#15272def}
+#pads button.next svg{color:var(--aqua)}
+#pads button:active{color:var(--aqua);border-color:currentColor}
+#pads #power{position:relative;color:#a1a7b8;transition:background-color .12s,color .12s}
+#power i{position:absolute;left:17%;bottom:4px;height:3px;width:68%;transform:skewX(-24deg);background:#515969;mask:repeating-linear-gradient(90deg,#000 0 27%,transparent 27% 33.333%)}
+#power i:after{content:"";display:block;height:100%;background:var(--aqua);transform-origin:left;transform:scaleX(var(--charge,0))}
+#pads #power.charged{background-color:var(--aqua);color:var(--bg);border-color:var(--aqua)}
+#power.charged i:after{background:var(--bg)}
+#pads #power.spent{background-color:var(--ink);color:var(--bg);border-color:var(--ink)}
+#power.spent i{background:#a6abb3;mask:repeating-linear-gradient(90deg,#000 0 20%,transparent 20% 25%)}
+#power.spent i:after{background:#087b78}
+#power.spent svg{fill:currentColor}
+#shade{position:fixed;inset:0;background:#07090fe6;display:grid;place-items:center;z-index:6;backdrop-filter:blur(9px)}
+#panel{width:min(455px,88vw);max-height:94dvh;overflow:auto;touch-action:pan-y;padding:16px 5px}
+#panel h2{font-size:clamp(32px,5.3vh,56px);letter-spacing:-.05em;margin:.24em 0 .55em;line-height:.98;font-weight:900}
+#panel .eyebrow{font-size:11px}
+.row{border-top:1px solid var(--rule);display:flex;justify-content:space-between;padding:1.5vh 0;align-items:center;font-size:12px;gap:12px;color:#bfc4d1}
+.row b{color:var(--ink);font-size:15px}
+#rank{color:var(--aqua);font-size:36px;float:right}
+#detail p{text-transform:none;font-size:14px;letter-spacing:0;font-weight:450;color:#c3c8d1;line-height:1.45;margin:7px 0 16px}
+#detail strong{letter-spacing:.08em;color:var(--aqua)}
+#home{display:block;margin:20px auto 0;font-size:11px}
+@media(max-aspect-ratio:1.45/1){
+ :root{--unit:1.1vw}
+ #menu{left:5.5vw;width:40vw}#print{background-size:65vw auto}
+ #credit{font-size:9px}#bindings{gap:1.6vw}
+}
+@media(max-aspect-ratio:1/1){
+ :root{--unit:min(2.1vw,1.15vh)}
+ #print{background-size:auto 56vh;background-position:calc(50% + 4vh) 0}
+ #cover{background:radial-gradient(ellipse at 50% 20%,#242631,transparent 59%),var(--bg)}
+ #menu{top:auto;bottom:5vh;left:50%;width:min(86vw,51vh);transform:translateX(-50%);isolation:isolate}
+ #menu:before{content:"";position:absolute;inset:-5vh -15vw -5vh;z-index:-1;background:linear-gradient(transparent,var(--bg) 28%)}
+ h1{width:min(78vw,40vh);margin:1.3vh 0 1.7vh -1%}
+ .seal{font-size:2vh}
+ .level-head{margin-top:2.4vh;margin-bottom:1vh}
+ header{top:max(12px,env(safe-area-inset-top));font-size:10px}#tools{gap:14px}
+ footer{display:none}
+ #scoreboard{top:9%;gap:1px}
+ #cue{bottom:16%}
+ .action{margin-top:1.6vh;height:6vh}#levels button{height:6vh}
+}
+@media(max-height:550px) and (orientation:landscape){
+ header{top:6px}footer{display:none}#menu{top:54%;width:62vh}h1{width:98%;margin:.9vh 0}#levels button{min-height:34px;gap:0;font-size:9px}
+ .action{min-height:32px;font-size:11px}.eyebrow{font-size:10px}.level-head{margin:2vh 0 1vh;font-size:8px}.track{font-size:8px}
+ #pads button{width:43px}#pads span,.action kbd{display:none}#cue{bottom:18%}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="field" aria-label="Wall-runner arena"></canvas>
+<div id="cover">
+ <div id="print"></div>
+ <main id="menu" class="ba-text-hud">
+  <div class="eyebrow ba-text-hud"><svg viewBox="0 0 40 17" class="mark"><path d="M0 17 9 0H17L8 17ZM12 17 21 0H29L20 17ZM24 17 33 0H40L32 17Z"/></svg>Cyborg Ninja</div>
+  <h1 class="ba-text-hud" aria-label="Scissor Rise">
+   <svg viewBox="0 0 524 212" aria-hidden="true" fill-rule="evenodd">
+    <defs>
+     <path id="s" d="M70 31H44V23H27V36L70 50V86L56 100H0V69H26V77H44V64L0 49V14L14 0H70Z"/>
+     <path id="r" d="M0 100V0H57L71 14V53L58 64 76 100H45L30 68H27V100ZM27 22V46H44V22Z"/>
+    </defs>
+    <g transform="translate(33 1) skewX(-9)">
+     <use href="#s"/>
+     <path d="M146 0V33H119V23H103V77H119V66H146V100H90L76 86V14L90 0ZM152 0H179V100H152Z"/>
+     <use href="#s" x="185"/><use href="#s" x="261"/>
+     <path d="M337 14 351 0H396L410 14V86L396 100H351L337 86ZM364 23V77H383V23Z"/>
+     <use href="#r" x="416"/>
+     <g transform="translate(0 110)">
+      <use href="#r"/><path d="M79 0H106V100H79Z"/><use href="#s" x="112"/>
+      <path d="M188 0H255V23H215V39H249V60H215V77H255V100H188Z"/>
+     </g>
+    </g>
+   </svg>
+   <span class="seal ba-text-hud" lang="ja">交刃</span>
+  </h1>
+  <div class="track ba-text-hud"><svg viewBox="0 0 42 20"><path stroke="currentColor" stroke-width="2" d="M1 8V12M5 5V15M9 7V13M13 1V19M17 4V16M21 8V12M25 2V18M29 6V14M33 4V16M37 7V13M41 9V11"/></svg><span id="tempo" class="ba-text-hud"></span><i></i><span class="ba-text-hud" id="length"></span><i></i><span id="key" class="ba-text-hud"></span></div>
+  <div class="level-head ba-text-hud">Difficulty<span id="best" class="ba-text-hud"></span></div>
+  <div id="levels" role="group" aria-label="Difficulty">
+   <button class="ba-text-hud" data-level="standard" aria-pressed="true">Standard<small class="ba-text-hud">1.0×</small></button>
+   <button class="ba-text-hud" data-level="master">Master<small class="ba-text-hud">1.5×</small></button>
+   <button class="ba-text-hud" data-level="overclock">Overclock<small class="ba-text-hud">2.0×</small></button>
+  </div>
+  <button id="ba-start-btn" class="action ba-text-hud" disabled><svg viewBox="0 0 14 16"><path d="M0 0 14 8 0 16Z"/></svg><span id="startLabel" class="ba-text-hud">Loading</span><kbd class="ba-text-hud">Space</kbd></button>
+ </main>
+</div>
+<header>
+ <a class="group" href="/beathub/" aria-label="Back to BeatHub"><svg class="icon" viewBox="0 0 24 24"><path d="M10 5 3 12 10 19M3 12H21"/></svg><span class="ba-text-hud">BeatHub</span></a>
+ <div id="tools">
+  <button id="auto" class="group" aria-label="Auto-play" aria-pressed="false"><span class="ba-text-hud">Auto-play</span><i></i></button>
+  <button id="restart" hidden aria-label="Restart" title="Restart (R)"><svg class="icon" viewBox="0 0 24 24"><path d="M3 4V10H9M3 10A9 9 0 1 1 4 17"/></svg></button>
+  <button id="pause" hidden aria-label="Pause" title="Pause (P)"><svg viewBox="0 0 24 24" width="21"><path d="M5 3H10V21H5ZM14 3H19V21H14Z"/></svg></button>
+  <button id="guide" class="ba-text-hud" aria-label="How to play" title="How to play">?</button>
+ </div>
+</header>
+<div id="scoreboard" class="ba-text-hud" hidden><span id="phase" class="ba-text-hud"></span><strong id="score" class="ba-text-hud"></strong><span id="chain" class="ba-text-hud"></span></div>
+<div id="cue" class="ba-text-hud"></div>
+<div id="pads" hidden>
+ <button data-key="left" aria-label="Slash left"><svg class="icon" viewBox="0 0 24 24"><path d="M10 4 2 12 10 20M3 12H22"/></svg><span class="ba-text-hud">Cut</span></button>
+ <button data-key="slam" aria-label="Slam"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6 12 14 20 6M4 13 12 21 20 13"/></svg><span class="ba-text-hud">Slam</span></button>
+ <button data-key="guard" aria-label="Deflect"><svg class="icon" viewBox="0 0 24 24"><path d="M12 2 3 6 5 16 12 22 19 16 21 6ZM8 12 12 8 16 12"/></svg><span class="ba-text-hud">Guard</span></button>
+ <button id="power" data-key="power" aria-label="Chrono-cut" aria-keyshortcuts="E Shift"><svg class="icon" viewBox="0 0 24 24"><path d="M16 1 3 14H11L8 23 21 10H13Z"/></svg><span id="powerLabel" class="ba-text-hud">Chrono</span><i aria-hidden="true"></i></button>
+ <button data-key="right" aria-label="Slash right"><svg class="icon" viewBox="0 0 24 24"><path d="M14 4 22 12 14 20M21 12H2"/></svg><span class="ba-text-hud">Cut</span></button>
+</div>
+<footer>
+ <div id="bindings" class="ba-text-hud">
+  <div class="hint ba-text-hud"><kbd class="ba-text-hud">A</kbd><kbd class="ba-text-hud">D</kbd><span class="ba-text-hud">Blink-slash</span></div>
+  <div class="hint ba-text-hud"><kbd class="ba-text-hud">W</kbd><span class="ba-text-hud">Deflect</span></div>
+  <div class="hint ba-text-hud"><kbd class="ba-text-hud">S</kbd><span class="ba-text-hud">Slam</span></div>
+  <div class="hint ba-text-hud"><kbd class="ba-text-hud">E</kbd><span class="ba-text-hud">Chrono-cut</span></div>
+ </div>
+ <div id="credit" class="group ba-text-hud"><svg class="icon" viewBox="0 0 24 24"><path d="M8 18V5L21 2V15M8 9 21 6"/><circle cx="5" cy="18" r="3"/><circle cx="18" cy="15" r="3"/></svg>Kevin MacLeod</div>
+</footer>
+<div id="shade" hidden>
+ <section id="panel" role="dialog" aria-modal="true" aria-labelledby="headline" class="ba-text-hud">
+  <div id="kicker" class="eyebrow ba-text-hud"></div><h2 id="headline" class="ba-text-hud"></h2>
+  <div id="detail" class="ba-text-hud"></div>
+  <button id="primary" class="action ba-text-hud"></button><button id="home" class="ba-text-hud">Title screen</button>
+ </section>
+</div>
+<canvas id="paper"></canvas>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

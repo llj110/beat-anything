@@ -1,0 +1,30 @@
+{
+  "id": "cathedral-bell",
+  "version": "2.0.0",
+  "mode": "native-v2",
+  "entry": "game/index.html",
+  "stylePack": "botanical-stained-glass",
+  "title": "Crusade · The Bell in the Rose",
+  "titleZh": "远征·玫瑰窗里的钟",
+  "artist": "Kevin MacLeod / Custom ([Epic]_Crusade.mp3)",
+  "license": "CC BY 4.0 / Local Audio",
+  "genre": "Pendulum rhythm defense",
+  "genreZh": "钟摆节奏防守",
+  "mechanic": "A pierced brass censer hangs from the heart of a rose window. Its chain sweeps one continuous crescent above the marble floor, catching at three brass leaves. Ruby splinters tumble inward along the window's curling lead vines. Strike as a splinter crosses a leaf. Tap to let the censer rebound freely, or keep the key down to lodge its hot prism in the leaf. On the very next beat, swing to a different leaf while still holding the first. The chain pulls taut and a shaft of light strikes back at the old leaf as the brass hits the new one. This Prism Parry lets one pendulum defend both ends of the arch. A grounded prism burns out after that beat, so read the next fork before committing.",
+  "mechanicZh": "镂空黄铜香炉悬在玫瑰窗心，沿大理石地面上方的一道弧线摆过左、中、右三枚铜叶。猩红碎晶顺着弯曲的铅条滑落，越过铜叶时挥炉将它击碎。轻点让香炉自由回摆，按住则把炉中炽热的棱镜嵌在铜叶上。紧接着的下一拍，保持原键按下，同时挥向另一枚铜叶。锁链绷紧，香炉击中新目标，一束折光同时反击原处。这一招「棱镜回击」能让一只钟摆守住两端。棱镜只亮一拍，出手前先看清下一处分岔。",
+  "tagline": "Swing the brass. Leave the light behind. Strike two places at once.",
+  "taglineZh": "荡起铜炉，留下一束光，一击震碎两处诅咒。",
+  "audio": "audio.mp3",
+  "bpm": 89,
+  "duration": 76,
+  "key": "A minor",
+  "palette": {
+    "naveDark": "#091514",
+    "emeraldGlass": "#17594A",
+    "sapphireGlass": "#1D3E6E",
+    "rubyThreat": "#E03A4E",
+    "amberLight": "#F5B841",
+    "brassLead": "#CFA861",
+    "ivory": "#F8F2E4"
+  }
+}

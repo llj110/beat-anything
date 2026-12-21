@@ -1,0 +1,30 @@
+{
+  "id": "pulse-geometry",
+  "version": "2.0.0",
+  "mode": "native-v2",
+  "entry": "game/index.html",
+  "stylePack": "bauhaus-kinetic",
+  "title": "Double Cut",
+  "titleZh": "一刀两拍",
+  "artist": "Kevin MacLeod / Custom ([EDM]_Voxel_Revolution.mp3)",
+  "license": "CC BY 4.0 / Local Audio",
+  "genre": "Free-movement rhythm bullet hell",
+  "genreZh": "自由移动节奏弹幕生存",
+  "mechanic": "Graze a live coral edge with a beat dash to leave a cyan cut along your path. On the next beat, the cut punches a gap through anything crossing it. Double back through the gap or aim the cut ahead and keep moving.",
+  "mechanicZh": "踩拍冲刺，擦过已亮起的珊瑚红弹幕，身后就会留下一道青色切痕。下一拍，经过切痕的弹幕都会裂开一道缺口。你可以折返穿过缺口，也可以提前瞄准去路，顺势突围。",
+  "tagline": "Slice through one wave. Leave a gap in the next.",
+  "taglineZh": "这拍切开弹幕，下拍留条生路。",
+  "audio": "audio.mp3",
+  "bpm": 123,
+  "duration": 76,
+  "key": "F# minor",
+  "palette": {
+    "canvas": "#0E1016",
+    "surface": "#181B24",
+    "ink": "#F4F1EA",
+    "player": "#22E4D6",
+    "hazard": "#FF2E63",
+    "accent": "#F7C948",
+    "muted": "#5C6478"
+  }
+}

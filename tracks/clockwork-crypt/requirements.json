@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "2.0.0",
+  "createdAt": "2026-12-21T11:58:46.206Z",
+  "userWords": "Clockwork Crypt: The Thirteenth Toll — Break twelve teeth. Strike the heart before the last note.",
+  "revisions": [
+    {
+      "rev": 1,
+      "at": "2026-12-21T11:58:46.206Z",
+      "note": "Initial release"
+    },
+    {
+      "rev": 2,
+      "at": "2026-12-21T12:27:45.278Z",
+      "note": "Gameplay depth & difficulty progression",
+      "buildId": "87e25fa5f6",
+      "verified": false
+    },
+    {
+      "rev": 3,
+      "at": "2026-12-21T12:42:24.747Z",
+      "note": "Visual & timing clarity polish",
+      "buildId": "50812bbe28",
+      "verified": false
+    }
+  ]
+}

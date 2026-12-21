@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0e1016">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2322e4d6' d='M16 0 32 16 16 32 0 16Z'/%3E%3C/svg%3E">
+<title>Double Cut · BeatHub</title>
+<style>
+:root{--bg:#0e1016;--ink:#f4f1ea;--aqua:#22e4d6;--red:#ff2e63;--edge:clamp(20px,3.5vw,78px);--inset:8vw;--unit:min(1vw,1.84vh)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:650 12px 'Space Grotesk',Inter,system-ui,sans-serif;overflow:hidden;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+body.ba-notext .ba-text-hud { opacity: 0 !important; pointer-events: none !important; }
+[hidden]{display:none!important}
+canvas,#paper{position:fixed;inset:0;width:100%;height:100%}
+#paper{opacity:.058;pointer-events:none;z-index:4}
+body[data-state=playing] #paper{opacity:.039}
+button,a{font:inherit;color:inherit;padding:0;border:0;cursor:pointer;background:none;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:42px;text-transform:uppercase;letter-spacing:.12em}
+button:hover,a:hover,button[aria-pressed=true]{color:var(--aqua)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:5px}
+svg{display:block;fill:currentColor}
+.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+nav{position:fixed;z-index:3;left:var(--edge);right:var(--edge);top:max(env(safe-area-inset-top),3.4vh);display:flex;align-items:center;gap:14px;pointer-events:none;color:#d1d2d7;font-size:clamp(10px,.84vw,14px)}
+nav>*{pointer-events:auto}
+nav a{margin-right:auto}
+nav button:not(#auto){width:40px}
+#auto i{width:32px;height:16px;border-radius:10px;border:1.5px solid currentColor;display:flex;padding:2px;align-items:center}
+#auto i:before{content:"";background:currentColor;width:9px;height:9px;border-radius:50%;transition:transform .18s}
+#auto[aria-pressed=true] i:before{transform:translateX(15px)}
+body[data-state=ready] .in-run,body[data-state=loading] .in-run{display:none}
+body[data-state=playing] nav{color:#c0c3ce;top:max(8px,env(safe-area-inset-top));left:2vw;right:2vw}
+body[data-state=playing] nav span{display:none}
+body[data-state=playing] #auto{min-width:42px}
+main{position:absolute;top:49%;transform:translateY(-50%);left:var(--inset);width:calc(40 * var(--unit));z-index:1}
+.eyebrow{display:flex;align-items:center;gap:14px;text-transform:uppercase;letter-spacing:.22em;font-weight:750;font-size:clamp(10px,calc(1 * var(--unit)),17px);margin-bottom:calc(2.1 * var(--unit))}
+.eyebrow svg{width:3.65em;color:var(--red)}
+h1,h2,p{margin:0}
+h1 svg{width:100%}
+h2{font-size:calc(7 * var(--unit));line-height:.94;letter-spacing:-.07em;text-transform:uppercase;font-weight:900}
+p{font-weight:450;line-height:1.5;color:#c1c3cb;font-size:clamp(14px,calc(1.42 * var(--unit)),25px);margin:calc(1.9 * var(--unit)) 0 calc(2.75 * var(--unit))}
+#ba-start-btn{background:var(--aqua);color:var(--bg);padding:0 1.65em;min-height:clamp(48px,calc(4.65 * var(--unit)),86px);font-size:clamp(12px,calc(1.1 * var(--unit)),19px);font-weight:850;letter-spacing:.105em;gap:1em;transition:transform .16s,background .16s}
+#ba-start-btn:hover{background:var(--ink);transform:translateY(-3px)}
+#ba-start-btn:active{transform:scale(.975)}
+#ba-start-btn svg{width:1em}
+kbd{font:700 .88em 'Space Grotesk',Inter,system-ui,sans-serif;letter-spacing:.1em;border:1px solid #575c69;padding:.36em .57em;display:inline-block;color:var(--ink);border-radius:3px}
+#ba-start-btn kbd{font-size:.72em;border-color:#0e10165c;color:inherit;margin-left:1.4em}
+footer{position:fixed;left:var(--inset);right:var(--inset);bottom:max(6.3vh,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;text-transform:uppercase;font-size:clamp(10px,.87vw,15px);color:#adb1bf;letter-spacing:.13em}
+.keys,.credit,.pair{display:flex;align-items:center;gap:12px}
+.keys{gap:2.3em}
+.credit{gap:1.25em}
+.credit svg{color:var(--aqua);width:2.4em}
+.credit b{color:var(--ink);font-weight:700}
+.credit i{width:1px;height:1.15em;background:#535664;transform:skew(-18deg)}
+#touch{display:none}
+@media(pointer:coarse){#touch{display:flex}#desktop,#ba-start-btn kbd{display:none}}
+@media(max-aspect-ratio: 1/1){
+ :root{--unit:min(1.82vw,.96vh);--inset:7vw}
+ main{width:calc(42 * var(--unit));top:55%;transform:none}
+ .eyebrow{margin-bottom:1.7vh}
+ p{margin:1.8vh 0 2.4vh;font-size:clamp(12px,3.35vw,17px)}
+ nav{top:max(1.6vh,env(safe-area-inset-top));gap:6px}
+ footer{bottom:max(3vh,env(safe-area-inset-bottom));font-size:10px}
+ .credit{display:none}
+ .keys{gap:1.4em}
+ h1 svg{width:min(100%,35vh)}
+ #ba-start-btn{min-height:clamp(39px,6vh,60px)}
+}
+@media(max-height:560px) and (orientation:landscape){
+ nav{top:1vh}footer{bottom:3vh;font-size:9px}.credit span,.credit i{display:none}
+ #ba-start-btn{min-height:36px;font-size:10px}p{font-size:12px;margin:2vh 0 3vh}
+}
+@media(max-height:480px) and (max-aspect-ratio:1/1){footer,.eyebrow{display:none}main{top:47%;width:85vw}}
+@media(prefers-reduced-motion:reduce){
+ #auto i:before,#ba-start-btn{transition:none}
+ #ba-start-btn:hover,#ba-start-btn:active{transform:none}
+}
+/* Edition marks and the record sit on the poster's original left grid. */
+#levels,.action,#results,#readout{display:flex;align-items:center}
+#levels{gap:clamp(12px,1.6vw,34px);margin-bottom:calc(1.55 * var(--unit))}
+#levels button{font-size:clamp(10px,.855vw,15px);font-weight:760;letter-spacing:.08em;gap:.48em;color:#b8bdca;border-bottom:2px solid #383e4c;min-height:34px;white-space:nowrap}
+#levels small{font-size:1em;letter-spacing:.02em;font-weight:500}
+#levels button:is(:hover,[aria-pressed=true]){color:var(--aqua);border-color:currentColor}
+p{margin-bottom:calc(1.2 * var(--unit))}
+.action{gap:calc(2 * var(--unit))}
+#best,#results{font-size:clamp(10px,.84vw,15px);color:#b8bdca;text-transform:uppercase;letter-spacing:.09em}
+#best b,#results b{display:block;color:var(--ink);font-size:1.6em;letter-spacing:.015em;font-variant-numeric:tabular-nums;margin-top:.25em}
+#best b{color:var(--aqua)}
+#results{gap:1.6em;margin:1.3em 0 1.1em}
+#results div:first-child b{color:var(--aqua)}
+#readout{position:absolute;left:50%;transform:translateX(-50%);gap:1.1em;letter-spacing:.14em;font-variant-numeric:tabular-nums}
+#mult{color:var(--aqua)}
+#shock{display:none;color:#f7c948}
+body:not([data-state=playing]) #readout{display:none}
+@media(pointer:coarse){body[data-state=playing] #shock{display:flex}#shock:disabled{color:#686f81}}
+@media(max-width:1050px){.credit span,.credit i{display:none}.keys{gap:1.1em}.pair{gap:6px}#levels{gap:10px}#levels button{font-size:clamp(8px,1.04vw,11px)}}
+@media(max-aspect-ratio:1/1){
+ main{top:50%;width:86vw}
+ #levels{gap:4vw;margin-bottom:1.6vh}
+ #levels button{font-size:clamp(9px,2.48vw,13px);min-height:4.4vh}
+ #desktop{font-size:8px;letter-spacing:.05em;flex-wrap:wrap}
+ .action{gap:5vw}#results{gap:3vw;font-size:9px}
+ #best{font-size:9px}#ba-start-btn{font-size:11px}
+ #readout{left:16%;transform:none}
+ p{margin:1.3vh 0}
+ h1 svg{width:min(100%,30vh)}
+}
+@media(max-height:610px) and (orientation:landscape), (max-height:710px) and (max-aspect-ratio:1/1){
+ #levels{margin-bottom:1.3vh}#levels button{min-height:26px}
+ #results{font-size:8px;gap:1.2em;margin:1em 0}
+ #best{font-size:8px}#ba-start-btn{min-height:34px;font-size:10px}
+ .eyebrow{margin-bottom:1.5vh}p{margin:1vh 0;font-size:12px}
+ #ba-start-btn kbd,.credit{display:none}
+}
+@media(max-height:430px) and (orientation:landscape){
+ h1 svg{width:75%}main{width:46vw}#levels button{font-size:8px}
+ .eyebrow{display:none}#results{margin:.6em 0}
+}
+@media(max-height:610px) and (max-aspect-ratio:1/1){
+ main{top:48%}footer,.eyebrow{display:none}h1 svg{width:26vh}
+}
+</style>
+</head>
+<body data-state="loading">
+<canvas id="field" aria-label="Double Cut" aria-describedby="description"></canvas>
+<div id="paper"></div>
+<nav aria-label="Game controls">
+  <a href="/beathub/" aria-label="Back to BeatHub"><svg class="icon" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg><span class="ba-text-hud">BeatHub</span></a>
+  <div id="readout" class="ba-text-hud"><b id="points">0</b><b id="mult">×1</b></div>
+  <button id="shock" aria-label="Overdrive" disabled><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke-dasharray="17 4"/><path d="M13 4 7 13h4v7l6-10h-4Z"/></svg></button>
+  <button id="auto" aria-label="Auto-play" aria-pressed="false"><span class="ba-text-hud">Auto-play</span><i></i></button>
+  <button id="restart" class="in-run" aria-label="Restart (R)"><svg class="icon" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8.2 8.2 0 1 1 2 7"/></svg></button>
+  <button id="pause" class="in-run" aria-label="Pause (P)"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 2h4v14H3zm8 0h4v14h-4z"/></svg></button>
+</nav>
+<main id="panel" class="ba-text-hud">
+  <div class="eyebrow ba-text-hud"><svg viewBox="0 0 52 14"><circle cx="7" cy="7" r="7"/><path d="M19 14 27 0 35 14ZM39 0h13v14H39z"/></svg><span id="caption" class="ba-text-hud">Rhythm survival</span></div>
+  <h1 class="ba-text-hud" aria-label="Double Cut">
+    <!-- Custom geometric lettering keeps the counters and the two cuts aligned at any size. -->
+    <svg viewBox="0 0 548 214" fill-rule="evenodd" aria-hidden="true">
+      <path d="M0 2H36C102 2 102 100 36 100H0ZM26 25V77H35C69 77 69 25 35 25Z"/>
+      <path d="M142 0a51 51 0 1 0 0 102 51 51 0 1 0 0-102M142 25a25 26 0 1 0 0 52 25 26 0 1 0 0-52"/>
+      <path id="u" d="M200 2H227V59C227 84 258 84 258 59V2H285V60C285 116 200 116 200 60Z"/>
+      <path d="M296 2H344C378 2 384 36 364 48C390 57 384 100 347 100H296ZM322 23V40H340C353 40 353 23 340 23ZM322 60V79H343C357 79 357 60 343 60Z"/>
+      <path d="M388 2h27v74h43v24h-70ZM466 2h81v22h-55v15h49v22h-49v17h56v22h-82Z"/>
+      <path d="M98 144 74 154A25 26 0 1 0 74 172L98 182A51 51 0 1 1 98 144Z"/>
+      <use href="#u" x="-94" y="112"/>
+      <path d="M198 114H285V138H255V212H228V138H198Z"/>
+      <path fill="#ff2e63" d="M351 114H382L326 212H295ZM398 114H429L373 212H342Z"/>
+    </svg>
+  </h1>
+  <h2 class="ba-text-hud" hidden></h2>
+  <p id="description" class="ba-text-hud">Slice through one wave. Leave a gap in the next.</p>
+  <div id="results" hidden>
+    <div><span>Grade</span><b id="grade"></b></div>
+    <div><span>Peak multiplier</span><b id="peak"></b></div>
+    <div><span>Grazes</span><b id="grazes"></b></div>
+    <div><span>Cut-punches</span><b id="punches"></b></div>
+  </div>
+  <div id="levels" role="group" aria-label="Difficulty">
+    <button data-diff="standard" aria-pressed="true">Standard <small>1.0×</small></button>
+    <button data-diff="master" aria-pressed="false">Master <small>1.5×</small></button>
+    <button data-diff="overclock" aria-pressed="false">Overclock <small>2.0×</small></button>
+  </div>
+  <div class="action">
+  <button id="ba-start-btn" class="ba-text-hud" disabled>
+    <svg viewBox="0 0 14 16"><path d="M1 0v16L14 8Z"/></svg>
+    <span class="ba-text-hud">Start game</span><kbd class="ba-text-hud">Space</kbd>
+  </button>
+  <div id="best" aria-live="polite"><span>Personal best</span><b>—</b></div>
+  </div>
+</main>
+<footer class="ba-text-hud">
+  <div class="keys ba-text-hud" id="desktop">
+    <div class="pair ba-text-hud"><kbd class="ba-text-hud">WASD</kbd>Move</div>
+    <div class="pair ba-text-hud"><kbd class="ba-text-hud">Space</kbd>Dash on beat</div>
+    <div class="pair ba-text-hud"><kbd>E</kbd>Overdrive</div>
+    <div class="pair ba-text-hud"><kbd>P</kbd>Pause</div>
+  </div>
+  <div id="touch" class="keys ba-text-hud">Drag to move &nbsp; / &nbsp; Tap to dash</div>
+  <div class="credit ba-text-hud">
+    <svg viewBox="0 0 31 24" stroke="currentColor" stroke-width="2"><path d="M1 10v4M5 6v12M9 2v20M13 8v8M17 4v16M21 0v24M25 7v10M29 10v4"/></svg>
+    <b class="ba-text-hud">Voxel Revolution</b><i></i><span class="ba-text-hud">Kevin MacLeod</span>
+  </div>
+</footer>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

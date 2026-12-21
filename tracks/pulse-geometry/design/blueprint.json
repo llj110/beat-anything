@@ -1,0 +1,26 @@
+{
+  "title": "Double Cut",
+  "titleZh": "一刀两拍",
+  "tagline": "Slice through one wave. Leave a gap in the next.",
+  "taglineZh": "这拍切开弹幕，下拍留条生路。",
+  "stylePack": "bauhaus-kinetic",
+  "genre": "Free-movement rhythm bullet hell",
+  "genreZh": "自由移动节奏弹幕生存",
+  "mechanic": "Graze a live coral edge with a beat dash to leave a cyan cut along your path. On the next beat, the cut punches a gap through anything crossing it. Double back through the gap or aim the cut ahead and keep moving.",
+  "mechanicZh": "踩拍冲刺，擦过已亮起的珊瑚红弹幕，身后就会留下一道青色切痕。下一拍，经过切痕的弹幕都会裂开一道缺口。你可以折返穿过缺口，也可以提前瞄准去路，顺势突围。",
+  "coreLoop": "Survive all 76 seconds of Voxel Revolution with at least one of four cyan health petals intact. Fire on all 156 analysis.beats timestamps, using the recorded timing at 123.05 BPM. Read nearby onset bands as drum cues. Sub kicks send broken rings outward, mid snare accents sweep two perpendicular bars across the field, and high hats flick triangular fans from alternating corners. Use beat position as a fallback, alternating rings and sweeps. Trace each attack's exact footprint and direction in thin coral dashes one beat early, two for compound attacks. Give the first beat at 0.0697 s a one-beat silent lead-in. On impact, snap the dashes to flat, solid coral with sharp edges and no gradients. Steer through negative space or dash. A dash started within 90 ms of a beat that passes within one diamond width of a live edge stamps its path onto the floor. On the following beat, clip a two-diamond-wide opening along that segment for one beat, matching visible gaps and collision exactly. Render on high-DPI 2D Canvas with fine grain on matte charcoal and faint radial bloom behind the cyan diamond only. Keep the four petals tight around the diamond and a hairline progress rule at the bottom. Reserve uppercase Space Grotesk, Inter, system-ui, sans-serif for title and results. Keep play free of text, targets and lanes.",
+  "controls": "Steer with WASD or arrows, or move toward the pointer at the same capped speed. Tap Space or primary click to dash in the held direction, otherwise toward the pointer or along the last heading. Travel five diamond widths in 140 ms, invulnerable throughout. Recharge in two beats. The diamond's hollow center fills when ready.",
+  "controlsZh": "用 WASD 或方向键移动，也可移动鼠标让菱形跟随指针，两种方式限速相同。轻按空格或单击鼠标左键，优先沿按键方向冲刺；未按方向键时朝指针冲刺，若指针与角色重合则沿上次移动方向冲刺。140 毫秒内突进五个身位，全程无敌。两拍后菱形中心重新填满，即可再次冲刺。",
+  "foleyPlan": "Give each dash a short rush of air with sdk.fx.playWhoosh(0.11, 0.14). On the first qualifying graze per dash, strike sdk.fx.playDrum(110, 0.16), hold the contact pose for 40 ms and scatter tiny rotated cyan squares and coral triangles along the cut. Keep the song, input and hazard clock running through hitstop. On damage, snap off one petal with sdk.fx.playDamage(0.15) and give two beats of recovery. Leave ordinary volleys to the track's own percussion.",
+  "verseToDropShift": "Open with broad gaps in off-center rings. Sweep the starting position on beat four so the first sidestep is clear. At 15.790 s, interleave snare crosses and corner fans so players can lay a cut across the next dashed sweep. At 29.583 s, pull four charcoal quarter-discs and an offset square into the center. At 31.533 s they lock into a rotating Bauhaus Core. Its slotted rim releases a clockwise spiral of coral wedges on every beat, with drum accents shaping the gaps and cross-beams. At 47.276 s, reverse the emitter after a two-beat dashed preview. Let the old arm coast outward as a second, shorter arm enters through its gaps. At 63.019 s, separate the Core into quarters and return to sparse, widening rings. The last beat at 75.9989 s splits the final ring into confetti as the progress rule closes.",
+  "antiDominanceRule": "Once per bar, aim a sweep or shard fan at the player's position when its warning begins, then lock the aim. Alternate entry sides and rotate ring gaps to flush corners and break fixed orbits. Preserve a reachable walking exit through every overlap, even while dash recharges. Require a fresh press for each dash. Empty dashes spend the full cooldown, and a cut cannot trigger another cut. Only the diamond takes damage. The fourth lost petal ends the run.",
+  "palette": {
+    "canvas": "#0E1016",
+    "surface": "#181B24",
+    "ink": "#F4F1EA",
+    "player": "#22E4D6",
+    "hazard": "#FF2E63",
+    "accent": "#F7C948",
+    "muted": "#5C6478"
+  }
+}

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Cathedral Bell · Browser checks</title>
+<link rel="icon" href="data:,">
+<style>
+ body {background:#091514;color:#f8f2e4;font:15px Georgia;margin:12px}
+ iframe {border:0;display:block;background:#020504}
+ main {display:flex;gap:12px;align-items:start;margin-top:10px}
+ button {margin-right:12px} output {line-height:2}
+</style>
+<button disabled>Run browser checks</button><output>Loading…</output>
+<main>
+ <iframe title="Desktop" width="1024" height="640" src="index.html?auto=1"></iframe>
+ <iframe title="Phone" width="375" height="720" src="index.html"></iframe>
+</main>
+<script type="module">
+const [desktop,phone]=document.querySelectorAll('iframe');
+const button=document.querySelector('button'),status=document.querySelector('output');
+const win=desktop.contentWindow;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const check=(ok,label)=>{if(!ok)throw Error(label)};
+const log=message=>{status.textContent+=' · '+message};
+const errors=[];
+for(const frame of [desktop,phone]) {
+  frame.contentWindow.addEventListener('error',e=>errors.push(e.message));
+  frame.contentWindow.addEventListener('unhandledrejection',e=>errors.push(String(e.reason)));
+}
+for(let i=0;i<150 && (!win.__BA_GAME__ || !phone.contentWindow.__BA_GAME__);i++)await wait(100);
+const api=win.__BA_GAME__,state=api.getState;
+const doc=win.document, click=s=>doc.querySelector(s).click();
+const ready=()=>!doc.querySelector('#ba-start-btn').disabled;
+while(!ready()) await wait(50);
+button.disabled=false;status.textContent='Ready';
+button.onclick=async()=>{
+  button.disabled=true;
+  try {
+    status.textContent='Checking';
+    for(const id of ['master','overclock','standard']){
+      click('[data-diff='+id+']');
+      check(state().difficulty===id,'Difficulty '+id);
+    }
+    if(doc.querySelector('#audio').title==='Mute')click('#audio');
+    api.setAutoPlay(true);
+    await api.start();await wait(150);
+    check(state().state==='playing','Start');
+    api.pause();const t=state().songTime;await wait(160);
+    check(state().state==='paused' && state().songTime===t,'Pause');
+    await api.resume();await wait(120);
+    check(state().songTime>t,'Resume');
+    log('Transport');
+    const key=(code,down)=>win.dispatchEvent(new win.KeyboardEvent(down?'keydown':'keyup',{code}));
+    api.setAutoPlay(false);
+    api.seek(37.36);
+    key('KeyA',true);
+    await wait(100);
+    check(state().hits===1 && state().charge===1,'Manual anchor');
+    while(state().songTime<38.03)await wait(5);
+    key('KeyD',true);key('KeyA',false);key('KeyD',false);
+    await wait(180);
+    check(state().hits===3 && state().parries===1 && state().health===100,'Manual parry');
+    log('Keyboard');
+    api.setAutoPlay(true);await api.restart();
+    api.seek(36.8);await wait(1600);
+    check(state().parries===1 && state().health===100,'Double');
+    log('Prism parry');
+    api.setNoText(true);
+    check([...doc.querySelectorAll('.ba-text-hud')].every(n=>win.getComputedStyle(n).opacity==='0'),'Text hiding');
+    log('No text');
+    await api.restart();api.setAutoPlay(false);
+    await wait(2000);
+    check(state().health===80 && state().misses===1,'Opening idle');
+    api.seek(33.544);await wait(2000);
+    check(state().health<80,'Drop idle');
+    log('Idle damage');
+    api.setNoText(false);
+    api.setAutoPlay(true);
+    await api.restart();api.seek(72.9);await wait(4050);
+    check(state().state==='finished' && state().parries===1 && state().health===100,'Finale');
+    check(doc.querySelector('#results').textContent.includes('Max combo'),'Results');
+    log('Finish');
+    await api.restart(); check(state().score===0 && state().health===100,'Restart');
+    api.seek(53.4);api.setNoText(true);
+    await wait(240);
+    check(!errors.length,errors.join(' / '));
+    log('PASS');
+  }catch(e){log('FAIL '+e.message)}
+};
+</script>
+</html>

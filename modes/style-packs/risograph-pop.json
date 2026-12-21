@@ -1,0 +1,29 @@
+{
+  "id": "risograph-pop",
+  "name": "Tactile Risograph Indie Zine",
+  "nameZh": "孔版印刷复古潮玩",
+  "renderer": "2D Canvas light warm paper stock with halftone dot shading, slight chromatic ink misregistration & snappy squash-and-stretch",
+  "palette": {
+    "paperStock": "#F5EFE2",
+    "paperShadow": "#E5DBC6",
+    "inkBlack": "#18181F",
+    "risoCobalt": "#1E4DD8",
+    "risoCoral": "#FF4858",
+    "risoMarigold": "#F5B427",
+    "risoMint": "#16A684"
+  },
+  "typography": "'Syne', 'Impact', 'Arial Black', 'PingFang SC', sans-serif (punchy bold print headlines, minimal comic rhythm stamps)",
+  "artRules": [
+    "LIGHT THEME on warm tactile Risograph print paper (#F5EFE2) with subtle paper grain and deliberate 1-2px ink offset shadows on major silhouettes.",
+    "Limit screen to 3 vibrant soy-ink spot colors (Cobalt Blue, Fluorescent Coral, Marigold Yellow) plus deep charcoal ink outlines.",
+    "Exaggerated, joyous squash-and-stretch physics, comic halftone bursts on beat hits, and bold page-flip/panel-shift visual escalations on Drops!",
+    "Keep HUD looking like tiny printed corner stamp marks and inked tally ticks."
+  ],
+  "forbidden": [
+    "No dark cyberpunk grid backgrounds",
+    "No blurry neon glow spam",
+    "No converging QTE ring clones"
+  ],
+  "summary": "Warm paper stock with three-ink halftone print",
+  "summaryZh": "暖纸底三色孔版网点印刷"
+}

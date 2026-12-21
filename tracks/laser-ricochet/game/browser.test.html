@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Prism Carom · Browser checks</title>
+<link rel="icon" href="data:,">
+<style>
+body{background:#252933;color:white;font:15px system-ui;margin:12px}
+button{font:inherit;padding:6px 12px}
+iframe{display:block;border:0;margin-top:12px;transform-origin:top left}
+output{display:block;margin:10px 0}
+</style>
+<button id="run">Run checks</button>
+<button id="title">Title</button>
+<button id="phone">Portrait</button>
+<button data-time="3.5">Opening</button>
+<button data-time="25">Build</button>
+<button data-time="39">Maze</button>
+<button data-time="62">Apex</button>
+<button id="text">Toggle text</button>
+<output>Loading…</output>
+<iframe width="1280" height="720" title="Prism Carom" src="index.html?auto=1"></iframe>
+<script type="module">
+const $=q=>document.querySelector(q), frame=$('iframe'), game=frame.contentWindow, report=$('output');
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const check=(ok,msg)=>{if(!ok)throw new Error(msg)};
+const errors=[];
+frame.addEventListener('load',()=>game.addEventListener('error',e=>errors.push(e.message)));
+for(let i=0;i<120&&!game.__BA_GAME__;i++)await wait(100);
+const api=game.__BA_GAME__, state=api.getState;
+const click=q=>game.document.querySelector(q).click();
+const key=code=>game.dispatchEvent(new KeyboardEvent('keydown',{code}));
+report.textContent=state().state;
+$('#title').onclick=()=>location.reload();
+$('#phone').onclick=()=>{frame.width=390;frame.height=844;frame.style.transform='scale(.78)'};
+$('#text').onclick=()=>api.setNoText(!game.document.body.classList.contains('ba-notext'));
+for(const btn of document.querySelectorAll('[data-time]'))btn.onclick=()=>{
+  api.setAutoPlay(true);api.start(Number(btn.dataset.time));
+};
+$('#run').onclick=async()=>{
+  const passed=[];
+  const pass=t=>{passed.push(t);report.textContent=passed.join(' · ')};
+  try{
+    for(const name of ['master','overclock','standard']){
+      click('[data-level="'+name+'"]');check(state().difficulty===name,name);
+    }
+    pass('3 tiers');
+    api.setAutoPlay(true);click('#ba-start-btn');await wait(380);
+    check(state().state==='playing'&&state().songTime>0,'start');
+    key('Escape');const time=state().songTime;await wait(130);
+    check(state().state==='paused'&&state().songTime===time,'pause');
+    key('KeyP');await wait(200);
+    check(state().state==='playing'&&state().songTime>time,'resume');
+    pass('Start, pause, resume');
+    await api.restart();api.setAutoPlay(false);
+    const until=async t=>{
+      const start=performance.now();
+      while(state().songTime<t&&performance.now()-start<3000)await wait(8);
+    };
+    key('KeyA');await until(.195);
+    game.dispatchEvent(new KeyboardEvent('keyup',{code:'KeyA'}));
+    await until(1.15);key('Space');await until(2.1);
+    check(state().locks===1&&state().hits===1&&state().health===100,'manual lock');
+    pass('Manual lock');
+    await api.restart();await wait(2050);
+    check(state().misses>=1&&state().health<=75,'idle opening');
+    pass('Idle '+state().health+' HP');
+    api.seek(13.551);const hp=state().health;await wait(2250);
+    check(state().health<hp,'idle drop');pass('Drop damage');
+    api.setAutoPlay(true);key('KeyR');await wait(200);
+    check(state().health===100&&state().songTime<1,'restart');
+    api.seek(36.1);await wait(3500);
+    check(state().phase===3&&state().score>0&&state().locks&&state().peakMultiplier===8,'auto');
+    pass('Restart, seek, ×8');
+    api.setNoText(true);await wait(150);
+    check([...game.document.querySelectorAll('.ba-text-hud')].every(el=>game.getComputedStyle(el).opacity==='0'),'text');
+    api.setNoText(false);pass('No text');
+    api.seek(73);await wait(4000);
+    check(state().state==='finished'&&!game.document.querySelector('#results').hidden,'results');
+    check(!errors.length,errors.join(', '));pass('Results · PASS');
+  }catch(e){report.textContent+=' · FAIL '+e.message+' '+JSON.stringify(state())}
+};
+</script>
+</html>

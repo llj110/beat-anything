@@ -1,0 +1,178 @@
+{
+  "trackId": "pixel-alchemist",
+  "buildId": "2172c6f265",
+  "version": "2.0.0",
+  "stylePack": "amber-noir-pixel",
+  "title": "Bit Quest: The Copper Ladle",
+  "verifiedAt": "2026-12-21T14:30:24.757Z",
+  "allPassed": true,
+  "gates": {
+    "blueprint": {
+      "pass": true,
+      "stylePack": "amber-noir-pixel",
+      "genre": "Rhythm action · Potion brewing and kitchen defense",
+      "hasAllFields": true
+    },
+    "sync": {
+      "pass": true,
+      "noteCount": 160,
+      "hyperNoteCount": 174,
+      "syncRate": 100,
+      "meanErrorMs": 0
+    },
+    "groundTruth": {
+      "pass": true,
+      "realSyncRate": 100,
+      "counterfactualSyncRate": 0,
+      "deltaPct": 100
+    },
+    "controls": {
+      "pass": true,
+      "consoleErrors": [],
+      "startedState": "playing",
+      "pausedState": "paused",
+      "resumedState": "playing",
+      "restartedTime": 0.176,
+      "autoPlayHits": 10
+    },
+    "antiDominance": {
+      "pass": true,
+      "idleDurationSec": 3,
+      "idleMisses": 2,
+      "idleHits": 0,
+      "idleHealth": 80,
+      "autoPlayHits": 10,
+      "verdict": "non-degenerate"
+    },
+    "visuals": {
+      "pass": true,
+      "frameCount": 364,
+      "animationByteDiffRatio": 0.9935,
+      "verseToDropDiffRatio": 0.9938,
+      "noTextBytes": 234750,
+      "previewGif": "qa/preview.gif",
+      "screenshots": [
+        "qa/shot-title.png",
+        "qa/shot-verse.png",
+        "qa/shot-drop.png",
+        "qa/shot-notext.png"
+      ]
+    },
+    "visualJudge": {
+      "pass": true,
+      "verdict": "approve",
+      "canvasMetrics": {
+        "meanLum": 0.269,
+        "contrastStd": 0.2,
+        "colorfulness": 0.512,
+        "litCoverage": 0.919
+      },
+      "verseToDropShift": 0.9938,
+      "vlmCritic": {
+        "aesthetics": 9,
+        "originality": 9,
+        "mechanicDepth": 7,
+        "noTextClarity": 6,
+        "dropSpectacle": 7,
+        "verdict": "approve",
+        "summary": "The stepped gold lettering, copper highlights and violet masonry give the shop a distinct identity. The verse sells the best idea in one glance: bank a vial for 150 or spend a beat reaching the steam vent for 100. The drop flares up beautifully, but the thief at the edge is the only obvious new pressure. The blueprint promises shields, sludge and a wager on Fever. The stills and replay scores leave those interactions unproven. In the text-free frame, the teal knight and matching flame symbols read immediately. No enemy is visible, and the tiled floor suggests shortcuts across the arena.",
+        "summaryZh": "金色标题的像素阶梯、铜器高光和紫色砖墙让这间炼金铺很有辨识度。主歌画面一眼就能看出最有趣的取舍，原地斜抛拿 150 分，或多花一拍去边台喷汽拿 100 分。高潮时炉火骤起，气势很足，但新添的压力只看得见边缘那只小贼。蓝图里的举盾拦截、污泥封路和狂热倍率取舍，单靠截图和回放分数还看不出实际效果。无字画面中，青绿骑士和相互呼应的火焰图标很醒目，但没有可辨认的敌人，满铺的方格还容易让人以为能抄近路穿过中央。",
+        "critiques": [
+          "Dim the interior tile seams and light the two reachable rim pads with small brass chevrons at takeoff. Keep the large white arrow exclusive to the requested ingredient.",
+          "As the thief enters, extend a hooked hand over the target vial and show a shrinking row of red teeth beneath its grip. Keep the flame icon clear so the pickup and the theft countdown can be read together.",
+          "Give the two throw previews distinct endpoints. End the dotted diagonal in a cork silhouette beyond the ladle and trace the side vent along both rim segments it clears."
+        ]
+      }
+    },
+    "mastery": {
+      "pass": true,
+      "deterministic": true,
+      "masteryGain": 90.98,
+      "policies": {
+        "random": {
+          "score": 26100,
+          "accuracy": 9.02,
+          "maxCombo": 8,
+          "counts": {
+            "PERFECT": 12,
+            "GREAT": 11,
+            "GOOD": 16,
+            "MISS": 30
+          },
+          "falsePresses": 453,
+          "totalNotes": 69,
+          "totalReward": -65.85
+        },
+        "reactive": {
+          "score": 50100,
+          "accuracy": 74.43,
+          "maxCombo": 69,
+          "counts": {
+            "PERFECT": 6,
+            "GREAT": 63,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 69,
+          "totalReward": 50.1
+        },
+        "qLearning": {
+          "score": 69000,
+          "accuracy": 100,
+          "maxCombo": 69,
+          "counts": {
+            "PERFECT": 69,
+            "GREAT": 0,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 69,
+          "totalReward": 69
+        },
+        "oracle": {
+          "score": 69000,
+          "accuracy": 100,
+          "maxCombo": 69,
+          "counts": {
+            "PERFECT": 69,
+            "GREAT": 0,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 69,
+          "totalReward": 69
+        }
+      },
+      "learningCurve": [
+        {
+          "episode": 0,
+          "accuracy": 0,
+          "score": 0
+        },
+        {
+          "episode": 2,
+          "accuracy": 100,
+          "score": 69000
+        },
+        {
+          "episode": 5,
+          "accuracy": 100,
+          "score": 69000
+        },
+        {
+          "episode": 10,
+          "accuracy": 100,
+          "score": 69000
+        },
+        {
+          "episode": 22,
+          "accuracy": 100,
+          "score": 69000
+        }
+      ]
+    }
+  }
+}

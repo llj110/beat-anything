@@ -1,0 +1,30 @@
+{
+  "id": "lemonade-skate",
+  "version": "2.0.0",
+  "mode": "native-v2",
+  "entry": "game/index.html",
+  "stylePack": "risograph-pop",
+  "title": "Digital Lemonade · Peel the Skyline",
+  "titleZh": "数字柠檬汽水·撕开天际线",
+  "artist": "Kevin MacLeod / Custom ([Synthwave]_Digital_Lemonade.mp3)",
+  "license": "CC BY 4.0 / Local Audio",
+  "genre": "Side-scrolling rhythm skating · Rooftop graffiti",
+  "genreZh": "横版节奏轮滑 · 天台涂鸦",
+  "mechanic": "A courier in a billowing cobalt windbreaker skates across a city folded from one long sheet of paper. Her back wheels leave a curling ribbon of lemon peel. Leap from a torn roof edge and catch a billboard by its pasted corner. Each beat on the wall sprays a lemon wedge. Stay high for one more wedge and a safe roof, or peel off early to catch the sagging telephone wire below. The wire picks up the wet design like a printing roller. Every ceramic bead it runs through stamps another copy on the windows below and throws marigold sparks. Jump off before the striped insulator to seal the print. The shape of every leap, wall stroke and wire dip survives in the skyline you take home on the cover of your zine.",
+  "mechanicZh": "穿着钴蓝风衣的轮滑信使穿过一张长纸折成的城市，后轮拖出一卷柠檬皮。从撕开的屋沿起跳，沿广告牌翘起的纸角滑上墙，每拍喷出一瓣柠檬。多留一拍，能多喷一瓣，稳稳落上屋顶。提前松手，就能下切到低垂的电话线。钢线像滚筒一样蘸走湿墨，每滑过一颗瓷珠，就往楼下的窗户上加印一排柠檬，脚底迸出金黄火星。赶在条纹绝缘子前跃起，收好这一版。腾空的弧线、墙上的笔触和钢线的下坠，都留在你这期小志的封面上。",
+  "tagline": "Spray the sign. Ride the wire. Peel a lemon across the sky.",
+  "taglineZh": "喷上广告牌，滑过电话线，给整片天空削出一条柠檬皮！",
+  "audio": "audio.mp3",
+  "bpm": 123,
+  "duration": 76,
+  "key": "C major",
+  "palette": {
+    "paperStock": "#F5EFE2",
+    "paperShadow": "#E5DBC6",
+    "inkBlack": "#18181F",
+    "risoCobalt": "#1E4DD8",
+    "risoCoral": "#FF4858",
+    "risoMarigold": "#F5B427",
+    "risoMint": "#16A684"
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "trackId": "disco-pizzeria",
+  "buildId": "c0680adc51",
+  "version": "2.0.0",
+  "stylePack": "risograph-pop",
+  "title": "Disco Pizzeria: Crust on 45",
+  "verifiedAt": "2026-12-21T15:25:07.315Z",
+  "allPassed": false,
+  "gates": {
+    "blueprint": {
+      "pass": true,
+      "stylePack": "risograph-pop",
+      "genre": "Rhythm juggling · Two-pie kitchen arcade",
+      "hasAllFields": true
+    },
+    "sync": {
+      "pass": true,
+      "noteCount": 186,
+      "hyperNoteCount": 218,
+      "syncRate": 100,
+      "meanErrorMs": 0
+    },
+    "groundTruth": {
+      "pass": true,
+      "realSyncRate": 100,
+      "counterfactualSyncRate": 0,
+      "deltaPct": 100
+    },
+    "controls": {
+      "pass": true,
+      "consoleErrors": [],
+      "startedState": "playing",
+      "pausedState": "paused",
+      "resumedState": "playing",
+      "restartedTime": 0.176,
+      "autoPlayHits": 2
+    },
+    "antiDominance": {
+      "pass": true,
+      "idleDurationSec": 3,
+      "idleMisses": 2,
+      "idleHits": 0,
+      "idleHealth": 80,
+      "autoPlayHits": 2,
+      "verdict": "non-degenerate"
+    },
+    "visuals": {
+      "pass": true,
+      "frameCount": 306,
+      "animationByteDiffRatio": 0.9434,
+      "verseToDropDiffRatio": 0.9938,
+      "noTextBytes": 934995,
+      "previewGif": "qa/preview.gif",
+      "screenshots": [
+        "qa/shot-title.png",
+        "qa/shot-verse.png",
+        "qa/shot-drop.png",
+        "qa/shot-notext.png"
+      ]
+    },
+    "visualJudge": {
+      "pass": false,
+      "verdict": "revise",
+      "canvasMetrics": {
+        "meanLum": 0.673,
+        "contrastStd": 0.305,
+        "colorfulness": 0.265,
+        "litCoverage": 1
+      },
+      "verseToDropShift": 0.9938,
+      "vlmCritic": {
+        "aesthetics": 9,
+        "originality": 8,
+        "mechanicDepth": 7,
+        "noTextClarity": 6,
+        "dropSpectacle": 6,
+        "verdict": "revise",
+        "summary": "The chunky title lettering, three spot inks and fine record grooves make this feel like a playable gig poster. The best idea is being able to toss again when a finished pie is ready to serve. The drop introduces the fork, but it hangs empty while the second pie is already leaving the frame. The arrow strip still commands the eye. In the textless still I can match the yellow arrow to the waiting tray, but the crack above the strip has no clear target in the kitchen. The mastery scores show a timing advantage. They leave the value of taking the fork route or saving Fever untested.",
+        "summaryZh": "厚重的标题字、三色专色印刷和细密的唱片纹路，让这款游戏像一张能玩的演出海报。最有创意的选择发生在披萨刚出炉时，玩家可以先抛第二张饼，暂缓出餐。可在高潮截图里，唱臂叉悬空，另一张披萨已滑到画面边缘，最抢眼的仍是顶部箭头条。单看无字画面，我能把黄色箭头和等候的托盘对应起来，却看不出轨道上方的裂纹指向厨房里的哪只托盘。验证分数体现了节拍精度的收益，尚未检验走双饼路线或攒着狂热择机释放的价值。",
+        "critiques": [
+          "Stage the first drop around one unmistakable double order. Swing the fork inward with the first pie resting on its tines as the second dough rises over the peel. Keep both silhouettes inside the frame for a full beat and quiet the border flames during that handoff.",
+          "Two beats before a forced second toss, show the incoming tray with the same jagged gap as the cracked icon above the strip. Put a cobalt lift arrow on the dough at the handle and leave the broken tray without a serve arrow.",
+          "Test the scoring choice on identical optional double orders with matched timing. Compare two singles against a star pair, then compare immediate Fever against saving it for a dense phrase. Record the delivery points and the loss from missing the second tray so the payoff and risk can be judged separately."
+        ]
+      }
+    },
+    "mastery": {
+      "pass": true,
+      "deterministic": true,
+      "masteryGain": 87.44,
+      "policies": {
+        "random": {
+          "score": 37300,
+          "accuracy": 12.56,
+          "maxCombo": 8,
+          "counts": {
+            "PERFECT": 21,
+            "GREAT": 13,
+            "GOOD": 18,
+            "MISS": 28
+          },
+          "falsePresses": 444,
+          "totalNotes": 80,
+          "totalReward": -51.7
+        },
+        "reactive": {
+          "score": 58700,
+          "accuracy": 75.15,
+          "maxCombo": 80,
+          "counts": {
+            "PERFECT": 9,
+            "GREAT": 71,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 80,
+          "totalReward": 58.7
+        },
+        "qLearning": {
+          "score": 80000,
+          "accuracy": 100,
+          "maxCombo": 80,
+          "counts": {
+            "PERFECT": 80,
+            "GREAT": 0,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 80,
+          "totalReward": 80
+        },
+        "oracle": {
+          "score": 80000,
+          "accuracy": 100,
+          "maxCombo": 80,
+          "counts": {
+            "PERFECT": 80,
+            "GREAT": 0,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 80,
+          "totalReward": 80
+        }
+      },
+      "learningCurve": [
+        {
+          "episode": 0,
+          "accuracy": 0,
+          "score": 0
+        },
+        {
+          "episode": 2,
+          "accuracy": 100,
+          "score": 80000
+        },
+        {
+          "episode": 5,
+          "accuracy": 100,
+          "score": 80000
+        },
+        {
+          "episode": 10,
+          "accuracy": 100,
+          "score": 80000
+        },
+        {
+          "episode": 22,
+          "accuracy": 100,
+          "score": 80000
+        }
+      ]
+    }
+  }
+}

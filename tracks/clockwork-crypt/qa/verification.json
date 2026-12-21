@@ -1,0 +1,178 @@
+{
+  "trackId": "clockwork-crypt",
+  "buildId": "50812bbe28",
+  "version": "2.0.0",
+  "stylePack": "amber-noir-pixel",
+  "title": "Clockwork Crypt: The Thirteenth Toll",
+  "verifiedAt": "2026-12-21T12:54:33.224Z",
+  "allPassed": true,
+  "gates": {
+    "blueprint": {
+      "pass": true,
+      "stylePack": "amber-noir-pixel",
+      "genre": "Turn-on-beat tactical dungeon crawl",
+      "hasAllFields": true
+    },
+    "sync": {
+      "pass": true,
+      "noteCount": 185,
+      "hyperNoteCount": 206,
+      "syncRate": 100,
+      "meanErrorMs": 0
+    },
+    "groundTruth": {
+      "pass": true,
+      "realSyncRate": 100,
+      "counterfactualSyncRate": 0,
+      "deltaPct": 100
+    },
+    "controls": {
+      "pass": true,
+      "consoleErrors": [],
+      "startedState": "playing",
+      "pausedState": "paused",
+      "resumedState": "playing",
+      "restartedTime": 0.1787,
+      "autoPlayHits": 41
+    },
+    "antiDominance": {
+      "pass": true,
+      "idleDurationSec": 3,
+      "idleMisses": 6,
+      "idleHits": 0,
+      "idleHealth": 40,
+      "autoPlayHits": 41,
+      "verdict": "non-degenerate"
+    },
+    "visuals": {
+      "pass": true,
+      "frameCount": 596,
+      "animationByteDiffRatio": 0.9939,
+      "verseToDropDiffRatio": 0.9937,
+      "noTextBytes": 182133,
+      "previewGif": "qa/preview.gif",
+      "screenshots": [
+        "qa/shot-title.png",
+        "qa/shot-verse.png",
+        "qa/shot-drop.png",
+        "qa/shot-notext.png"
+      ]
+    },
+    "visualJudge": {
+      "pass": true,
+      "verdict": "approve",
+      "canvasMetrics": {
+        "meanLum": 0.217,
+        "contrastStd": 0.164,
+        "colorfulness": 0.508,
+        "litCoverage": 0.924
+      },
+      "verseToDropShift": 0.9937,
+      "vlmCritic": {
+        "aesthetics": 9,
+        "originality": 8,
+        "mechanicDepth": 8,
+        "noTextClarity": 6,
+        "dropSpectacle": 8,
+        "verdict": "revise",
+        "summary": "The title’s beveled gold lettering and the brass teeth around the Lich give the crypt a strong visual identity. The rotating opening gives familiar beat-by-beat dungeon combat a clever twist. Detouring for a coin to build the multiplier costs turns on the way to the next exposed tooth. The drop brings the wall gears to life and adds real pressure with a sawtooth trap and overlapping enemy moves. In the text-free frame, I can pick out the teal knight and count the tiles, but the bright line crossing the sword looks like my own attack. I can’t tell which square I’ll land on or where the danger starts. The beat markers also get lost against the lit gears.",
+        "summaryZh": "标题金字的立体切面与巫妖周身的黄铜钟齿相互呼应，让地宫很有辨识度。每次击破钟齿，缺口就转过四分之一圈，给熟悉的逐拍地牢战斗添了新意。绕路捡金币能叠倍率，却要多花几拍才能赶到下一个缺口。进入高潮后，两侧齿轮亮起，锯齿陷阱和敌人的进攻同时封路，压迫感明显增强。无文字画面里，我一眼能认出青绿色骑士和棋盘，但穿过剑尖的亮线很像自己挥出的剑光。我看不清自己会落在哪一格，也分不清危险从哪一格开始。两侧发亮的齿轮还抢走了节拍标记的注意力。",
+        "critiques": [
+          "Anchor a short teal footprint to the knight’s destination tile throughout the hop. Keep the crimson warning corners visible around it so a dangerous landing reads even when the sprite straddles two tiles.",
+          "Give the phantom’s three-tile charge a visible origin. Run crimson chevrons from the lance tip through all three threatened cells during windup, then flash the white core only on impact. Leave the gold sawteeth exclusive to floor traps.",
+          "Widen the two inward-facing beat markers and give them dark outlines. On contact, flash the bottom heart and the knight’s footprint together so the player can catch the beat while watching the board."
+        ]
+      }
+    },
+    "mastery": {
+      "pass": true,
+      "deterministic": true,
+      "masteryGain": 95.59,
+      "policies": {
+        "random": {
+          "score": 11700,
+          "accuracy": 4.41,
+          "maxCombo": 5,
+          "counts": {
+            "PERFECT": 3,
+            "GREAT": 9,
+            "GOOD": 6,
+            "MISS": 15
+          },
+          "falsePresses": 478,
+          "totalNotes": 33,
+          "totalReward": -72
+        },
+        "reactive": {
+          "score": 24000,
+          "accuracy": 74.55,
+          "maxCombo": 33,
+          "counts": {
+            "PERFECT": 3,
+            "GREAT": 30,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 33,
+          "totalReward": 24
+        },
+        "qLearning": {
+          "score": 33000,
+          "accuracy": 100,
+          "maxCombo": 33,
+          "counts": {
+            "PERFECT": 33,
+            "GREAT": 0,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 33,
+          "totalReward": 33
+        },
+        "oracle": {
+          "score": 33000,
+          "accuracy": 100,
+          "maxCombo": 33,
+          "counts": {
+            "PERFECT": 33,
+            "GREAT": 0,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 33,
+          "totalReward": 33
+        }
+      },
+      "learningCurve": [
+        {
+          "episode": 0,
+          "accuracy": 0,
+          "score": 0
+        },
+        {
+          "episode": 2,
+          "accuracy": 100,
+          "score": 33000
+        },
+        {
+          "episode": 5,
+          "accuracy": 100,
+          "score": 33000
+        },
+        {
+          "episode": 10,
+          "accuracy": 100,
+          "score": 33000
+        },
+        {
+          "episode": 22,
+          "accuracy": 100,
+          "score": 33000
+        }
+      ]
+    }
+  }
+}

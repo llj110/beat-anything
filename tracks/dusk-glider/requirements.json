@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "2.0.0",
+  "createdAt": "2026-12-21T11:58:30.547Z",
+  "userWords": "Cloud Dancer — The sky remembers every turn of your scarf.",
+  "revisions": [
+    {
+      "rev": 1,
+      "at": "2026-12-21T11:58:30.547Z",
+      "note": "Initial release"
+    },
+    {
+      "rev": 2,
+      "at": "2026-12-21T12:27:35.281Z",
+      "note": "Gameplay depth & difficulty progression",
+      "buildId": "29cccd2c00",
+      "verified": false
+    },
+    {
+      "rev": 3,
+      "at": "2026-12-21T12:45:24.505Z",
+      "note": "Visual & timing clarity polish",
+      "buildId": "36306406dd",
+      "verified": false
+    }
+  ]
+}

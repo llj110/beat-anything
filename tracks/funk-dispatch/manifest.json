@@ -1,0 +1,30 @@
+{
+  "id": "funk-dispatch",
+  "version": "2.0.0",
+  "mode": "native-v2",
+  "entry": "game/index.html",
+  "stylePack": "risograph-pop",
+  "title": "Funk Dispatch: The B-Side Press",
+  "titleZh": "放克急件·B 面印刷社",
+  "artist": "Kevin MacLeod / Custom ([Funk]_Funkorama.mp3)",
+  "license": "CC BY 4.0 / Local Audio",
+  "genre": "Rhythm action · Vinyl print-shop defense",
+  "genreZh": "节奏动作 · 黑胶印刷社保卫战",
+  "mechanic": "A single spinning record is both the printing plate and the shop floor. On the left, flick the rim backwards as a skipping coral needle lands. Its ink spatters into a two-drop well. At the center, squash a buckling paper label flat under the cobalt bass press. A wet stamp spends one drop to inflate one of two brass bellows. On the right, pop the horn as a vinyl ghost opens its mouth. A short toot blows away the front ghost. Hold through the next offbeat to spend one full bellow on a second wave that can catch its trailing twin or peel a shell. Every ghost you clear leaves a little cutout in the sleeve. Finish the song to pull your own one-off print from the rollers.",
+  "mechanicZh": "同一张旋转的黑胶唱片，既是印版，也是整间车间。左侧的珊瑚红唱针跳起，落下时反搓盘沿，把墨甩进只能装两滴的小槽。中央的纸标翘起时，用钴蓝低音压印机把它拍平。有墨就耗一滴，给右侧号角的两只风箱充满一只。黑胶幽灵张嘴时短按吹号，赶走最前面的一只。按住等到下一个反拍，再耗一只风箱送出回声，打中尾随的双胞胎或剥掉外壳。每赶走一只幽灵，唱片封套上就多一个镂空剪影。撑到曲终，滚筒会送出你亲手印的孤版封套。",
+  "tagline": "Scratch the ink loose. Stamp the bass. Blow the ghosts off the B-side.",
+  "taglineZh": "搓出油墨，砸下低音，一声号响把幽灵吹出 B 面！",
+  "audio": "audio.mp3",
+  "bpm": 99,
+  "duration": 76,
+  "key": "D minor",
+  "palette": {
+    "paperStock": "#F5EFE2",
+    "paperShadow": "#E5DBC6",
+    "inkBlack": "#18181F",
+    "risoCobalt": "#1E4DD8",
+    "risoCoral": "#FF4858",
+    "risoMarigold": "#F5B427",
+    "risoMint": "#16A684"
+  }
+}

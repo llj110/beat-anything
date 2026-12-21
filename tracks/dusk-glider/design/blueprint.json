@@ -1,0 +1,29 @@
+{
+  "title": "Cloud Dancer",
+  "titleZh": "踏云逐风",
+  "tagline": "The sky remembers every turn of your scarf.",
+  "taglineZh": "长巾画过的弧，天空都记得。",
+  "stylePack": "monument-silhouette",
+  "genre": "One-button rhythm sandboarding",
+  "genreZh": "单键节奏滑沙",
+  "mechanic": "Carve down a dune and spring from its rising lip. A tap carries the board over obsidian. Hold to tuck into a backflip, winding the crimson scarf around the rider until its hem turns gold. Release to unfurl it like a sail. The higher you open it, the farther you float. Unwind a full turn and skim the next downslope to send that stored wind through the board as a golden burst of speed.",
+  "mechanicZh": "顺着沙坡俯冲，借上扬的坡唇起跳。轻点越过黑曜石尖刺，按住则收身后空翻，绯红长巾随之缠绕，巾尾渐染金色。松开让长巾兜风如帆，展开得越高，滑翔越远。转满一圈后舒展身体，贴着下一道下坡落地，蓄在巾里的风便化作一道金色加速尾迹。",
+  "coreLoop": "Gravity builds speed in the trough. Read the next two beats of terrain in silhouette, with sand streaming off the takeoff lip and sunlight catching the far bank. Hop a needle or carry a turn across a ravine to the curved back of a floating sandstone arch. On release, scarf tension briefly adds lift and eases the board toward the slope angle. A soft touchdown compresses the rider's knees and flicks the scarf forward. Within 110 ms of the landing beat, gold dust fans out along the tangent and the flight earns a score accent. A clean full flip adds a one-beat speed burst. Save the scarf tip's path from each successful flight for the sky to replay. Build the course from the 136 measured beat times at 107.67 BPM. Anchor Hermite dune crests, arch spans and touchdown slopes to phrase boundaries and selected beats. For example, launch at 8.4753 s, cross the cleft at 9.0326 s and touch down at 9.5898 s. Size future spans for predicted travel, including boosts, and freeze visible terrain. All required crossings remain possible at base speed. Judge actual clearance and contact throughout the arc.",
+  "controls": "Tap Space or click to jump. Keep holding in the air to backflip. Release to spread the scarf and glide. Open high to cross a gap, or low to catch a steep slope.",
+  "controlsZh": "轻按空格或单击鼠标起跳，空中继续按住后空翻，松开展巾滑翔。高处松开可飞越深谷，低处松开可贴住陡坡。",
+  "foleyPlan": "Give each takeoff a short breath with sdk.fx.playWhoosh(0.055, 0.12). On release, stretch a second whoosh from 0.12 to 0.34 s with scarf tension. A clean landing gets a low, soft sdk.fx.playDrum(78, 0.055) under the sand puff. For a banked flip, scatter sdk.fx.playChime(2, 0.065), playChime(6, 0.035) and playChime(2, 0.02) at 0, 65 and 145 ms like a gust through glass. Leave space between bursts. A crash cuts the wind and answers once with sdk.fx.playDamage(0.10).",
+  "verseToDropShift": "Paint six independently scrolling 2D Canvas planes at 0.01×, 0.025×, 0.09×, 0.23×, 0.52× and 1× camera travel. Layer faint stars, a glowing solar disk, distant temple spires, hazy ridges, rolling middle dunes and the crisp rideable silhouette. A wind-driven Verlet chain trails from the rider's shoulders. Keep drifting motes behind the board. Set titles in Georgia or Songti SC and the small score in widely spaced ultralight sans. From 0 to 9.590 s, dusk warms to amber over a safe bowl, a lone spire and the first cleft. At 7.361 s the sand starts blowing uphill. At 9.590 s a radiant aurora spills from behind the sun and spirit ribbons ride the gust above the arches. At 18.553 s the same storm stretches into longer flights. At 27.516 s the wind falls away into indigo twilight. At 36.478 s a pale moon frames long, quiet descents. From 45.465 s the arches climb, with motes lifting vertically at 52.199 s. At 54.428 s the storm returns in full, lifting the player's recorded scarf strokes into the aurora as short spire hops alternate with sweeping ravine flights. From 63.414 s widen the slopes and let the ribbons drift away. The final ridge at 75.7435 s carries the rider into stillness at 76 s.",
+  "antiDominanceRule": "Show each hazard at least two beats ahead. Alternate low spires under arch ceilings, irregularly spaced crests and broad chasms that need an early unfurl. Idle riders strike obsidian or fall short. A held button keeps the rider tucked and cannot launch again until released. Only a fresh grounded press or one within 80 ms of leaving a lip can jump. Airborne taps cannot add impulse or refill lift. Award clearance once per hazard and only after landing. A spike, fall or headfirst impact breaks the chain, snuffs one of three gold knots on the scarf and returns the rider to the next safe slope with one beat of protection. Losing the last knot ends the run. A safe offbeat landing keeps health and momentum.",
+  "palette": {
+    "skyTop": "#1B1A3A",
+    "skyMid": "#6D3B5E",
+    "skyHorizon": "#F29C6B",
+    "sun": "#FFF1D0",
+    "farRidge": "#4B2E4E",
+    "midRidge": "#2D1D3B",
+    "foreground": "#120D1D",
+    "scarf": "#FF5C58",
+    "gold": "#FFD166",
+    "ink": "#FAF3E8"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "amber-noir-pixel",
+  "name": "Amber Noir Pixel Dungeon",
+  "nameZh": "琥珀微光复古像素",
+  "renderer": "2D Canvas crisp nearest-neighbor pixel art (imageSmoothingEnabled = false) + warm torchlight bloom",
+  "palette": {
+    "void": "#0F0D14",
+    "stoneDark": "#1E1A26",
+    "stoneLit": "#2C2638",
+    "tileBeatA": "#362E47",
+    "tileBeatB": "#251F33",
+    "torchAmber": "#FFB347",
+    "heroTeal": "#4ECDC4",
+    "enemyCrimson": "#E63946",
+    "gold": "#F4D35E",
+    "ink": "#F7F3E9"
+  },
+  "typography": "'Courier New', ui-monospace, monospace (crisp arcade pixel feel, restrained heart icons & coin counter)",
+  "artRules": [
+    "Crisp 2D pixel sprites (knight, skeleton guards, bouncing slimes, floating Clockwork Lich, flickering wall torches) drawn with intentional pixel-grid charm — never blurry scaled shapes.",
+    "Checkerboard dungeon floor tiles alternate warm amber/violet glow on EVERY librosa beat, giving unmistakable zero-text rhythmic pulse across the entire room.",
+    "Bottom minimalist heartbeat visualizer (two symmetrical beat bars converging toward a pulsing heart icon at the bottom center).",
+    "Snappy hop-interpolation between grid tiles, 2-frame white flash on hit, floating pixel damage numbers, and flickering radial torchlight."
+  ],
+  "forbidden": [
+    "No untextured 3D cubes",
+    "No generic BeatCore neon HUD",
+    "No off-theme fonts"
+  ],
+  "summary": "Torchlit pixel-art stone grid & amber glow",
+  "summaryZh": "火把石砖像素地宫与琥珀微光"
+}

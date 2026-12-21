@@ -1,0 +1,33 @@
+{
+  "id": "desert-caravan",
+  "version": "2.0.0",
+  "mode": "native-v2",
+  "entry": "game/index.html",
+  "stylePack": "monument-silhouette",
+  "title": "A Sun on the Line",
+  "titleZh": "长索系日",
+  "artist": "Kevin MacLeod / Custom ([Eastern]_Ishikari_Lore.mp3)",
+  "license": "CC BY 4.0 / Local Audio",
+  "genre": "Side-scrolling rhythm sailing and harpoon chase",
+  "genreZh": "横卷轴节奏御帆与猎鲸追逐",
+  "mechanic": "A black skiff runs east across moonlit gold sand. Behind its crimson sail, a spine as long as the horizon rolls beneath the dunes. Tack into a visible gust to vault a broken sandstone arch. Drop the sand-anchor to fold the mast and carve under an aqueduct. When the Leviathan breaches, spear the gold seam under its jaw. The hit staggers it and leaves two beats of living rope between you. As it dives, the rope pulls your stern down. Catch wind against that pull to spring over the next ridge, or drag anchor to feed out slack and stay beneath the stone. The curve of the rope tells you how much lift is waiting.",
+  "mechanicZh": "月下金沙，一叶黑舟张着绯帆向东疾行。身后，横贯天际的巨兽脊背在沙下起伏。迎着金色风带转帆，飞越砂岩断拱；沉下沙锚，桅杆随之折低，贴沙滑过引水桥。巨兽破沙昂首时，朝下颚露出的金缝射出钩矛。它受击一顿，随即下潜，两拍之内，绳索会将船尾向下拽。趁索绷紧转帆，便能借力弹过高脊；若前方横着低桥，就下锚放索，压住船身。看索弧有多深，就知道还有多少力可借。",
+  "tagline": "For one breath, the whole desert pulls back.",
+  "taglineZh": "绳绷紧的那一息，整片沙海都在回拽。",
+  "audio": "audio.mp3",
+  "bpm": 162,
+  "duration": 76,
+  "key": "E minor",
+  "palette": {
+    "skyTop": "#1B1A3A",
+    "skyMid": "#6D3B5E",
+    "skyHorizon": "#F29C6B",
+    "sun": "#FFF1D0",
+    "farRidge": "#4B2E4E",
+    "midRidge": "#2D1D3B",
+    "foreground": "#120D1D",
+    "scarf": "#FF5C58",
+    "gold": "#FFD166",
+    "ink": "#FAF3E8"
+  }
+}

@@ -1,0 +1,41 @@
+name: Beat-Anything CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check JS Syntax across Harness, BeatHub & Standalone Games
+        run: |
+          for f in harness/cli/ba.mjs harness/pipeline/*.mjs harness/evaluation/*.mjs harness/core/sdk/*.js beathub/hub.js tracks/*/game/*.js; do
+            if [ -f "$f" ]; then
+              node --check "$f"
+            fi
+          done
+      - name: Validate Style Packs, Registry & All Game Blueprints
+        run: |
+          node -e "
+          import fs from 'node:fs';
+          import path from 'node:path';
+          const reg = JSON.parse(fs.readFileSync('registry.json', 'utf8'));
+          if (!Array.isArray(reg.tracks) || reg.tracks.length === 0) throw new Error('Empty registry.json');
+          for (const tr of reg.tracks) {
+            const dir = path.join('tracks', tr.id);
+            for (const req of ['manifest.json', 'analysis.json', 'design/blueprint.json', 'game/index.html', 'game/main.js', 'qa/verification.json']) {
+              if (!fs.existsSync(path.join(dir, req))) throw new Error('Missing ' + dir + '/' + req);
+            }
+          }
+          const packs = fs.readdirSync('modes/style-packs').filter(f => f.endsWith('.json'));
+          if (packs.length < 4) throw new Error('Too few style packs');
+          for (const p of packs) JSON.parse(fs.readFileSync(path.join('modes/style-packs', p), 'utf8'));
+          console.log('Validated', reg.tracks.length, 'games and', packs.length, 'style packs!');
+          "

@@ -1,0 +1,30 @@
+{
+  "id": "moonlight-express",
+  "version": "2.0.0",
+  "mode": "native-v2",
+  "entry": "game/index.html",
+  "stylePack": "blueprint-draft",
+  "title": "Moonlight Express · The Midnight Switchboard",
+  "titleZh": "月光特快·零点扳道房",
+  "artist": "Kevin MacLeod / Custom ([Jazz]_Mining_by_Moonlight.mp3)",
+  "license": "CC BY 4.0 / Local Audio",
+  "genre": "Swing jazz rhythm strategy · Subway dispatch",
+  "genreZh": "摇摆爵士节奏策略 · 地铁调度",
+  "mechanic": "Three metro lines weave around a triangular turntable. At its corners, switches 1, 2 and 3 each feed a through track or a two-car dead-end siding. A throw stays put. Follow a brass express by its punched ticket. One hole means a local stop at the next gold platform. Two holes mean it runs through to the next switch clockwise two beats later. The same blade that admits the express may have to catch a loose wagon on the intervening beat. Divert red freight into the buffers and leave it there for a bigger payday, or keep a lever pulled for one beat to tow the oldest load out of that siding. All three winch cables share one drum. While it turns, the other two switches still throw, but neither can tow. A full Signal Meter lets you sweep all three sidings at once and run the GOLDEN TIMETABLE OVERDRIVE at ×8.",
+  "mechanicZh": "三条地铁线绕着三角形转盘交织。三个角上的 1、2、3 号道岔，各通向一条正线和一条能停两节车厢的尽头侧线。扳过的道岔会保持原位。看黄铜特快车顶的票孔，一孔车到下一座金色站台就停，两孔车还要再跑两拍，经过顺时针方向的下一副道岔。两拍之间，刚放行客车的道岔可能还得截住脱钩的货车。把红色货车引入侧线，留着等高分，或扳道后按住一拍，拖走该侧线最早停下的一组货车。三根钢索共用一个绞盘，收缆时另外两副道岔仍可切换，却不能同时拖车。信号表蓄满后，启动「黄金时刻表·超速调度」，一次清空三条侧线，进入八倍计分。",
+  "tagline": "Three switches. Six parking spots. How long can you hold the freight?",
+  "taglineZh": "三副道岔，六个车位。你敢把货车攒到第几拍？",
+  "audio": "audio.mp3",
+  "bpm": 162,
+  "duration": 76,
+  "key": "D major",
+  "palette": {
+    "blueprintBg": "#0B1E33",
+    "gridLine": "#163554",
+    "draftInk": "#F2F7FC",
+    "redline": "#FF564A",
+    "brassGold": "#F4C152",
+    "cyanSignal": "#4AE3FF",
+    "muted": "#5A7D9E"
+  }
+}

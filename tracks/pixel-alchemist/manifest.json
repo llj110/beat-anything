@@ -1,0 +1,33 @@
+{
+  "id": "pixel-alchemist",
+  "version": "2.0.0",
+  "mode": "native-v2",
+  "entry": "game/index.html",
+  "stylePack": "amber-noir-pixel",
+  "title": "Bit Quest: The Copper Ladle",
+  "titleZh": "比特奇旅·铜勺炼金铺",
+  "artist": "Kevin MacLeod / Custom ([Chiptune]_Bit_Quest.mp3)",
+  "license": "CC BY 4.0 / Local Audio",
+  "genre": "Rhythm action · Potion brewing and kitchen defense",
+  "genreZh": "节奏动作 · 魔药调制与工坊攻防",
+  "mechanic": "A teal knight tends a copper cauldron in the middle of a 5×5 workshop. Eight brass footholds mark the corners and side midpoints. One beat buys a two-tile hop to the next foothold along the rim. Clockwise from the top left, the pedestals hold Ruby Flame, Sapphire Dew, Emerald Moss and Gold Dust. Match the flickering flame, drop, leaf or star cut into the ladle. Land on a lit corner to pocket one dose. Throw from there and the vial skips off the ladle into the pot. Its cork flies straight across to the opposite pedestal, knocking away a thief and clearing the far diagonal. A raised skeleton shield on the near diagonal will smash the vial. Carry it one hop farther for a safe side toss instead. The pot vents steam back along that whole wall, washing both paths clean of sludge. When two orders hang from the pot, either exposed ingredient is fair game. A single well-aimed brew can save the next one.",
+  "mechanicZh": "青绿小骑士守着一口铜锅。工坊铺着 5×5 块地砖，四角和四边中点各嵌一块铜踏板。每拍可沿外圈跃过两格，落在下一块踏板上。从左上角顺时针依次摆着红宝石焰、蓝宝石露、翡翠苔和金尘。看铜勺上亮起的是火苗、水滴、叶片还是星星，跳到对应的角落就能装上一瓶。原地斜抛，药瓶磕在勺沿，药材落锅，瓶塞沿对角线飞向对面，撞跑小贼，扫净后半段斜道。要是近端的骷髅卫兵已经举盾，药瓶就会撞碎。也可以带着药瓶多跳一拍，从边线中点稳稳投进锅里，借回喷的蒸汽冲净这面墙边的两段污泥。锅沿同时挂出两张订单时，哪张露出的药材都能先取。投好这一瓶，还能顺手保住下一瓶。",
+  "tagline": "Bank a shot off the ladle. Send the cork flying back at the thief.",
+  "taglineZh": "药材落勺，瓶塞反弹，正中偷药的小贼！",
+  "audio": "audio.mp3",
+  "bpm": 99,
+  "duration": 76,
+  "key": "D major",
+  "palette": {
+    "void": "#0F0D14",
+    "stoneDark": "#1E1A26",
+    "stoneLit": "#2C2638",
+    "tileBeatA": "#362E47",
+    "tileBeatB": "#251F33",
+    "torchAmber": "#FFB347",
+    "heroTeal": "#4ECDC4",
+    "enemyCrimson": "#E63946",
+    "gold": "#F4D35E",
+    "ink": "#F7F3E9"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "origami-crane",
+  "version": "2.0.0",
+  "mode": "native-v2",
+  "entry": "game/index.html",
+  "stylePack": "sumi-ukiyo",
+  "title": "Senbazuru",
+  "titleZh": "千羽鹤",
+  "artist": "Kevin MacLeod / Custom ([Eastern]_Senbazuru.mp3)",
+  "license": "CC BY 4.0 / Local Audio",
+  "genre": "Side-scrolling rhythm flight",
+  "genreZh": "横卷节奏飞行",
+  "mechanic": "A vermilion crease runs from the crane’s beak to its tail. Flap through the heart of a gold paper hoop and a thread of gold catches on that crease. Fold into a dart and a hairline of mist marks your starting height, gilded if you caught the thread. Every inch you fall winds another pleat into the tail. Pierce a storm cloud to pin the thread in place. Now choose where to open. Release gently to skim beneath an eave, or snap the wings wide on the beat to ride a sakura ribbon back up to the thread over one beat. Fold high for a long return, fold late for a shallow one. The next roof can cut either flight short.",
+  "mechanicZh": "纸鹤从喙尖到尾梢有一道朱红折痕。振翅穿过金纸环的正中，折痕便勾住一缕金线。收翼化箭时，一缕薄雾标出起点的高度。若已勾住金线，雾痕便泛出金光。俯冲越深，尾羽蓄起的风褶就越多。穿透墨云，便能把线钉在空中。松键缓缓展翅，可以贴着檐底滑过。也可以踩拍猛然展翼，乘一道樱风，在一拍之内回到金线的高度。高处早收翼，回升的弧线就大。晚收翼，便能从低檐下穿过去。起势前，先看下一重屋檐。",
+  "tagline": "Fold the sky beneath your wings. Bring a thousand cranes home.",
+  "taglineZh": "把长风折进双翼，领千鹤归来。",
+  "audio": "audio.mp3",
+  "bpm": 81,
+  "duration": 76,
+  "key": "C major",
+  "palette": {
+    "paper": "#EFE7D6",
+    "paperWarm": "#E4D7BE",
+    "inkDeep": "#151412",
+    "inkWash": "#4E4A42",
+    "vermilion": "#C92A2A",
+    "goldLeaf": "#C89B3C",
+    "mist": "#D8CEB8"
+  }
+}

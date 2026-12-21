@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Anvil Monolith · Beat-Anything</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2308080a' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23F0942E' d='M2 7h28v6l-9 4-2 5 6 3H7l6-3-2-5-6-4z'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--bone:#ece6db;--gold:#ffa031;--rule:#ece6db40;--mono:'SFMono-Regular',Menlo,Consolas,monospace;--type:'Oswald','DIN Condensed','Arial Narrow','SF Pro Display',sans-serif;--pad:clamp(20px,4.3vw,100px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#08080a;color:var(--bone);font-family:var(--type);height:100dvh;overflow:hidden;user-select:none;touch-action:none}
+[hidden]{display:none!important}
+body.ba-notext .ba-text-hud { opacity: 0 !important; pointer-events: none !important; }
+button,a{background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;padding:0;cursor:pointer;text-decoration:none;text-transform:uppercase;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:2px solid var(--bone);outline-offset:5px}
+button:hover,a:hover{color:var(--gold)}
+svg{display:block;flex:none;width:1.3em;height:1.3em;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:square;stroke-linejoin:miter}
+#scene,#cover,#veil{position:fixed;inset:0;width:100%;height:100%}
+#cover{background:#08080a;overflow:hidden}
+#foundry{display:block;width:100%;height:100%}
+#cover:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#040405a3,transparent 14%,transparent 88%,#0706073b)}
+#scene{display:block}
+#veil{background:linear-gradient(90deg,#070708eb 5%,#070708a8 41%,#07070830 80%),linear-gradient(0deg,#08080adc,transparent 45%);pointer-events:none}
+nav,footer,#instruments,#touch{position:fixed;left:var(--pad);right:var(--pad);display:flex;align-items:center}
+nav{top:clamp(14px,4.3vh,56px);gap:clamp(14px,1.6vw,35px);text-shadow:0 1px 5px black;font:600 clamp(11px,.85vw,16px) Arial,sans-serif;letter-spacing:.14em}
+nav a,nav button,#help{display:flex;align-items:center;gap:.85em;min-height:32px}
+nav a{margin-right:auto}nav svg{width:20px;height:20px;filter:drop-shadow(0 1px 4px black)}
+nav a svg{width:22px}
+#auto{gap:12px}
+#auto i{display:block;position:relative;width:34px;height:17px;border:1px solid #e4ded1a3;border-radius:14px;background:#0a090b9c}
+#auto i:after{content:"";position:absolute;background:var(--bone);width:9px;height:9px;border-radius:50%;left:4px;top:3px;transition:transform .15s}
+#auto[aria-pressed=true] i:after{background:var(--gold);transform:translateX(15px)}
+#auto[aria-pressed=true] i{border-color:var(--gold)}
+#sound{border-left:1px solid var(--rule);padding-left:1.65em}
+#sound[aria-pressed=false] .mute,#sound[aria-pressed=true] .waves{display:none}
+#home,#sheet{position:fixed;left:7.35vw;top:48%;transform:translateY(-50%);width:min(37.5vw,67vh);container-type:inline-size}
+.eyebrow,.small,footer,#hint,#instruments{font:600 clamp(10px,.85vw,16px)/1.3 Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase}
+.eyebrow{display:flex;align-items:center;gap:1.1em;font-size:2.54cqw;letter-spacing:.16em}
+.eyebrow svg{color:var(--gold);height:4.9cqw;width:7cqw;stroke-width:2.3}
+.eyebrow b{color:var(--gold)}.eyebrow span{font-weight:500;color:#c0bbb5}
+.eyebrow i{background:#897d6b;width:1px;height:1em;transform:skew(-17deg)}
+h1{margin:5cqw 0 4cqw;width:100%;line-height:1}
+h1 svg{width:100%;height:auto;fill:var(--bone);stroke:none;fill-rule:evenodd}
+#tag{font:400 3.33cqw/1.4 'SF Pro Display',Arial,sans-serif;letter-spacing:.01em;margin:0;color:#d6d2cc}
+#tiers{display:grid;grid-template-columns:1.03fr .97fr 1.15fr;border-bottom:1px solid var(--rule);margin:8cqw 0 5.5cqw;width:100%;gap:1.5cqw}
+#tiers button{position:relative;font-weight:700;font-size:4.15cqw;letter-spacing:.045em;padding:2cqw 0 3cqw;color:#a8a39c;white-space:nowrap;display:flex;justify-content:center;gap:1.65cqw;align-items:baseline}
+#tiers button:first-child{justify-content:start}
+#tiers small{font:500 2.72cqw var(--mono);letter-spacing:-.04em}
+#tiers button:hover{color:var(--bone)}
+#tiers [aria-pressed=true]{color:var(--gold)}
+#tiers [aria-pressed=true]:after{content:"";height:3px;position:absolute;bottom:-1px;left:0;right:0;background:var(--gold)}
+.primary{display:flex;align-items:center;width:100%;height:13cqw;font-size:5cqw;letter-spacing:.08em;font-weight:700;color:#100d09;background:var(--gold);padding:0 5.2cqw;gap:3cqw;clip-path:polygon(0 0,100% 0,100% 76%,96.9% 100%,0 100%);transition:background .15s}
+.primary svg{width:3.1cqw;height:3.5cqw;fill:currentColor;stroke:none}
+.primary:hover{background:#ffb64d;color:#08080a}.primary:active{transform:translateY(2px)}
+.primary kbd{margin-left:auto;border-color:#21150980;font:700 2.5cqw Arial,sans-serif;letter-spacing:.12em;padding:.4em .65em}
+kbd{font:600 .96em var(--mono);letter-spacing:.03em;padding:.38em .58em;min-width:2.05em;text-align:center;border-radius:3px;display:inline-block;border:1px solid #ede8df65;color:var(--bone)}
+.primary kbd{color:inherit}
+footer{bottom:4.6vh;justify-content:space-between;text-shadow:0 1px 5px black}
+#guide,#guide span{display:flex;align-items:center}
+#guide{gap:2.8em}#guide span{gap:.42em;color:#c8c4bd}#guide kbd:last-of-type{margin-right:.45em}
+#help{font-weight:700;gap:.8em}#help svg{width:1.7em;height:1.7em}
+#sheet{width:min(39vw,72vh);top:50%}
+h2{font:700 15cqw/.98 var(--type);text-transform:uppercase;margin:4cqw 0}
+#sheet p,#sheet dl{font:400 3.4cqw/1.45 Arial,sans-serif;color:#dbd6cd;margin:3.3cqw 0}
+#sheet b,#sheet .small,#best,#risk{color:var(--gold)}
+#sheet dl{display:grid;grid-template-columns:1fr 1fr;gap:3cqw 5cqw;margin-bottom:6cqw}
+#sheet dd{font:500 5cqw var(--mono);margin:0}
+#sheet dt{font:600 2.4cqw Arial,sans-serif;color:#bbb4ac;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1cqw;border-top:1px solid var(--rule);padding-top:2cqw}
+#sheet .primary{margin-top:6cqw}
+#menu{font:600 2.65cqw Arial,sans-serif;letter-spacing:.12em;padding:4cqw 0}
+#instruments{top:13.5vh;justify-content:space-between;pointer-events:none;text-shadow:0 2px 6px #08080a;color:#e2dcd0}
+#instruments div:last-child{text-align:right}
+#instruments strong{display:block;font:600 clamp(18px,2.25vw,45px) var(--mono);letter-spacing:0;margin-top:.22em;color:var(--bone);font-variant-numeric:tabular-nums}
+#hint{position:fixed;bottom:5.7vh;left:0;right:0;text-align:center;text-shadow:0 2px 4px black;font-size:clamp(12px,1vw,18px);letter-spacing:.2em;pointer-events:none}
+#touch{bottom:4vh;justify-content:space-between;gap:8px}
+#touch button{flex:1;display:grid;place-items:center;height:clamp(46px,8vh,88px);background:#08080aaa;border:1px solid var(--rule);font-size:18px;letter-spacing:.06em}
+#touch [data-key=Space]{flex:1.6;color:var(--gold);border-color:var(--gold)}
+#touch .symbol{display:none}
+.ba-notext #touch .symbol{display:block;width:24px;height:24px}
+.ba-notext #touch span{display:none}
+#touch button.down{background:#f0942e55}
+@media(pointer:fine){#touch{display:none}}
+@media(max-aspect-ratio: 6/5){
+ #foundry{object-fit:cover;object-position:59% center}
+ #home,#sheet{left:6vw;width:min(47vw,64vh)}
+ #home{filter:drop-shadow(0 2px 8px #000)}
+}
+@media(max-aspect-ratio: 4/5){
+ #foundry{height:60%;object-position:81% 0}
+ #cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#08080a 39%,transparent 71%),linear-gradient(#08080ab3,transparent 16%)}
+ #home,#sheet{left:7vw;top:auto;bottom:10vh;transform:none;width:min(86vw,54vh)}
+ #home h1{width:78%;margin:3cqw 0}
+ #home #tag{font-size:3.7cqw}#tiers{margin:5cqw 0}
+ #tiers button{font-size:4.6cqw;flex-direction:column;align-items:center;gap:1cqw}#tiers small{font-size:3.2cqw}
+ #sheet{top:50%;bottom:auto;transform:translateY(-50%)}
+ #guide{display:none}footer{bottom:2vh;justify-content:flex-end}
+ #instruments{top:11vh;font-size:9px}#hint{bottom:15vh}
+ nav{letter-spacing:.06em;gap:13px}nav button,#auto,nav a{gap:7px}#sound{padding-left:10px}
+ nav svg{width:17px;height:17px}nav{font-size:10px}
+}
+@media(pointer:coarse){#guide,.primary kbd{display:none}footer{justify-content:flex-end}#hint{bottom:15vh}#touch button{font-size:clamp(10px,3vw,15px)}}
+@media(max-height:520px) and (orientation:landscape){#guide{font-size:8px}#home{left:6vw;width:68vh}nav{top:1.5vh;font-size:9px}footer{bottom:1.8vh}#sheet{width:66vh}#hint{bottom:18vh}#touch{bottom:1.5vh}#instruments{font-size:9px}}
+@media(prefers-reduced-motion:reduce){#auto i:after,.primary{transition:none}}
+</style>
+</head>
+<body>
+<div id="cover"><img id="foundry" src="./foundry.png" alt="" fetchpriority="high"></div>
+<canvas id="scene" aria-label="The forge rail"></canvas>
+<div id="veil" hidden></div>
+<nav>
+ <a href="/beathub/" aria-label="Back to BeatHub"><svg viewBox="0 0 24 24"><path d="M10 5l-7 7 7 7M4 12h17"/></svg><span class="ba-text-hud">BeatHub</span></a>
+ <button id="auto" aria-pressed="false" aria-label="Auto-play"><span class="ba-text-hud">Auto-play</span><i></i></button>
+ <button id="pause" hidden aria-label="Pause" title="Pause (P)"><svg viewBox="0 0 24 24"><path d="M7 5v14M17 5v14" stroke-width="4"/></svg></button>
+ <button id="restart" hidden aria-label="Restart" title="Restart (R)"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 7"/></svg></button>
+ <button id="sound" aria-pressed="false" aria-label="Mute audio"><svg viewBox="0 0 24 24"><path d="M2 9h4l5-4v14l-5-4H2z"/><path class="waves" d="M15 8q4 4 0 8M18 5q7 7 0 14"/><path class="mute" d="M16 9l6 6m0-6-6 6"/></svg></button>
+</nav>
+<main id="home" class="ba-text-hud">
+ <div class="eyebrow ba-text-hud"><svg viewBox="0 0 36 24"><path d="M2 10v4m5-9v14m5-17v20m5-15v10m5-13v16m5-12v8m5-6v4"/></svg><b>RHINOCEROS</b><i></i><span>KEVIN MACLEOD</span></div>
+ <h1 class="ba-text-hud" aria-label="Anvil Monolith"><svg id="wordmark" viewBox="0 0 518 218" aria-hidden="true"></svg></h1>
+ <p id="tag" class="ba-text-hud">Strike the gold. Lay your own rail. Split the mountain.</p>
+ <div id="tiers" role="group" aria-label="Difficulty" class="ba-text-hud">
+  <button class="ba-text-hud" data-level="standard" aria-pressed="true">Standard <small>1.0×</small></button>
+  <button class="ba-text-hud" data-level="master">Master <small>1.5×</small></button>
+  <button class="ba-text-hud" data-level="overclock">Overclock <small>2.0×</small></button>
+ </div>
+ <button id="ba-start-btn" class="primary ba-text-hud" disabled><svg viewBox="0 0 16 18"><path d="M0 0l16 9-16 9z"/></svg>Start run <kbd>SPACE</kbd></button>
+</main>
+<footer class="ba-text-hud">
+ <div id="guide" class="ba-text-hud">
+  <span><kbd>SPACE</kbd> Slam</span><span><kbd>A</kbd><kbd>D</kbd> Bank</span><span><kbd>S</kbd> Brace</span><span><kbd>W</kbd><kbd>E</kbd> Overdrive</span>
+ </div>
+ <button id="help" class="ba-text-hud"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 5 2.2c-1 1-2 1-2 2.5m0 3v.1"/></svg>How to play</button>
+</footer>
+<div id="instruments" hidden class="ba-text-hud">
+ <div>Score<strong id="score"></strong></div>
+ <div><span id="risk"></span><strong id="combo"></strong></div>
+</div>
+<div id="hint" class="ba-text-hud" hidden></div>
+<div id="touch" hidden>
+ <button data-key="KeyA" aria-label="Bank left"><svg viewBox="0 0 24 24"><path d="M16 4l-8 8 8 8"/></svg></button>
+ <button data-key="KeyD" aria-label="Bank right"><svg viewBox="0 0 24 24"><path d="M8 4l8 8-8 8"/></svg></button>
+ <button data-key="KeyS" aria-label="Brace"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l9-2 9 2-2 12-7 4-7-4zM7 10l5 3 5-3"/></svg><span class="ba-text-hud">Brace</span></button>
+ <button data-key="KeyW" aria-label="Heat"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18L7 6m4 12 3-12m3 12 3-12" stroke-width="3"/></svg><span class="ba-text-hud">Heat</span></button>
+ <button data-key="Space" aria-label="Slam"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v7H3zM12 12v8M3 16h4m10 0h4M9 5v7m6-7v7"/></svg><span class="ba-text-hud">Slam</span></button>
+</div>
+<section id="sheet" hidden class="ba-text-hud">
+ <div id="caption" class="small ba-text-hud"></div>
+ <h2 id="heading" class="ba-text-hud"></h2>
+ <div id="body" class="ba-text-hud"></div>
+ <button id="continue" class="primary ba-text-hud"></button>
+ <button id="menu" class="ba-text-hud">Return to title</button>
+</section>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

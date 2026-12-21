@@ -1,0 +1,26 @@
+{
+  "title": "Before the Ink Dries",
+  "titleZh": "墨未干",
+  "tagline": "Three cuts. One unbroken brushstroke.",
+  "taglineZh": "三刀落，一笔成。",
+  "stylePack": "sumi-ukiyo",
+  "genre": "Sumi-e rhythm sword duel",
+  "genreZh": "水墨节奏剑斗",
+  "mechanic": "The ronin’s blade is a loaded brush. Tap toward an attack to cut it and return to the scabbard. Hold through contact and the tip stays buried in wet ink. Strike a different direction with a fresh key while the first is still down to sweep directly from the last cut, then lift the old finger. Link left, right and overhead in any order without lifting the brush and the finished stroke paints back one lost health mark. At full health it leaves a gold-leaf impression worth a bonus. Every part of the stroke must pass through a real attack.",
+  "mechanicZh": "浪人以刀为笔。迎着来势点按，出刀后即归鞘。命中后按住不放，刀尖便留在湿墨里。下一击从另一方向袭来时，先按新键，再松旧键，刀锋就会顺着上一笔回转。左、右、上三向各接一刀，次序不限，一笔连成便能补回一道血墨。满血时则留下金箔印记，获得额外分数。每一刀都得接住实招，空挥不成笔。",
+  "coreLoop": "On a 2D Canvas, layer procedural rice-paper fibres, pale mountain washes and drifting ink petals beneath swaying pine and bamboo. Keep the black ronin planted at centre. A raider plants a foot and lunges, a crimson arrow cuts a leaf in flight, or a shadow tengu folds its wings and dives. Show the approach at least one measured beat ahead. Read the weapon, arrowhead or talons crossing the reach of the drawn sword. Time contact to selected analysis.beats[].t values from Asian Drums, preserving the swing of the 102 measured beats at 80.75 BPM. Open with a left cut at 1.5557 s and a right return at 2.3220 s. On every hit freeze the combat tableau for 55 ms while music and judgement continue. On release, the target recoils, the blade fans into split bristles and the fast tip tapers to a hairline. Droplets fly along the tangent, wick into the paper and fade over two beats. Stamp 斬 on a cut, 破 on a split arrow or 雷 on a broken dive for 240 ms. Keep five brush marks and a small vermilion combo seal in the scroll margin. Set numerals in 'Songti SC', 'Noto Serif SC', 'Georgia', serif. Leave the duel free of prompts, rings, lanes and HUD panels.",
+  "controls": "A / ← cuts left. D / → cuts right. W / Space cuts overhead. Press as the threat reaches the blade on the drumbeat. To join cuts, hold the last key, press the next, then release the old one. Lift and tap again for a repeated side.",
+  "controlsZh": "A 或 ← 向左斩，D 或 → 向右斩，W 或空格向上挑。敌招进入刀围时，踩着鼓点出刀。想连成一笔，就按住上一键，按下新键后再松开旧键。同侧连击需松开重按。",
+  "foleyPlan": "Let a quiet foot scrape, a rising arrow whistle or a wing snap lead each approach. Cut the whistle at interception. At the very start of every successful hitstop, layer sdk.fx.playDrum(90, 0.19) with sdk.fx.playSlash(0.14) so the steel rings across the frozen image. For a tengu or a completed stroke, deepen that same drum to 72 Hz. Let the seal land with a dry paper pat as movement resumes. A whiff gets only air. A wound gets a muffled thud and tearing fibres.",
+  "verseToDropShift": "Teach spaced side cuts in morning mist, then bring whistling arrows and the first canopy dives into the bridge at 13.793 s. At 22.849 s the leaves lift against gravity. Storm Ink Eclipse floods the paper with deep charcoal from 25.821 to 38.313 s. Reserve the first dark beat for the inversion, then send a left raider, right arrow and diving tengu at 26.5868, 27.2834 and 28.0033 s. Gold and vermilion thunder follows each blade path behind paper-white silhouettes. Mist seeps back through the build. At 47.578 s the pines bend again. The second eclipse runs from 50.550 to 63.042 s, opening with an overhead blow at 50.5498 s. Reverse the first phrase with a right arrow, left raider and dive at 53.0112, 53.7774 and 54.5437 s. Let the last thunderstroke bleach back to warm paper. After the closing cut at 74.7218 s, the surviving ronin sheathes the blade as the final stain settles into a pine branch at 76 s.",
+  "antiDominanceRule": "Give each attack one fresh directional press within ±110 ms of its measured beat, with a clean centre of ±45 ms. Only the first attempt counts. A wrong direction or simultaneous fresh directions spoil the defence. A held key carries ink only and never strikes again. An empty swing breaks the stroke and commits the blade for 220 ms. A release before the next cut simply ends the stroke. A repeated direction starts a new stroke. Every undefended attack visibly buckles the ronin, tears away one health mark and clears the combo and wet ink. At zero marks the scroll tears and the duel ends. Spend a completed three-direction stroke once, then start fresh. Vary the order and include same-side reprises so a fixed rotation fails.",
+  "palette": {
+    "paper": "#EFE7D6",
+    "paperWarm": "#E4D7BE",
+    "inkDeep": "#151412",
+    "inkWash": "#4E4A42",
+    "vermilion": "#C92A2A",
+    "goldLeaf": "#C89B3C",
+    "mist": "#D8CEB8"
+  }
+}

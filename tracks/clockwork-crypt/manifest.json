@@ -1,0 +1,33 @@
+{
+  "id": "clockwork-crypt",
+  "version": "2.0.0",
+  "mode": "native-v2",
+  "entry": "game/index.html",
+  "stylePack": "amber-noir-pixel",
+  "title": "Clockwork Crypt: The Thirteenth Toll",
+  "titleZh": "发条地宫·第十三响",
+  "artist": "Kevin MacLeod / Custom ([Chiptune]_8bit_Dungeon_Boss.mp3)",
+  "license": "CC BY 4.0 / Local Audio",
+  "genre": "Turn-on-beat tactical dungeon crawl",
+  "genreZh": "逐拍回合制地宫战术冒险",
+  "mechanic": "The floating Clockwork Lich is the clock at the center of a 9×7 stone floor. A split brass rim exposes one side, initially south. Bump it from that side to snap a tooth and turn the opening one quarter clockwise. Your boots stay planted. From the south, step west, then north, then thrust east for the next tooth. The corner you just crossed is where a trap can cut that route short. Lure a pursuer onto it and take the long way round.",
+  "mechanicZh": "发条巫妖悬在 9×7 石砖地宫正中，黄铜钟壳最初朝下露出一道缺口。从缺口一侧撞击，骑士原地收剑，钟齿断落一枚，缺口顺时针转过四分之一圈。第一次从下方得手后，向左、向上各跳一格，再向右刺，就能敲断下一枚齿。若转角的地砖亮起金色锯齿，便绕远路，把追兵引上陷阱。",
+  "tagline": "Break twelve teeth. Strike the heart before the last note.",
+  "taglineZh": "敲断十二枚齿，在尾音落下前刺穿钟心。",
+  "audio": "audio.mp3",
+  "bpm": 136,
+  "duration": 76,
+  "key": "A# minor",
+  "palette": {
+    "void": "#0F0D14",
+    "stoneDark": "#1E1A26",
+    "stoneLit": "#2C2638",
+    "tileBeatA": "#362E47",
+    "tileBeatB": "#251F33",
+    "torchAmber": "#FFB347",
+    "heroTeal": "#4ECDC4",
+    "enemyCrimson": "#E63946",
+    "gold": "#F4D35E",
+    "ink": "#F7F3E9"
+  }
+}

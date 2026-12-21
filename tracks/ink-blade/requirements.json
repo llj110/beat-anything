@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "2.0.0",
+  "createdAt": "2026-12-21T11:58:38.203Z",
+  "userWords": "Before the Ink Dries — Three cuts. One unbroken brushstroke.",
+  "revisions": [
+    {
+      "rev": 1,
+      "at": "2026-12-21T11:58:38.203Z",
+      "note": "Initial release"
+    },
+    {
+      "rev": 2,
+      "at": "2026-12-21T12:27:40.263Z",
+      "note": "Gameplay depth & difficulty progression",
+      "buildId": "2ab3023b4a",
+      "verified": false
+    },
+    {
+      "rev": 3,
+      "at": "2026-12-21T12:45:29.485Z",
+      "note": "Visual & timing clarity polish",
+      "buildId": "b5b3fd036d",
+      "verified": false
+    }
+  ]
+}

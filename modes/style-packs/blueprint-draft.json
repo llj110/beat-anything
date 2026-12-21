@@ -1,0 +1,29 @@
+{
+  "id": "blueprint-draft",
+  "name": "Cyanotype Architectural Blueprint",
+  "nameZh": "蓝晒工程图纸",
+  "renderer": "2D Canvas crisp architectural white-line drafting over deep Prussian cyanotype grid with subtle paper fibers",
+  "palette": {
+    "blueprintBg": "#0B1E33",
+    "gridLine": "#163554",
+    "draftInk": "#F2F7FC",
+    "redline": "#FF564A",
+    "brassGold": "#F4C152",
+    "cyanSignal": "#4AE3FF",
+    "muted": "#5A7D9E"
+  },
+  "typography": "'IBM Plex Mono', 'SF Mono', ui-monospace, monospace (technical drafting callouts, compass ticks, clean geometric numerals)",
+  "artRules": [
+    "Render the entire world like a living kinetic architectural blueprint: fine hairline measurement grids, compass arcs, registration crosshairs, and crisp 1.5px white ink drafting strokes.",
+    "Use vermilion redline ink strictly for hazards, overload zones, and collision telegraphs; use brass gold strictly for high-value multipliers, relays, and scored mechanical locks.",
+    "Include tactile drafting animation: dashed construction arcs draw in 1-2 beats early, snapping solid white/redline on the beat with subtle blueprint chalk-dust bursts.",
+    "Zero plastic neon glow or glossy UI pills — all UI looks stamped directly onto the drafting sheet corner."
+  ],
+  "forbidden": [
+    "No cyberpunk pink/cyan neon gradients",
+    "No untextured low-poly 3D cubes",
+    "No converging QTE circle clones"
+  ],
+  "summary": "Cyanotype white-ink architectural drafting",
+  "summaryZh": "蓝晒工程图纸与精密白线制图"
+}

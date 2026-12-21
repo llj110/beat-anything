@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#F5EFE2">
+<title>Funk Dispatch • The B-Side Press</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2318181F'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23FF4858'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23F5EFE2'/%3E%3C/svg%3E">
+<style>
+:root{--paper:#F5EFE2;--ink:#18181F;--red:#FF4858;--blue:#1E4DD8;--gold:#F5B427;--heavy:'Syne','Arial Black','Impact','PingFang SC',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:900 14px Arial,sans-serif;user-select:none;overscroll-behavior:none;overflow:hidden;touch-action:none}
+button,a{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;background:none;border:none;text-decoration:none;padding:0;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:3px dashed var(--blue);outline-offset:5px}
+button:disabled{cursor:wait}
+[hidden]{display:none!important}
+body.ba-notext .ba-text-hud { opacity: 0 !important; pointer-events: none !important; }
+#grain,#world,#frame{position:fixed;inset:0}
+#grain{width:100%;height:100%;pointer-events:none;z-index:10;mix-blend-mode:multiply;opacity:.29}
+#frame{transform-origin:0 0;pointer-events:none}
+#frame button{pointer-events:auto}
+body.ba-notext .ba-text-hud button{pointer-events:none!important}
+#world{touch-action:none}
+header,footer,.row,.icon,header a,header button,#ba-start-btn,.key,.best,.hint{display:flex;align-items:center}
+header,footer{position:fixed;left:4%;right:4%;justify-content:space-between;z-index:3}
+header{top:3.3vh;font-size:clamp(11px,1vw,17px);letter-spacing:1px}
+header .row{gap:clamp(14px,2vw,36px)}
+header button,header a{height:36px;gap:9px;letter-spacing:1px;text-transform:uppercase}
+header button:hover,header a:hover{color:var(--blue)}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;width:23px;height:23px;flex-shrink:0}
+#auto i{width:37px;height:21px;border-radius:18px;border:2px solid var(--ink);display:flex;align-items:center;padding:2px}
+#auto i:before{content:'';border-radius:50%;width:13px;height:13px;background:var(--ink);transition:transform .12s}
+#auto[aria-pressed=true] i{background:var(--gold)}
+#auto[aria-pressed=true] i:before{transform:translateX(16px)}
+#help svg{width:26px;height:26px}
+#cover{position:absolute;left:88px;top:110px;width:536px;height:630px}
+#logo{width:100%;height:345px;display:block;overflow:visible;transform:rotate(-5deg) skewX(-6deg);transform-origin:55% 56%}
+#strap{position:absolute;top:321px;left:62px;transform:rotate(-5deg);background:var(--gold);font:1000 25px var(--heavy);text-align:center;letter-spacing:4px;width:417px;line-height:50px;clip-path:polygon(0 6%,100% 0,97% 50%,100% 96%,0 100%,3% 50%)}
+#options{position:absolute;top:394px;width:100%}
+#options>.row{justify-content:space-between;font:900 14px Arial;letter-spacing:1.5px}
+.best{gap:8px;letter-spacing:1px;font-size:13px}
+.best svg{width:18px;height:18px}
+#best{font:bold 16px 'Courier New',monospace}
+#tiers{display:flex;gap:9px;margin:13px 0 22px}
+#tiers button{border:2.5px solid var(--ink);border-radius:5px;height:60px;flex:1;letter-spacing:.4px;font:900 15px var(--heavy);display:flex;gap:7px;align-items:center;justify-content:center}
+#tiers small{font:700 15px 'Courier New',monospace}
+#tiers button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#tiers button[aria-pressed=true] small{color:var(--gold)}
+#tiers button:hover{box-shadow:0 4px var(--ink);transform:translateY(-3px)}
+.cta{background:var(--red);border:3px solid var(--ink);border-radius:6px;box-shadow:5px 6px var(--ink);font:1000 26px var(--heavy);letter-spacing:.5px;padding:16px 28px}
+#ba-start-btn{width:100%;height:82px;justify-content:center;gap:18px;font-size:29px}
+#ba-start-btn svg{width:31px;height:31px;fill:var(--ink)}
+kbd{font:900 14px Arial;letter-spacing:1px;padding:5px 10px;border:2px solid;border-radius:5px;box-shadow:0 2px;margin-left:8px}
+.cta:hover{transform:translate(-1px,-2px);box-shadow:7px 8px var(--ink)}
+.cta:active{transform:translate(4px,5px);box-shadow:1px 1px var(--ink)}
+footer{bottom:3.2vh;border-top:2px solid;padding-top:1.6vh;letter-spacing:1px;font-size:clamp(10px,1vw,16px)}
+footer .row{gap:14px}footer svg{width:26px;height:26px}
+footer b{font-family:var(--heavy)}footer span{font-family:'Courier New',monospace;font-weight:bold}
+.swatches{width:45px;height:15px;background:linear-gradient(90deg,var(--blue) 33%,var(--red) 33% 67%,var(--gold) 67%)}
+#desk,#status{position:absolute;inset:0}
+#status{height:92px;top:93px;left:73px;right:73px;display:flex;justify-content:space-between;align-items:start}
+#score{font:900 38px var(--heavy);letter-spacing:1px}
+#chain{font:900 19px var(--heavy);text-align:right;padding-top:7px}
+#section{position:absolute;top:14px;left:50%;transform:translateX(-50%);letter-spacing:3px;text-transform:uppercase}
+.key{position:absolute;top:582px;width:290px;height:83px;justify-content:center;gap:15px;font:900 21px var(--heavy);letter-spacing:1px}
+.key kbd,#fever kbd{background:var(--paper);color:var(--ink);margin:0;font-size:18px;min-width:36px}
+.key:nth-of-type(2){color:var(--paper)}
+#fever{position:absolute;top:704px;left:512px;width:336px;height:60px;font:900 17px var(--heavy);padding-left:119px}
+#fever kbd{font-size:14px;min-width:0;margin-right:8px}
+#tip{position:absolute;bottom:8px;width:100%;text-align:center;font-size:17px;letter-spacing:.3px}
+#overlay{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:rgba(24,24,31,.55);padding:16px}
+.sheet{background:var(--paper);border:3px solid;padding:clamp(17px,3vw,44px);width:min(540px,95vw);max-height:94dvh;overflow:auto;touch-action:pan-y;box-shadow:9px 9px var(--ink);text-align:center}
+.sheet h2{font:1000 clamp(28px,5vw,49px)/1 var(--heavy);letter-spacing:-2px;margin:0 0 17px;text-transform:uppercase}
+.sheet .cta{font-size:18px;margin:12px 3px}
+.sheet p{margin:10px 0;font:600 15px/1.4 Arial}
+.sheet .guide{text-align:left;border-top:2px solid;padding-top:9px}
+.guide strong{display:block;font:900 15px var(--heavy);margin-bottom:3px}
+#close{display:block;margin:17px auto 0;text-decoration:underline;text-underline-offset:4px;text-transform:uppercase;letter-spacing:1px}
+#proof{width:150px;height:150px;transform:rotate(-5deg);box-shadow:3px 4px var(--ink);margin:5px}
+.eject #proof{animation:eject .58s cubic-bezier(.2,.86,.35,1.22) both}
+@keyframes eject{from{clip-path:inset(0 0 100%);transform:translateY(-18px) rotate(0deg)}to{clip-path:inset(-8%);transform:rotate(-5deg)}}
+#summary{display:grid;grid-template-columns:1fr 1fr;text-align:left;gap:10px 20px;margin:18px 0 6px;font-size:13px}
+#summary div{border-top:2px solid;padding-top:5px}
+#summary b{display:block;font:900 22px var(--heavy)}
+body.reverse{background:var(--ink)}body.reverse header,body.reverse #status,body.reverse #tip{color:var(--paper)}
+body.reverse #auto i{border-color:var(--paper)}
+body.reverse #auto:not([aria-pressed=true]) i:before{background:var(--paper)}
+body.portrait #cover{top:16px;left:52px}
+body.portrait #options{top:896px}
+body.portrait #tiers button{flex-direction:column;gap:0;font-size:18px;height:69px}
+body.portrait #tiers small{font-size:18px}
+body.portrait #tiers{margin-bottom:16px}
+body.portrait #ba-start-btn kbd{display:none}
+body.portrait #logo{transform:rotate(-4deg) skewX(-6deg) scale(.88);transform-origin:50% 0}
+body.portrait #strap{top:280px}
+body.portrait #status{top:25px;left:27px;right:27px}
+body.portrait #section{top:78px}
+body.portrait .key kbd{font-size:20px}
+body.portrait #fever{font-size:21px}
+body.portrait .key{top:807px;width:200px;height:105px;font-size:18px;flex-direction:column;gap:7px}
+body.portrait #fever{left:152px;top:964px}
+body.portrait #tip{bottom:50px;padding:0 40px;font-size:23px}
+@media(max-width:680px),(max-height:560px){
+header{top:1.2vh}header .row{gap:13px}header button,header a{gap:5px;letter-spacing:.3px}
+footer{bottom:1.8vh;padding-top:1vh;letter-spacing:0}footer .row{gap:6px}
+.optional{display:none}#options>.row{font-size:17px}.best{font-size:16px}
+}
+@media(max-height:480px){footer{display:none}header{top:0}header button,header a{height:28px}header svg{height:18px}}
+</style>
+</head>
+<body>
+<canvas id="world" aria-label="Vinyl print shop"></canvas>
+<header class="ba-text-hud">
+<a href="/beathub/"><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>BeatHub</a>
+<div class="row">
+<button id="auto" aria-pressed="false"><i></i>Auto-play</button>
+<button id="pause" aria-label="Pause" title="Pause (P)" hidden><svg viewBox="0 0 24 24"><path stroke-width="5" d="M7 5v14M17 5v14"/></svg></button>
+<button id="restart" aria-label="Restart" title="Restart (R)" hidden><svg viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6"/></svg></button>
+<button id="sound" aria-label="Mute sound" title="Sound"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M2 9h4l6-5v16l-6-5H2Z"/><path id="waves" d="M16 8q4 4 0 8m3-12q8 8 0 16"/></svg></button>
+<button id="help" title="How to play" aria-label="How to play"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 5 2.2c-1.5 1-2 1.2-2 2.3M12 17h.01"/></svg></button>
+</div></header>
+<main id="frame">
+<section id="cover" class="ba-text-hud">
+<svg id="logo" viewBox="0 0 536 345" role="img" aria-label="Funk Dispatch" fill-rule="evenodd" style="stroke:none">
+<g fill="#18181F">
+<path d="M0 0H119V45H54V73H110V116H54V184H0Z"/>
+<path d="M126 0H179V127Q179 145 191 145T203 127V0H256V125Q256 187 191 187T126 125Z"/>
+<path d="M265 0H316L349 85L346 0H393V184H343L308 97L312 184H265Z"/>
+<path d="M402 0H455V70L480 0H536L498 85L536 184H478L455 109V184H402Z"/>
+</g>
+<g fill="#1E4DD8" transform="translate(0 195) scale(1 .965)">
+<path d="M0 0H36Q73 0 73 42V110Q73 151 36 151H0ZM31 32V119H35Q42 119 42 109V43Q42 32 35 32Z"/>
+<path d="M79 0H111V151H79Z"/>
+<path d="M188 50H158V36Q158 27 152 27T146 36Q146 46 161 59Q189 81 189 108Q189 154 152 154Q116 154 116 115V97H146V114Q146 125 153 125T159 114Q159 103 143 90Q116 68 116 42Q116 -3 153 -3Q188 -3 188 36Z"/>
+<path d="M194 0H232Q266 0 266 40V60Q266 99 233 99H225V151H194ZM225 29V70H229Q236 70 236 61V38Q236 29 229 29Z"/>
+<path d="M278 0H323L341 151H309L307 123H292L290 151H259ZM295 95H305L300 40Z"/>
+<path d="M334 0H401V33H384V151H352V33H334Z"/>
+<path d="M474 67H444V38Q444 27 438 27T432 38V114Q432 125 438 125T444 114V84H474V111Q474 154 438 154T402 111V40Q402 -3 438 -3T474 40Z" transform="translate(39 0) scale(.91 1)"/>
+<path d="M478 0H504V57H516V0H544V151H516V91H504V151H478Z" transform="translate(10 0) scale(.967 1)"/>
+</g>
+</svg>
+<div id="strap">THE B-SIDE PRESS</div>
+<div id="options">
+<div class="row"><span>DIFFICULTY</span><span class="best"><svg viewBox="0 0 24 24"><path d="M6 3h12v5q0 7-6 7T6 8ZM6 5H2q0 6 5 6m11-6h4q0 6-5 6m-5 4v5m-5 1h10"/></svg>PERSONAL BEST <b id="best">—</b></span></div>
+<div id="tiers" role="group" aria-label="Difficulty">
+<button data-diff="standard" aria-pressed="true">STANDARD <small>1.0×</small></button>
+<button data-diff="master">MASTER <small>1.5×</small></button>
+<button data-diff="overclock">OVERCLOCK <small>2.0×</small></button>
+</div>
+<button class="cta" id="ba-start-btn" disabled><svg viewBox="0 0 24 24"><path d="M5 3L21 12 5 21Z"/></svg>START GAME <kbd>SPACE</kbd></button>
+</div>
+</section>
+<section id="desk" hidden>
+<div id="status" class="ba-text-hud"><span id="score"></span><span id="section"></span><span id="chain"></span></div>
+<button class="key ba-text-hud"><kbd>A</kbd> SCRATCH</button>
+<button class="key ba-text-hud"><kbd>SPACE</kbd> STAMP</button>
+<button class="key ba-text-hud"><kbd>D</kbd> HORN</button>
+<button id="fever" class="ba-text-hud"></button>
+<div id="tip" class="ba-text-hud"></div>
+</section>
+</main>
+<footer class="ba-text-hud">
+<div class="row"><svg viewBox="0 0 24 24" style="fill:currentColor"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5" fill="#FF4858" stroke="none"/><circle cx="12" cy="12" r="1" stroke="none"/></svg><b>FUNKORAMA</b><span> / Kevin MacLeod</span></div>
+<div class="row"><span>99 BPM &nbsp; / &nbsp; 01:16</span><i class="swatches optional"></i></div>
+</footer>
+<div id="overlay" class="ba-text-hud" hidden>
+<section class="sheet" role="dialog" aria-modal="true" aria-labelledby="headline">
+<h2 id="headline"></h2>
+<div id="guide" hidden>
+<p class="guide"><strong>01 &nbsp; A / ← &nbsp; SCRATCH</strong>Flick as the coral needle touches the record. Each catch fills one ink drop.</p>
+<p class="guide"><strong>02 &nbsp; SPACE / ↓ &nbsp; STAMP</strong>Flatten the rising label when it reaches the blue press. Each wet stamp turns ink into air.</p>
+<p class="guide"><strong>03 &nbsp; D / → &nbsp; HORN</strong>Toot when the ghost opens wide. Hold for a half-beat echo against twins, jackets and staples. Out of air? Tap twice.</p>
+<p class="guide"><strong>04 &nbsp; E / SHIFT &nbsp; FEVER</strong>Hit all three tools in eight beats without a miss. Spend the strip on the next downbeat for eight beats at ×8.</p>
+<p>Tap a station to play. Empty hits lock it for half a beat. P / Esc pauses. R restarts.</p>
+</div>
+<div id="results" hidden><canvas id="proof" width="450" height="450"></canvas><div id="summary"></div><p id="highlight"></p></div>
+<button id="continue" class="cta"></button>
+<button id="close">Title screen</button>
+</section>
+</div>
+<canvas id="grain"></canvas>
+<script type="module" src="./main.js"></script>
+</body></html>

@@ -1,0 +1,30 @@
+{
+  "id": "ouroboros-coil",
+  "version": "2.0.0",
+  "mode": "native-v2",
+  "entry": "game/index.html",
+  "stylePack": "blueprint-draft",
+  "title": "Ouroboros: The Missing Line",
+  "titleZh": "衔尾蛇·最后一笔",
+  "artist": "Kevin MacLeod / Custom ([Electro]_Ouroboros.mp3)",
+  "license": "CC BY 4.0 / Local Audio",
+  "genre": "Beat-steered Snake · Geometric capture puzzle",
+  "genreZh": "逐拍贪吃蛇 · 几何围捕解谜",
+  "mechanic": "Your head is a drafting nib. Your oldest joint is a brass tail clamp. Draw three sides of a rectangle and a dashed straightedge shows the missing fourth. Snap it shut to erase every fault inside. Try three steps east, two south, three west and a snap north for six squares at ×2. Spend two more beats heading south before turning west and the same stroke banks twelve at ×4. Watch the clamp. After sixteen links it follows you, one step per beat, pulling the starting point out from under your plan.",
+  "mechanicZh": "蛇头是绘图笔尖，蛇尾最老的关节是一枚黄铜夹。画出矩形的三条边，虚线尺就会标出最后一笔。合线瞬间，圈内的断层全部蒸发。试着向右走三格、向下两格、向左三格，再向上合线，围住六格拿到 ×2。如果向下多走两拍再左转，就能围住十二格拿到 ×4。盯紧尾夹，蛇身长满十六节后，尾夹每拍都会往前挪一格，原定的合线位置也会随之改变。",
+  "tagline": "Leave one side open. Let the fault in. Snap.",
+  "taglineZh": "留一边，等断层入围，合线！",
+  "audio": "audio.mp3",
+  "bpm": 108,
+  "duration": 76,
+  "key": "B minor",
+  "palette": {
+    "blueprintBg": "#0B1E33",
+    "gridLine": "#163554",
+    "draftInk": "#F2F7FC",
+    "redline": "#FF564A",
+    "brassGold": "#F4C152",
+    "cyanSignal": "#4AE3FF",
+    "muted": "#5A7D9E"
+  }
+}

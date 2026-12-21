@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Bit Quest · The Copper Ladle</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23ffb347' d='M5 0h6v6h2v2h2v6h-2v2H3v-2H1V8h2V6h2z'/%3E%3Cpath fill='%234ecdc4' d='M3 9h10v5H3z'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
+:root{--gold:#ffca65;--ivory:#fff0bf;--dark:#130e1a;--teal:#77efe0;--u:min(.208333vw,.37037vh)}
+body{margin:0;background:#100c18;color:var(--ivory);font:bold 15px 'Courier New',ui-monospace,monospace;overflow:hidden;touch-action:none}
+canvas,main{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated}
+main{pointer-events:none;--p:calc(var(--u)*1);font-size:calc(6 * var(--p))}
+button,a{font:inherit;cursor:pointer;color:inherit;background:none;border:0;padding:0;text-decoration:none;pointer-events:auto;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:2px solid #fff4ce;outline-offset:4px}
+button:hover,a:hover{color:white;filter:brightness(1.2)}
+button:active{translate:0 2px}
+[hidden]{display:none!important}
+body.ba-notext .ba-text-hud { opacity: 0 !important; pointer-events: none !important; }
+body.ba-notext .ba-text-hud *{pointer-events:none!important}
+nav,.back{position:absolute;top:max(14px,3.6vh);display:flex;gap:1em;align-items:center;font-size:clamp(13px,calc(5.5 * var(--p)),19px);text-shadow:0 2px 2px #110c15;letter-spacing:.06em}
+.back{left:3vw;height:2em;color:#ffdda3}
+nav{right:3vw}
+nav button{display:flex;gap:.52em;align-items:center;height:2em}
+nav svg,.back svg{height:1.1em;width:1.1em;fill:currentColor}
+#auto b{width:.68em;height:.68em;background:#594049;box-shadow:0 0 0 2px #1b121c,0 0 0 3px #bc8651}
+#auto[aria-pressed=true] b{background:var(--teal);box-shadow:0 0 10px #4ecdc4}
+#auto[aria-pressed=true]{color:var(--teal)}
+#title{text-align:center;position:absolute;inset:0;text-shadow:0 .12em #20121e}
+#logo{position:absolute;left:50%;transform:translateX(-50%);width:calc(298 * var(--p));height:auto;top:calc(50% - 98 * var(--p))}
+h1{position:absolute;margin:0;top:calc(50% - 33 * var(--p));width:100%;font-size:calc(9.4 * var(--p));letter-spacing:.22em;color:#ffcf77;text-indent:.22em}
+h1:before,h1:after{content:'◆';font-size:.65em;color:#e79446;display:inline-block;vertical-align:middle;margin:0 1.35em}
+#menu{position:absolute;top:calc(50% - 1 * var(--p));width:calc(212 * var(--p));left:50%;transform:translateX(-50%)}
+#tiers{display:flex;margin:auto;gap:calc(4 * var(--p));justify-content:center}
+#tiers button{flex:1;position:relative;font-size:calc(6.15 * var(--p));height:calc(25 * var(--p));letter-spacing:.06em;background:#1e1829f5;color:#c3adab;border:var(--p) solid #70504a;box-shadow:0 0 0 var(--p) #120e18}
+#tiers small{display:block;font-size:.94em;letter-spacing:.02em;margin-top:.26em;color:#ae9092}
+#tiers button[aria-pressed=true]{background:#4b2923;color:#ffdb83;border-color:#ffbc55;box-shadow:inset 0 0 0 var(--p) #77442a,0 0 0 var(--p) #1b1119}
+#tiers button[aria-pressed=true] small{color:#ffbb57}
+#tiers button[aria-pressed=true]:before{position:absolute;content:'';border:calc(2.5 * var(--p)) solid transparent;border-top-color:#ffc257;top:calc(-6 * var(--p));left:46%}
+.primary{position:relative;letter-spacing:.08em;font-size:calc(8.1 * var(--p));width:calc(149 * var(--p));height:calc(24 * var(--p));background:linear-gradient(#ffe39a 0 8%,#ffbf55 8% 49%,#ffae42 49% 90%,#cb692e 90%);color:#351a20!important;box-shadow:0 0 0 var(--p) #ffda75,0 calc(2 * var(--p)) 0 var(--p) #883921,0 var(--p) 0 calc(3 * var(--p)) #20101a,0 0 28px #e674251e;text-shadow:0 1px #ffe284}
+.primary:before,.primary:after{content:'◆';font-size:.55em;position:absolute;left:7%;top:37%;color:#904224}
+.primary:after{left:auto;right:7%}
+#ba-start-btn{margin-top:calc(12 * var(--p))}
+#best{margin-top:calc(11 * var(--p));color:#dfbaa0;font-size:calc(5.7 * var(--p));letter-spacing:.1em}
+#best strong{color:#ffd47d}
+#guide{position:absolute;bottom:4.4%;display:flex;justify-content:center;width:100%;gap:2.3em;align-items:center;font-size:clamp(12px,calc(5.55 * var(--p)),19px);color:#e8cba2;text-shadow:0 2px #140d16}
+kbd{font:inherit;display:inline-block;color:#ffdb88;margin-right:.5em;padding:.22em .46em;background:#33202a;border:1px solid #92603e;box-shadow:0 2px #6e4031}
+#stats{position:absolute;top:calc(50% - 125 * var(--p));left:50%;transform:translateX(-50%);text-align:center;color:var(--gold);font-size:calc(7.5 * var(--p));letter-spacing:.06em;text-shadow:0 2px #180d1b;white-space:nowrap}
+#stats span{color:var(--teal)}
+#hint{position:absolute;width:100%;text-align:center;bottom:calc(50% - 128 * var(--p));color:#ffdb98;text-shadow:0 2px #140c1a;font-size:max(12px,calc(5.6 * var(--p)))}
+#damage{position:absolute;color:#fff1bc;text-shadow:2px 2px #9e1839;font-size:1.65em;opacity:0}
+#fever{position:absolute;transform:translate(-50%,-50%);width:calc(34 * var(--p));height:calc(42 * var(--p))}
+#fever span{position:absolute;line-height:1;font-size:calc(8 * var(--p));padding:.12em .22em;background:#201324;color:var(--ivory);box-shadow:0 0 0 var(--p) #b97339;text-shadow:0 var(--p) #703228;pointer-events:none}
+#banked{left:calc(50% + 13 * var(--p));top:40%}
+#fever #stopper{left:50%;transform:translateX(-50%);bottom:calc(50% + 18 * var(--p));background:#ffce5b;color:#491d21;text-shadow:none}
+#stopper:after{content:'';position:absolute;left:40%;top:100%;border:calc(2 * var(--p)) solid transparent;border-top-color:#ffce5b}
+#fever[data-charged=true]{cursor:pointer}
+#fever[data-charged=false]{cursor:default}
+#payout{position:absolute;left:50%;top:calc(50% + 37 * var(--p));color:var(--gold);font-size:calc(7 * var(--p));text-shadow:0 var(--p) #1a0d1d,0 0 .4em #301628;white-space:nowrap}
+@media(max-aspect-ratio:3/2){#banked{left:50%;transform:translateX(-50%);top:calc(50% + 20 * var(--p))}}
+#overlay{position:absolute;inset:0;background:#0d0916ae;display:grid;place-items:center;pointer-events:auto}
+article{font-size:max(13px,calc(6 * var(--p)));width:min(92vw,34em);text-align:center;padding:2em;color:#ffe1a3;background:#241824;border:2px solid #d49853;box-shadow:0 0 0 5px #120e19, inset 0 0 0 5px #432831}
+h2{margin:0 0 .65em;letter-spacing:.08em;color:var(--gold);font-size:1.65em}
+article p{line-height:1.55;margin:1em 0;color:#f2d8bf}
+article .primary{margin:1em 0;font-size:1.16em;width:17em;height:2.8em}
+#home{display:block;margin:.5em auto;color:var(--teal)}
+#detail div{display:flex;justify-content:space-between;padding:.24em 0;border-bottom:1px dashed #785045}
+#detail strong{color:var(--teal)}
+@media (max-aspect-ratio:6/5){
+#guide{gap:.9em;flex-wrap:wrap;padding:0 8px}
+#stats{top:10%}#hint{bottom:6%;padding:0 1em}
+#tiers button{font-size:max(11px,calc(6.15 * var(--p)))}
+#best{font-size:max(11px,calc(5.7 * var(--p)))}
+}
+@media(max-height:490px){nav,.back,#guide,#hint{font-size:10px}article{font-size:10px;padding:1em}#guide{bottom:2%}nav,.back{top:2%}}
+@media(max-aspect-ratio:5/4){
+#title{transform:translateY(calc(-51 * var(--p)))}
+#guide{bottom:calc(3vh - 51 * var(--p));font-size:clamp(10px,3vw,16px)}
+#menu{width:calc(235 * var(--p))}
+#tiers button{font-size:calc(7.4 * var(--p));height:calc(29 * var(--p))}
+#best{font-size:calc(7.4 * var(--p))}
+#stats{top:calc(50% - 125 * var(--p))}
+#hint{bottom:calc(50% - 138 * var(--p))}
+}
+@media(max-aspect-ratio:3/4){
+#tiers button{font-size:calc(8.8 * var(--p));height:calc(34 * var(--p))}
+#menu{width:calc(276 * var(--p))}
+#ba-start-btn{width:calc(186 * var(--p));height:calc(32 * var(--p));font-size:calc(10 * var(--p))}
+#stats{font-size:calc(10 * var(--p));top:calc(50% - 132 * var(--p))}
+#hint{bottom:calc(50% - 155 * var(--p));font-size:14px}
+}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-label="The Copper Ladle workshop"></canvas>
+<main>
+<section id="title" class="ba-text-hud">
+<canvas id="logo" class="ba-text-hud" width="298" height="64" aria-label="Bit Quest"></canvas>
+<h1 class="ba-text-hud">THE COPPER LADLE</h1>
+<div id="menu" class="ba-text-hud">
+<div id="tiers" class="ba-text-hud" role="group" aria-label="Difficulty">
+<button class="ba-text-hud" data-tier="standard">STANDARD<small class="ba-text-hud">1.0×</small></button>
+<button class="ba-text-hud" data-tier="master">MASTER<small class="ba-text-hud">1.5×</small></button>
+<button class="ba-text-hud" data-tier="overclock">OVERCLOCK<small class="ba-text-hud">2.0×</small></button>
+</div>
+<button class="ba-text-hud primary" id="ba-start-btn">START BREWING</button>
+<div class="ba-text-hud" id="best">PERSONAL BEST <strong class="ba-text-hud">000000</strong></div>
+</div>
+<div class="ba-text-hud" id="guide"><span class="ba-text-hud"><kbd class="ba-text-hud">WASD / ↑←↓→</kbd>Hop on beat</span><span class="ba-text-hud"><kbd class="ba-text-hud">SPACE</kbd>Toss</span><span class="ba-text-hud"><kbd class="ba-text-hud">E / SHIFT</kbd>Fever</span></div>
+</section>
+<div id="stats" class="ba-text-hud" hidden></div>
+<div id="hint" class="ba-text-hud" hidden></div>
+<div id="damage" class="ba-text-hud">−10</div>
+<div id="payout" class="ba-text-hud" hidden></div>
+<button id="fever" aria-label="Cast Golden Elixir Fever" hidden>
+<span class="ba-text-hud" id="banked" hidden>×4</span>
+<span class="ba-text-hud" id="stopper" hidden>×8</span>
+</button>
+<div id="overlay" class="ba-text-hud" hidden>
+<article class="ba-text-hud">
+<h2 class="ba-text-hud"></h2>
+<div class="ba-text-hud" id="detail"></div>
+<button class="ba-text-hud primary" id="continue">RESUME</button>
+<button class="ba-text-hud" id="home">Return to title</button>
+</article>
+</div>
+<a href="/beathub/" class="back ba-text-hud"><svg viewBox="0 0 16 16"><path d="M7 2h3v2H8v2H6v1h9v2H6v1h2v2h2v2H7v-2H5v-2H3V9H1V7h2V6h2V4h2z"/></svg>&nbsp;BEATHUB</a>
+<nav class="ba-text-hud" aria-label="Game controls">
+<button class="ba-text-hud" id="auto" aria-pressed="false"><b></b>AUTO-PLAY</button>
+<button class="ba-text-hud" id="pause" aria-label="Pause or resume" title="Pause / Resume (P)" hidden><svg viewBox="0 0 16 16"><path d="M3 2h4v12H3zM10 2h4v12h-4z"/></svg></button>
+<button class="ba-text-hud" id="restart" aria-label="Restart" title="Restart (R)" hidden><svg viewBox="0 0 16 16"><path d="M1 1h2v3h2V2h7v2h2v2h1v6h-2v2H5v-2H3v-2h3v2h5v-2h2V6h-2V4H6v2h2v2H1z"/></svg></button>
+</nav>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Cloud Dancer · Browser checks</title>
+<link rel="icon" href="data:," />
+<style>
+  body {
+    margin: 2em;
+    background: #1b1938;
+    color: #fff2d6;
+    font:
+      16px Georgia,
+      serif;
+  }
+  iframe {
+    display: block;
+    border: 0;
+    width: min(100%, 1080px);
+    aspect-ratio: 16 / 9;
+    margin-top: 1.2em;
+  }
+  output {
+    margin-left: 1em;
+  }
+</style>
+<button disabled>Run checks</button>
+<output>Loading Cloud Dancer…</output>
+<iframe src="./index.html?auto=1" title="Cloud Dancer"></iframe>
+<script type="module">
+  // Open via the local BeatHub server. Every attempt starts as an exhibition
+  // so testing the controls cannot overwrite a player's personal best.
+  const game = document.querySelector('iframe').contentWindow;
+  const status = document.querySelector('output');
+  const button = document.querySelector('button');
+  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  const errors = [];
+  async function until(predicate, label) {
+    const deadline = performance.now() + 5500;
+    while (!predicate() && performance.now() < deadline) await sleep(40);
+    if (!predicate()) throw Error(label);
+  }
+  await until(() => game.__BA_GAME__, 'SDK initialization');
+  const api = game.__BA_GAME__;
+  const state = api.getState;
+  const click = (selector) => game.document.querySelector(selector).click();
+  const down = (code) => game.dispatchEvent(new KeyboardEvent('keydown', { code }));
+  const up = (code) => game.dispatchEvent(new KeyboardEvent('keyup', { code }));
+  game.addEventListener('error', (e) => errors.push(e.message));
+  game.addEventListener('unhandledrejection', (e) => errors.push(String(e.reason)));
+  const logError = game.console.error.bind(game.console);
+  game.console.error = (...args) => {
+    errors.push(args.join(' '));
+    logError(...args);
+  };
+  status.textContent = 'Ready';
+  button.disabled = false;
+  button.onclick = async () => {
+    button.disabled = true;
+    const checks = [];
+    function check(ok, label) {
+      if (errors.length) throw Error(errors.join(', '));
+      if (!ok) throw Error(label);
+      checks.push(label);
+      status.textContent = checks.join(' · ');
+    }
+    try {
+      let hazards = 0,
+        windowSec = Infinity;
+      for (const id of ['standard', 'master', 'overclock']) {
+        click('[data-diff=' + id + ']');
+        const s = state();
+        check(s.difficulty === id && s.hazards > hazards && s.landingWindow < windowSec, id);
+        hazards = s.hazards;
+        windowSec = s.landingWindow;
+      }
+      click('[data-diff=standard]');
+      click('#mute');
+      await api.start();
+      await sleep(250);
+      down('Escape');
+      check(state().state === 'paused', 'pause');
+      await api.resume();
+      check(state().state === 'playing', 'resume');
+      api.setNoText(true);
+      check(game.document.body.classList.contains('ba-notext'), 'no text');
+      api.seek(16.72);
+      await until(() => state().archGrinds === 1, 'arch');
+      check(state().riskMultiplier === 2, 'grind');
+      api.seek(19.5);
+      await until(() => state().diveShatters === 1, 'pillar');
+      check(state().flips >= 2, 'flip and slam');
+      api.seek(36.88);
+      await until(() => state().rings === 3, 'rings');
+      check(state().riskMultiplier === 8 && state().misses === 0, '×8');
+      api.setNoText(false);
+      api.seek(73.35);
+      await until(() => state().state === 'finished', 'finish');
+      check(!game.document.getElementById('results').hidden, 'results');
+      click('#change');
+      check(state().state === 'ready', 'title');
+      await api.restart();
+      api.setAutoPlay(false);
+      down('Space');
+      await sleep(200);
+      down('ArrowDown');
+      check(state().diving, 'manual dive');
+      up('ArrowDown');
+      up('Space');
+      api.setAutoPlay(true);
+      await api.restart();
+      api.setAutoPlay(false);
+      await until(() => state().songTime >= 3.5, 'idle clock');
+      check(!state().hits && state().health < 100 && state().misses > 0, 'idle damage');
+      api.pause();
+      status.textContent = 'PASS · ' + checks.join(' · ') + ' · 0 errors';
+    } catch (error) {
+      api.pause();
+      status.textContent = 'FAIL · ' + error.message;
+    }
+  };
+</script>
