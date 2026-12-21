@@ -6,6 +6,8 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { verifyTrackV2, computeBuildId } from '../evaluation/verify-v2.mjs';
 import { runFullV2Pipeline, runIterateV2, runVlmArtCritic, findPythonWithLibrosa } from '../pipeline/StudioPipeline.mjs';
+import { runModTrack } from '../pipeline/ModEngine.mjs';
+import { exportTrack } from '../pipeline/Exporter.mjs';
 import { buildPortableEnv, listAvailableAgents } from '../pipeline/AgentRunner.mjs';
 import { runArena } from '../agent-api/baselines/arena.mjs';
 
@@ -372,6 +374,9 @@ function cmdDoctor() {
   console.log(`FFmpeg:         ${ff.status === 0 ? ff.stdout.trim() : 'MISSING'}`);
   console.log(`Coding Agents:  ${agents.map((a) => `${a.id}:${a.available ? 'OK' : 'not installed'}`).join(' | ')}`);
   console.log(`Style Packs:    ${fs.readdirSync(path.join(ROOT, 'modes/style-packs')).filter((f) => f.endsWith('.json')).sort().join(', ')}`);
+  const skillsDir = path.join(ROOT, 'modes/skills');
+  const skills = fs.existsSync(skillsDir) ? fs.readdirSync(skillsDir).filter((d) => fs.existsSync(path.join(skillsDir, d, 'SKILL.md'))).sort() : [];
+  console.log(`Studio Skills:  ${skills.join(', ')} (Modes: native, guided)`);
 }
 
 function getFlag(args, name, fallback = null) {
@@ -427,11 +432,57 @@ async function main() {
       stylePackId,
       userPrompt,
       agent,
+      mode: getFlag(args, '--mode', 'native'),
+      stopAfter: getFlag(args, '--stop-after', null),
       runCritic: !args.includes('--no-critic'),
       autoPolish: !args.includes('--no-polish'),
     });
     cmdPublish();
-    process.exit(job.verified ? 0 : 1);
+    process.exit(job.verified || getFlag(args, '--stop-after', null) ? 0 : 1);
+  } else if (cmd === 'mod') {
+    const sourceTrackId = args[1];
+    if (!sourceTrackId) {
+      console.error('Usage: ba mod <track-id> "<mod-brief>" [--id <new-slug>] [--speed <mult>] [--fast] [--agent auto|codex|claude|gemini]');
+      process.exit(1);
+    }
+    const targetId = getFlag(args, '--id', null);
+    const speedScale = Number(getFlag(args, '--speed', '1')) || 1;
+    const agent = getFlag(args, '--agent', 'auto');
+    const fast = args.includes('--fast');
+    const noVerify = args.includes('--no-verify');
+    const skipFlags = new Set(['--id', '--speed', '--agent']);
+    const briefTokens = [];
+    for (let i = 2; i < args.length; i++) {
+      if (skipFlags.has(args[i])) { i++; continue; }
+      if (args[i] === '--fast' || args[i] === '--no-verify') continue;
+      briefTokens.push(args[i]);
+    }
+    const modBrief = briefTokens.join(' ') || 'Overclock remix variant';
+    const res = await runModTrack(ROOT, {
+      sourceTrackId,
+      modBrief,
+      targetId,
+      speedScale,
+      fast,
+      agent,
+      verify: !noVerify,
+      onLog: console.log,
+    });
+    cmdPublish();
+    console.log(`\n✓ Mod ready: tracks/${res.modId} (verified=${res.verified})`);
+    process.exit(0);
+  } else if (cmd === 'export') {
+    const trackId = args[1];
+    if (!trackId) {
+      console.error('Usage: ba export <track-id> [--format bundle|single-html] [--out <dir>]');
+      process.exit(1);
+    }
+    const format = getFlag(args, '--format', 'bundle');
+    const outDir = getFlag(args, '--out', null);
+    const res = exportTrack(ROOT, trackId, { format, outDir });
+    console.log(`✓ Exported tracks/${trackId} (${res.format}) -> ${res.outputPath}`);
+    if (res.note) console.log(`  Note: ${res.note}`);
+    process.exit(0);
   } else if (cmd === 'verify') {
     const targets = args.includes('--all')
       ? fs.readdirSync(path.join(ROOT, 'tracks')).filter((d) => fs.existsSync(path.join(ROOT, 'tracks', d, 'manifest.json')))
@@ -481,13 +532,16 @@ async function main() {
   } else {
     console.log(`Beat-Anything v2 Studio CLI
 Usage:
-  ba doctor                                          Check environment, Agents & Style Packs
-  ba create <song.mp3> [--style <pack>] [--agent ..] Run full 5-stage pipeline (codex/claude/gemini)
+  ba doctor                                          Check environment, Agents, Style Packs & Skills
+  ba create <song.mp3> [--mode native|guided]        Run 5-stage pipeline (codex/claude/gemini)
+  ba mod <id> "<brief>" [--speed 1.25] [--fast]      Fork & mod an existing game into a new variant
+  ba export <id> [--format bundle|single-html]       Export standalone itch.io bundle or single offline HTML
   ba verify <id> | --all                             Run 8-gate verification + No-Text + preview.gif
   ba critic <id> [--agent auto|codex|claude|gemini]  Run Independent VLM Art & Game-Feel Critic
   ba iterate <id> "<feedback>" [--agent ...]         Run Human-in-the-Loop polish round
+  ba arena <id>                                      Run JS deterministic Q-Learning RL benchmark
   ba publish                                         Rebuild registry.json
-  ba hub [--port 4173]                               Launch Gallery-Grade BeatHub + Live 5-Stage Studio`);
+  ba hub [--port 4173]                               Launch BeatHub + BYOS Remix + Live 5-Stage Studio`);
   }
 }
 

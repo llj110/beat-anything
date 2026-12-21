@@ -1,14 +1,13 @@
 # Changelog
 
-All notable changes to Beat-Anything are documented in this file.
+## v2.1.0 — 2026-12-22
 
-## [2.0.0] - 2026-12-22
+- **Zero-Install Browser BYOS (`BrowserBeatAnalyzer.js`)**: Drop any local MP3/WAV into BeatHub (even on static GitHub Pages) to extract BPM, beats, energy curves, and drops in <1s via WebAudio + IndexedDB and remix all 23 standalone games instantly.
+- **3 Flagship Three.js WebGL 3D Games + 9th Style Pack (`neon-spatial-3d`)**: Added `warp-corridor`, `coral-abyss-3d`, and `monolith-orbit-3d` — all passing **8/8 automated gates** on real headless WebGL.
+- **BeatSDK v2.1 Upgrades**: Global **Audio Offset Calibration (`±250ms`)** with live 120 BPM tap-calibrator modal in BeatHub, universal **Touch Controls** on mobile/tablet, universal **Gamepad API** bridge, and **Fever Burst** overdrive helpers.
+- **Guided Mode, Modular Studio Skills, `ba mod` & `ba export`**: Added `modes/guided/SKILL.md`, 5 specialized skills in `modes/skills/`, `ModEngine.mjs` (`ba mod` for rule/speed remixing), and `Exporter.mjs` (`ba export` for itch.io bundles & standalone offline HTML).
+- **Gymnasium Python RL & Live Arena Spectator**: Upgraded `beat_env.py` for `gymnasium.Env`, added 4-algorithm Python benchmark (`train_baselines.py`: Random / Q-Learning / REINFORCE PG / Greedy Oracle), and embedded an interactive **Live AI vs Random Spectator** in BeatHub.
 
-### Added
-- **5-Stage Multi-Agent Harness** (`harness/pipeline/StudioPipeline.mjs` & `AgentRunner.mjs`) supporting **OpenAI Codex CLI**, **Claude Code CLI**, and **Gemini CLI** with automatic detection (`--agent auto|codex|claude|gemini`).
-- **Headless Runtime & Foley Synth** (`harness/core/sdk/BeatSDK.js` & `BeatAudioFX.js`) with WebAudio + FFT clock, Librosa beat/section/drop events, 3 difficulty tiers (`Standard 1.0×` / `Master 1.5×` / `Overclock 2.0×`), 4-phase intensity curve, risk multiplier (`×1 → ×8`), and `localStorage` Personal Best + grading.
-- **8 Visual Style Packs** (`modes/style-packs/*.json`): `amber-noir-pixel`, `bauhaus-kinetic`, `blueprint-draft`, `botanical-stained-glass`, `monument-silhouette`, `obsidian-monolith`, `risograph-pop`, and `sumi-ukiyo`.
-- **8-Gate Automated Verification** (`harness/evaluation/verify-v2.mjs`) on isolated Playwright `chrome-headless-shell`: blueprint spec, beat sync, counterfactual ground-truth, live controls, 3s idle anti-dominance, 4-frame + `preview.gif` capture, independent multimodal critic review, and deterministic RL Q-Learning generalization.
-- **20 Original Launch Games** across all 8 Style Packs in `tracks/`.
-- **BeatHub Gallery & 5-Stage Web Studio** (`beathub/`) supporting both local live generation (`npm run hub`) and zero-backend static hosting (`vercel.json`).
-- **Agent-Native RL Arena** (`harness/agent-api/`) with unified JS & Python environments and Random / Reactive / Q-Learning / Oracle baselines.
+## v2.0.0 — 2026-12-21
+
+- Launched Beat-Anything v2 with 20 standalone art-directed rhythm games across 8 Style Packs, 5-stage multi-agent harness (`codex` / `claude` / `gemini`), 8-gate Playwright verification + VLM Art Critic, BeatHub showcase, GitHub Pages subpath portability, and automated CI test suite.

@@ -1,0 +1,164 @@
+{
+  "trackId": "coral-abyss-3d",
+  "buildId": "b4e5c1a38d",
+  "version": "2.0.0",
+  "stylePack": "botanical-stained-glass",
+  "title": "Coral Abyss 3D",
+  "verifiedAt": "2026-12-21T18:44:51.874Z",
+  "allPassed": true,
+  "gates": {
+    "blueprint": {
+      "pass": true,
+      "stylePack": "botanical-stained-glass",
+      "genre": "3D Reef Glider",
+      "hasAllFields": true
+    },
+    "sync": {
+      "pass": true,
+      "noteCount": 183,
+      "hyperNoteCount": 210,
+      "syncRate": 100,
+      "meanErrorMs": 0
+    },
+    "groundTruth": {
+      "pass": true,
+      "realSyncRate": 100,
+      "counterfactualSyncRate": 0,
+      "deltaPct": 100
+    },
+    "controls": {
+      "pass": true,
+      "consoleErrors": [],
+      "startedState": "playing",
+      "pausedState": "paused",
+      "resumedState": "playing",
+      "restartedTime": 0.1787,
+      "autoPlayHits": 7
+    },
+    "antiDominance": {
+      "pass": true,
+      "idleDurationSec": 3,
+      "idleMisses": 5,
+      "idleHits": 0,
+      "idleHealth": 55,
+      "autoPlayHits": 7,
+      "verdict": "non-degenerate"
+    },
+    "visuals": {
+      "pass": true,
+      "frameCount": 197,
+      "animationByteDiffRatio": 0.9926,
+      "verseToDropDiffRatio": 0.9926,
+      "noTextBytes": 47250,
+      "previewGif": "qa/preview.gif",
+      "screenshots": [
+        "qa/shot-title.png",
+        "qa/shot-verse.png",
+        "qa/shot-drop.png",
+        "qa/shot-notext.png"
+      ]
+    },
+    "visualJudge": {
+      "pass": true,
+      "verdict": "approve",
+      "canvasMetrics": {
+        "meanLum": 0.182,
+        "contrastStd": 0.152,
+        "colorfulness": 0.797,
+        "litCoverage": 1
+      },
+      "verseToDropShift": 0.9926,
+      "vlmCritic": null
+    },
+    "mastery": {
+      "pass": true,
+      "deterministic": true,
+      "masteryGain": 91.72,
+      "policies": {
+        "random": {
+          "score": 24100,
+          "accuracy": 8.28,
+          "maxCombo": 6,
+          "counts": {
+            "PERFECT": 12,
+            "GREAT": 11,
+            "GOOD": 11,
+            "MISS": 35
+          },
+          "falsePresses": 455,
+          "totalNotes": 69,
+          "totalReward": -72.15
+        },
+        "reactive": {
+          "score": 50400,
+          "accuracy": 74.84,
+          "maxCombo": 69,
+          "counts": {
+            "PERFECT": 7,
+            "GREAT": 62,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 69,
+          "totalReward": 50.4
+        },
+        "qLearning": {
+          "score": 69000,
+          "accuracy": 100,
+          "maxCombo": 69,
+          "counts": {
+            "PERFECT": 69,
+            "GREAT": 0,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 69,
+          "totalReward": 69
+        },
+        "oracle": {
+          "score": 69000,
+          "accuracy": 100,
+          "maxCombo": 69,
+          "counts": {
+            "PERFECT": 69,
+            "GREAT": 0,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 69,
+          "totalReward": 69
+        }
+      },
+      "learningCurve": [
+        {
+          "episode": 0,
+          "accuracy": 0,
+          "score": 0
+        },
+        {
+          "episode": 2,
+          "accuracy": 100,
+          "score": 69000
+        },
+        {
+          "episode": 5,
+          "accuracy": 100,
+          "score": 69000
+        },
+        {
+          "episode": 10,
+          "accuracy": 100,
+          "score": 69000
+        },
+        {
+          "episode": 22,
+          "accuracy": 100,
+          "score": 69000
+        }
+      ]
+    }
+  }
+}

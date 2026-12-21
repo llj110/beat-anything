@@ -160,7 +160,7 @@ export async function verifyTrackV2(rootDir, trackId, options = {}) {
   try {
     const launchOpts = {
       headless: true,
-      args: ['--use-gl=angle', '--enable-webgl', '--ignore-gpu-blocklist'],
+      args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'],
     };
     const chromeBin = findChromeBinary();
     if (chromeBin) launchOpts.executablePath = chromeBin;

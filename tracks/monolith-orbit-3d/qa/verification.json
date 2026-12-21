@@ -1,0 +1,164 @@
+{
+  "trackId": "monolith-orbit-3d",
+  "buildId": "d3e0252a5c",
+  "version": "2.0.0",
+  "stylePack": "obsidian-monolith",
+  "title": "Monolith Orbit 3D",
+  "verifiedAt": "2026-12-21T18:45:04.055Z",
+  "allPassed": true,
+  "gates": {
+    "blueprint": {
+      "pass": true,
+      "stylePack": "obsidian-monolith",
+      "genre": "3D Orbital Citadel Defense",
+      "hasAllFields": true
+    },
+    "sync": {
+      "pass": true,
+      "noteCount": 211,
+      "hyperNoteCount": 257,
+      "syncRate": 100,
+      "meanErrorMs": 0
+    },
+    "groundTruth": {
+      "pass": true,
+      "realSyncRate": 100,
+      "counterfactualSyncRate": 0,
+      "deltaPct": 100
+    },
+    "controls": {
+      "pass": true,
+      "consoleErrors": [],
+      "startedState": "playing",
+      "pausedState": "paused",
+      "resumedState": "playing",
+      "restartedTime": 0.168,
+      "autoPlayHits": 9
+    },
+    "antiDominance": {
+      "pass": true,
+      "idleDurationSec": 3,
+      "idleMisses": 4,
+      "idleHits": 2,
+      "idleHealth": 69,
+      "autoPlayHits": 9,
+      "verdict": "non-degenerate"
+    },
+    "visuals": {
+      "pass": true,
+      "frameCount": 197,
+      "animationByteDiffRatio": 0.9935,
+      "verseToDropDiffRatio": 0.9931,
+      "noTextBytes": 53958,
+      "previewGif": "qa/preview.gif",
+      "screenshots": [
+        "qa/shot-title.png",
+        "qa/shot-verse.png",
+        "qa/shot-drop.png",
+        "qa/shot-notext.png"
+      ]
+    },
+    "visualJudge": {
+      "pass": true,
+      "verdict": "approve",
+      "canvasMetrics": {
+        "meanLum": 0.205,
+        "contrastStd": 0.084,
+        "colorfulness": 0.493,
+        "litCoverage": 1
+      },
+      "verseToDropShift": 0.9931,
+      "vlmCritic": null
+    },
+    "mastery": {
+      "pass": true,
+      "deterministic": true,
+      "masteryGain": 91.71,
+      "policies": {
+        "random": {
+          "score": 23600,
+          "accuracy": 8.29,
+          "maxCombo": 6,
+          "counts": {
+            "PERFECT": 11,
+            "GREAT": 10,
+            "GOOD": 14,
+            "MISS": 26
+          },
+          "falsePresses": 459,
+          "totalNotes": 61,
+          "totalReward": -66.05
+        },
+        "reactive": {
+          "score": 45100,
+          "accuracy": 75.67,
+          "maxCombo": 61,
+          "counts": {
+            "PERFECT": 8,
+            "GREAT": 53,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 61,
+          "totalReward": 45.1
+        },
+        "qLearning": {
+          "score": 61000,
+          "accuracy": 100,
+          "maxCombo": 61,
+          "counts": {
+            "PERFECT": 61,
+            "GREAT": 0,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 61,
+          "totalReward": 61
+        },
+        "oracle": {
+          "score": 61000,
+          "accuracy": 100,
+          "maxCombo": 61,
+          "counts": {
+            "PERFECT": 61,
+            "GREAT": 0,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 61,
+          "totalReward": 61
+        }
+      },
+      "learningCurve": [
+        {
+          "episode": 0,
+          "accuracy": 0,
+          "score": 0
+        },
+        {
+          "episode": 2,
+          "accuracy": 100,
+          "score": 61000
+        },
+        {
+          "episode": 5,
+          "accuracy": 100,
+          "score": 61000
+        },
+        {
+          "episode": 10,
+          "accuracy": 100,
+          "score": 61000
+        },
+        {
+          "episode": 22,
+          "accuracy": 100,
+          "score": 61000
+        }
+      ]
+    }
+  }
+}

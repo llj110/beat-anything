@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "coral-abyss-3d",
+  "title": "Coral Abyss 3D",
+  "titleZh": "深海珊瑚圣殿 3D",
+  "tagline": "Glide a bioluminescent 3D manta through stained-glass coral arches and shatter abyssal mines with sonar.",
+  "taglineZh": "驾驶发光 3D 魔鬼鱼穿梭彩绘玻璃深海珊瑚峡谷，声呐震碎水雷并唤醒高潮极光。",
+  "stylePack": "botanical-stained-glass",
+  "genre": "3D Reef Glider",
+  "genreZh": "3D 深海滑翔",
+  "mechanic": "3D Coral Current Glide + Sonar Shatter + Bioluminescent Bloom Fever",
+  "mechanicZh": "三维洋流滑翔 + 声呐破雷 + 深海极光爆气",
+  "bpm": 99,
+  "key": "C major",
+  "duration": 76,
+  "sourceName": "[Trance]_Blippy_Trance.mp3",
+  "entry": "game/index.html",
+  "renderer": "Three.js WebGL 3D",
+  "createdAt": "2026-12-22T02:39:00.000Z"
+}

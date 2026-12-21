@@ -101,7 +101,7 @@ export async function runVlmArtCritic(rootDir, trackId, onLog = () => {}, agent 
 export async function runFullV2Pipeline(
   rootDir,
   job,
-  { audioSourcePath, sourceName, stylePackId = 'auto', userPrompt = '', agent = 'auto', runCritic = true, autoPolish = true }
+  { audioSourcePath, sourceName, stylePackId = 'auto', userPrompt = '', agent = 'auto', mode = 'native', stopAfter = null, runCritic = true, autoPolish = true }
 ) {
   const py = findPythonWithLibrosa();
   if (!py) throw new Error('Python with librosa not found. Run `npm run setup` or `pip install -r requirements.txt`.');
@@ -201,6 +201,14 @@ export async function runFullV2Pipeline(
   };
   fs.writeFileSync(path.join(trackDir, 'manifest.json'), JSON.stringify(manifest, null, 2));
   log(`[2/5] Blueprint approved: "${manifest.title} / ${manifest.titleZh}" (${manifest.stylePack} · ${manifest.genreZh})`);
+
+  if (stopAfter === 'blueprint' || (mode === 'guided' && stopAfter !== 'none')) {
+    log(`[guided] Paused after Stage 2 Blueprint. Review tracks/${job.trackId}/design/blueprint.json and continue with --stop-after none.`);
+    job.stage = 'blueprint_ready';
+    job.title = manifest.title;
+    job.titleZh = manifest.titleZh;
+    return { trackId: job.trackId, stage: 'blueprint_ready', blueprint };
+  }
 
   // === STAGE 3: STANDALONE ART-DIRECTED GAME BUILD ===
   job.stage = 'building';

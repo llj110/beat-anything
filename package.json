@@ -1,7 +1,7 @@
 {
   "name": "beat-anything",
-  "version": "2.0.0",
-  "description": "Beat-Anything v2: One song in, one art-directed playable HTML5 rhythm game out — powered by Librosa, a 5-stage multi-agent Harness, 8 curated Style Packs, 8-gate + VLM Art Critic verification, and an RL Agent Arena.",
+  "version": "2.1.0",
+  "description": "Beat-Anything v2.1: Drop any song, play a bespoke 2D or Three.js 3D browser game — featuring zero-install WebAudio BYOS remix, 9 Style Packs, Native/Guided multi-agent harness, ba mod & export, 8-gate + VLM Critic, and Gymnasium RL Arena.",
   "type": "module",
   "bin": {
     "ba": "./harness/cli/ba.mjs",
@@ -14,6 +14,8 @@
     "hub": "node harness/cli/ba.mjs hub --port 4173",
     "verify": "node harness/cli/ba.mjs verify --all",
     "verify:all": "node harness/cli/ba.mjs verify --all",
+    "mod": "node harness/cli/ba.mjs mod",
+    "export": "node harness/cli/ba.mjs export",
     "publish": "node harness/cli/ba.mjs publish"
   },
   "keywords": [

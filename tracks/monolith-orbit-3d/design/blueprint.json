@@ -1,0 +1,24 @@
+{
+  "title": "Monolith Orbit 3D",
+  "titleZh": "黑曜星环 3D",
+  "tagline": "Command a 3D Brutalist orbital rail-shield around a molten planetoid, parrying crimson lances on the beat.",
+  "taglineZh": "操控 3D 黑曜石星环防御炮台，随重拍拦截四向陨石长矛并在高潮触发熔金日食。",
+  "stylePack": "obsidian-monolith",
+  "genre": "3D Orbital Citadel Defense",
+  "genreZh": "3D 星环防御",
+  "mechanic": "360° 3D Orbital Quadrant Shield + Shockwave Parry + Eclipse Fever",
+  "mechanicZh": "四象限 3D 轨道盾阵 + 冲击波格挡 + 熔金日食爆气",
+  "coreLoop": "Snap the 3D molten Aegis turret across North/East/South/West orbital quadrants (Arrow/WASD) as crimson obsidian lances converge on the golden citadel ring, trigger Space Shockwave Parry against Heavy Meteor Cores, and unleash Solar Eclipse Fever (Shift).",
+  "controls": "Arrow / WASD: Snap Orbital Quadrant · Space: Shockwave Parry · Shift: Eclipse Fever · Esc: Pause",
+  "controlsZh": "方向键 / WASD：切换四象限星环盾 · Space：冲击波弹反 · Shift：日食爆气 · Esc：暂停",
+  "foleyPlan": "Forged anvil clangs on orbital blocks, sub-tectonic boom on Meteor Parries, molten roar on Drops.",
+  "verseToDropShift": "Drop fractures the central obsidian planetoid to expose a blazing molten solar core, tilts the 3D orbital camera dynamically, and erupts ember rings.",
+  "antiDominanceRule": "Lances strike from all 4 orbital directions on real beats and heavy meteors require Space Shockwave Parry; staying idle drains citadel integrity.",
+  "palette": {
+    "obsidian": "#08080A",
+    "basalt": "#16161C",
+    "boneChalk": "#ECE6DB",
+    "moltenGold": "#F0942E",
+    "crimsonCore": "#DF2935"
+  }
+}

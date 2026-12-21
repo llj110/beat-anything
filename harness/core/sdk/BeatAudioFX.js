@@ -153,4 +153,18 @@ export class BeatAudioFX {
     osc.start(t);
     osc.stop(t + 0.2);
   }
+
+  playHit(vol = 0.22, pitchScale = 1.0) {
+    this.playChime(Math.round((pitchScale - 0.8) * 6), Math.min(0.24, vol * 0.7));
+    this.playDrum(90 * pitchScale, Math.min(0.26, vol * 0.65));
+  }
+
+  playMiss(vol = 0.2) {
+    this.playDamage(vol);
+  }
+
+  playDrop(vol = 0.28) {
+    this.playDrum(58, vol);
+    this.playWhoosh(vol * 0.7, 0.28);
+  }
 }

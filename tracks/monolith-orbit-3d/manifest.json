@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "monolith-orbit-3d",
+  "title": "Monolith Orbit 3D",
+  "titleZh": "黑曜星环 3D",
+  "tagline": "Command a 3D Brutalist orbital rail-shield around a molten planetoid, parrying crimson lances on the beat.",
+  "taglineZh": "操控 3D 黑曜石星环防御炮台，随重拍拦截四向陨石长矛并在高潮触发熔金日食。",
+  "stylePack": "obsidian-monolith",
+  "genre": "3D Orbital Citadel Defense",
+  "genreZh": "3D 星环防御",
+  "mechanic": "360° 3D Orbital Quadrant Shield + Shockwave Parry + Eclipse Fever",
+  "mechanicZh": "四象限 3D 轨道盾阵 + 冲击波格挡 + 熔金日食爆气",
+  "bpm": 123,
+  "key": "F major",
+  "duration": 76,
+  "sourceName": "[EDM]_Raving_Energy.mp3",
+  "entry": "game/index.html",
+  "renderer": "Three.js WebGL 3D",
+  "createdAt": "2026-12-22T02:40:00.000Z"
+}

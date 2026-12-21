@@ -1,5 +1,5 @@
 {
-  "count": 8,
+  "count": 9,
   "packs": [
     {
       "id": "amber-noir-pixel",
@@ -151,6 +151,34 @@
       ],
       "summary": "Atmospheric dusk-to-aurora silhouette parallax",
       "summaryZh": "暮色极光多层剪影视差"
+    },
+    {
+      "id": "neon-spatial-3d",
+      "name": "Spatial Prism 3D & Volumetric Horizon",
+      "nameZh": "三维棱镜空间与体积地平线",
+      "renderer": "Three.js WebGL 3D perspective camera, volumetric wireframes, banking roll physics & real-time dynamic lights",
+      "palette": {
+        "voidIndigo": "#070913",
+        "deepCobalt": "#10182E",
+        "iceCyan": "#4DF0FF",
+        "solarAmber": "#FFB648",
+        "coralPulse": "#FF4F6D",
+        "ivoryGlow": "#F4F6FF"
+      },
+      "typography": "'Space Grotesk', 'SF Pro Display', sans-serif (crisp geometric telemetry, minimalist floating numbers)",
+      "artRules": [
+        "True 3D WebGL depth with perspective camera banking, parallax tunnel rings or orbital architecture, and dynamic point-light flashes synced to downbeats.",
+        "Maintain disciplined 3-accent palette contrast against deep void indigo so incoming 3D threats pop cleanly without visual noise.",
+        "Drops transform the 3D spatial geometry: widen FOV, accelerate tunnel/orbit velocity, ignite molten/coral emissive ribs, and launch volumetric particle bursts.",
+        "Diegetic 3D cues (craft wing glow, target ring lock-on, orbital rim charge) communicate timing even when HUD text is hidden."
+      ],
+      "forbidden": [
+        "No flat 2D highway clone masquerading as 3D",
+        "No muddy over-saturated rainbow soup",
+        "No blurry unreadable geometry in no-text frames"
+      ],
+      "summary": "Three.js 3D volumetric tunnels & spatial prisms",
+      "summaryZh": "Three.js 3D 体积棱镜空间与动感运镜"
     },
     {
       "id": "obsidian-monolith",

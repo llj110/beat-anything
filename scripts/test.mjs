@@ -1,10 +1,13 @@
 #!/usr/bin/env node
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { verifyChartMath } from '../harness/evaluation/verify-chart-math.mjs';
 import { BeatEnv } from '../harness/agent-api/js/BeatEnv.mjs';
+import { analyzeAudioBuffer } from '../harness/core/sdk/BrowserBeatAnalyzer.js';
+import { exportTrack } from '../harness/pipeline/Exporter.mjs';
 
 const ROOT = process.cwd();
 let checks = 0;
@@ -15,14 +18,17 @@ function checkSyntax(filePath) {
   checks++;
 }
 
-// 1. JS syntax checks across harness, BeatHub, and all standalone games
+// 1. JS syntax checks across harness, SDK, BYOS, ModEngine, Exporter, and BeatHub
 const jsFiles = [
   'harness/cli/ba.mjs',
   'harness/core/choreograph.mjs',
   'harness/core/sdk/BeatSDK.js',
   'harness/core/sdk/BeatAudioFX.js',
+  'harness/core/sdk/BrowserBeatAnalyzer.js',
   'harness/pipeline/AgentRunner.mjs',
   'harness/pipeline/StudioPipeline.mjs',
+  'harness/pipeline/ModEngine.mjs',
+  'harness/pipeline/Exporter.mjs',
   'harness/evaluation/verify-chart-math.mjs',
   'harness/evaluation/verify-v2.mjs',
   'harness/agent-api/js/BeatEnv.mjs',
@@ -32,10 +38,10 @@ const jsFiles = [
 ];
 for (const rel of jsFiles) checkSyntax(path.join(ROOT, rel));
 
-// 2. Validate Style Packs & static index
+// 2. Validate Style Packs, Guided Mode, & Modular Studio Skills
 const spDir = path.join(ROOT, 'modes/style-packs');
 const packFiles = fs.readdirSync(spDir).filter((f) => f.endsWith('.json')).sort();
-assert.ok(packFiles.length >= 8, `Expected >= 8 Style Packs, found ${packFiles.length}`);
+assert.ok(packFiles.length >= 9, `Expected >= 9 Style Packs, found ${packFiles.length}`);
 for (const f of packFiles) {
   const sp = JSON.parse(fs.readFileSync(path.join(spDir, f), 'utf8'));
   assert.ok(sp.id && sp.name && sp.palette && Array.isArray(sp.artRules), `Invalid style pack: ${f}`);
@@ -44,9 +50,14 @@ for (const f of packFiles) {
 const staticPacks = JSON.parse(fs.readFileSync(path.join(ROOT, 'style-packs.json'), 'utf8'));
 assert.equal(staticPacks.packs.length, packFiles.length, 'style-packs.json out of sync with modes/style-packs');
 
-// 3. Validate Registry + all 20 standalone games (integrity, beat math, subpath portability, RL determinism)
+assert.ok(fs.existsSync(path.join(ROOT, 'modes/guided/SKILL.md')), 'Missing modes/guided/SKILL.md');
+const skillDirs = fs.readdirSync(path.join(ROOT, 'modes/skills')).filter((d) => fs.existsSync(path.join(ROOT, 'modes/skills', d, 'SKILL.md')));
+assert.ok(skillDirs.length >= 5, `Expected >= 5 modular studio skills, found ${skillDirs.length}`);
+checks += 2;
+
+// 3. Validate Registry + all standalone games (2D & Three.js 3D)
 const reg = JSON.parse(fs.readFileSync(path.join(ROOT, 'registry.json'), 'utf8'));
-assert.ok(Array.isArray(reg.tracks) && reg.tracks.length >= 20, `Expected >= 20 tracks, found ${reg.tracks?.length}`);
+assert.ok(Array.isArray(reg.tracks) && reg.tracks.length >= 23, `Expected >= 23 tracks, found ${reg.tracks?.length}`);
 
 for (const tr of reg.tracks) {
   const dir = path.join(ROOT, 'tracks', tr.id);
@@ -57,13 +68,11 @@ for (const tr of reg.tracks) {
     checkSyntax(path.join(dir, 'game', gf));
   }
 
-  // Subpath portability check (works on GitHub Pages /beat-anything/ as well as root)
   const html = fs.readFileSync(path.join(dir, 'game/index.html'), 'utf8');
   const mainJs = fs.readFileSync(path.join(dir, 'game/main.js'), 'utf8');
   assert.ok(!html.includes('href="/beathub/"'), `${tr.id}/game/index.html uses root-relative /beathub/`);
   assert.ok(!mainJs.includes("'/harness/core/sdk/BeatSDK.js'"), `${tr.id}/game/main.js uses root-relative /harness/`);
 
-  // Real beat-sync & counterfactual ground-truth math verification
   const analysis = JSON.parse(fs.readFileSync(path.join(dir, 'analysis.json'), 'utf8'));
   const chart = JSON.parse(fs.readFileSync(path.join(dir, 'chart.json'), 'utf8'));
   const math = verifyChartMath(analysis, chart);
@@ -72,8 +81,43 @@ for (const tr of reg.tracks) {
   checks += 2;
 }
 
-// 4. Deterministic RL BeatEnv check
-const sampleChart = JSON.parse(fs.readFileSync(path.join(ROOT, 'tracks/pulse-geometry/chart.json'), 'utf8'));
+// 4. BrowserBeatAnalyzer (BYOS) synthetic 120 BPM AudioBuffer test
+{
+  const sr = 22050;
+  const sec = 16;
+  const pcm = new Float32Array(sr * sec);
+  for (let b = 0; b < sec * 2; b++) {
+    const start = Math.floor(b * 0.5 * sr);
+    for (let k = 0; k < Math.floor(sr * 0.09) && start + k < pcm.length; k++) {
+      pcm[start + k] += Math.sin((2 * Math.PI * 110 * k) / sr) * Math.exp(-k / (sr * 0.025));
+    }
+  }
+  const fakeBuf = { sampleRate: sr, length: pcm.length, numberOfChannels: 1, getChannelData: () => pcm };
+  const { analysis, chart } = analyzeAudioBuffer(fakeBuf, 'synthetic-120.mp3');
+  assert.ok(Math.abs(analysis.meta.bpm - 120) <= 4, `Expected ~120 BPM, got ${analysis.meta.bpm}`);
+  assert.ok(analysis.beats.length >= 25, `Expected >=25 beats, got ${analysis.beats.length}`);
+  assert.ok(chart.notes.length >= 20, `Expected >=20 chart notes, got ${chart.notes.length}`);
+  checks += 3;
+}
+
+// 5. Exporter smoke test (bundle for Three.js 3D game in temp dir)
+{
+  const tmpOut = fs.mkdtempSync(path.join(os.tmpdir(), 'ba-export-test-'));
+  try {
+    const exp = exportTrack(ROOT, 'warp-corridor', { format: 'bundle', outDir: tmpOut });
+    assert.ok(fs.existsSync(path.join(exp.outputPath, 'index.html')), 'Missing exported index.html');
+    assert.ok(fs.existsSync(path.join(exp.outputPath, 'sdk/BeatSDK.js')), 'Missing exported BeatSDK.js');
+    assert.ok(fs.existsSync(path.join(exp.outputPath, 'vendor/three.module.js')), 'Missing exported Three.js');
+    const expMain = fs.readFileSync(path.join(exp.outputPath, 'game/main.js'), 'utf8');
+    assert.ok(expMain.includes("'../sdk/BeatSDK.js'") && expMain.includes("'../vendor/three.module.js'"), 'Exported imports not rewritten');
+    checks += 2;
+  } finally {
+    fs.rmSync(tmpOut, { recursive: true, force: true });
+  }
+}
+
+// 6. Deterministic RL BeatEnv check
+const sampleChart = JSON.parse(fs.readFileSync(path.join(ROOT, 'tracks/warp-corridor/chart.json'), 'utf8'));
 const runOnce = () => {
   const env = new BeatEnv(sampleChart, { seed: 42 });
   env.reset();
@@ -88,4 +132,4 @@ const runOnce = () => {
 assert.equal(runOnce(), runOnce(), 'BeatEnv must be deterministic under fixed seed');
 checks++;
 
-console.log(`✓ Beat-Anything test suite passed (${checks} checks across ${reg.tracks.length} games & ${packFiles.length} Style Packs).`);
+console.log(`✓ Beat-Anything test suite passed (${checks} checks across ${reg.tracks.length} games, ${packFiles.length} Style Packs & ${skillDirs.length} Studio Skills).`);

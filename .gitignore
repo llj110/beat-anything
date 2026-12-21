@@ -24,3 +24,6 @@ music_library/*.mp3
 !music_library/*Voxel_Revolution.mp3
 !music_library/*Asian_Drums.mp3
 !music_library/*Bit_Quest.mp3
+
+# Local exports from `ba export`
+exports/

@@ -21,6 +21,7 @@
         <a class="hub-link" href="#gallery" data-i18n="navGallery">Gallery</a>
         <a class="hub-link" href="#studio" data-i18n="navStudio">5-Stage Studio</a>
         <a class="hub-link" href="#arena" data-i18n="navArena">RL Arena</a>
+        <button id="hub-offset-btn" class="hub-btn-ghost" type="button" title="Audio Offset Calibration">🎚 0ms</button>
         <button id="hub-lang-btn" class="hub-btn-ghost" type="button">EN / 中文</button>
       </nav>
     </header>
@@ -52,6 +53,23 @@
           <input id="hub-search" class="hub-search" type="search" placeholder="Search title, genre, BPM...">
         </div>
       </div>
+      <div id="byos-bar" class="byos-bar">
+        <div class="byos-left">
+          <span class="byos-badge">BYOS</span>
+          <div>
+            <div class="byos-title" data-i18n="byosTitle">Play any game below with your own MP3 (100% in-browser, zero install)</div>
+            <div id="byos-status" class="byos-sub" data-i18n="byosSub">Drop an audio file here — WebAudio extracts BPM, beats &amp; drops in &lt;1s and remixes every game card.</div>
+          </div>
+        </div>
+        <div class="byos-actions">
+          <label class="studio-upload-btn byos-upload-btn">
+            <span data-i18n="byosPick">Drop / Pick MP3</span>
+            <input type="file" id="byos-file-input" accept="audio/*" hidden>
+          </label>
+          <button id="byos-clear-btn" class="hub-btn-ghost hidden" type="button" data-i18n="byosClear">Reset Original</button>
+        </div>
+      </div>
+
       <div id="track-grid" class="hub-grid"></div>
     </section>
 

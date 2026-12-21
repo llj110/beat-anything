@@ -1,10 +1,20 @@
 """
-Beat-Anything Python Environment API (Gymnasium-compatible)
-Train RL policies (Q-learning, PPO, DQN) on any Beat-Anything track chart.json.
+Beat-Anything Python Environment API (Gymnasium-compatible).
+Supports standard gymnasium.Env when gymnasium is installed, with a zero-dependency NumPy fallback.
 """
 
 import json
 import numpy as np
+
+try:
+    import gymnasium as gym
+    from gymnasium import spaces
+    HAS_GYMNASIUM = True
+    _BaseEnv = gym.Env
+except ImportError:
+    HAS_GYMNASIUM = False
+    _BaseEnv = object
+    spaces = None
 
 WINDOWS = {
     "PERFECT": 0.052,
@@ -14,10 +24,13 @@ WINDOWS = {
 }
 
 
-class BeatEnv:
-    """Gym-style rhythm environment: obs = 4-lane time-to-next-note vector, action = 0..15 bitmask."""
+class BeatEnv(_BaseEnv):
+    """Gymnasium-compatible rhythm environment: obs = 4-lane time-to-next-note vector, action = 0..15 bitmask."""
 
-    def __init__(self, chart_path, difficulty="normal", dt=0.02, start_time=0.0, end_time=None):
+    metadata = {"render_modes": ["ansi"]}
+
+    def __init__(self, chart_path, difficulty="normal", dt=0.02, start_time=0.0, end_time=None, render_mode=None):
+        super().__init__()
         with open(chart_path, "r", encoding="utf-8") as f:
             chart = json.load(f)
         raw = chart.get("difficulties", {}).get(difficulty) or chart.get("notes", [])
@@ -25,11 +38,17 @@ class BeatEnv:
         self.dt = float(dt)
         self.start_time = float(start_time)
         self.end_time = float(end_time if end_time is not None else chart.get("duration", 60.0))
+        self.render_mode = render_mode
         self.action_space_n = 16
         self.obs_dim = 4
+        if HAS_GYMNASIUM:
+            self.action_space = spaces.Discrete(16)
+            self.observation_space = spaces.Box(low=-0.25, high=2.5, shape=(4,), dtype=np.float32)
         self.reset()
 
-    def reset(self, seed=42):
+    def reset(self, *, seed=42, options=None):
+        if HAS_GYMNASIUM:
+            super().reset(seed=seed)
         self.rng = np.random.default_rng(seed)
         self.t = self.start_time
         self.done = False
@@ -116,6 +135,14 @@ class BeatEnv:
         self.done = terminated
         return self._observe(), reward, terminated, False, self.get_metrics()
 
+    def render(self):
+        obs = self._observe()
+        bars = ["#" if abs(v) <= 0.09 else ("." if v < 0.5 else " ") for v in obs]
+        return f"t={self.t:5.2f}s | [{''.join(bars)}] | score={self.score} combo={self.combo}"
+
+    def close(self):
+        pass
+
     def get_metrics(self):
         tot = sum(self.counts.values())
         denom = tot + 0.5 * self.false_presses
@@ -129,4 +156,5 @@ class BeatEnv:
             "counts": dict(self.counts),
             "falsePresses": self.false_presses,
             "totalNotes": len(self.notes),
+            "gymnasium": HAS_GYMNASIUM,
         }

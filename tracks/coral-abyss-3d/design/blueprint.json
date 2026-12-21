@@ -1,0 +1,24 @@
+{
+  "title": "Coral Abyss 3D",
+  "titleZh": "深海珊瑚圣殿 3D",
+  "tagline": "Glide a bioluminescent 3D manta through stained-glass coral arches and shatter abyssal mines with sonar.",
+  "taglineZh": "驾驶发光 3D 魔鬼鱼穿梭彩绘玻璃深海珊瑚峡谷，声呐震碎水雷并唤醒高潮极光。",
+  "stylePack": "botanical-stained-glass",
+  "genre": "3D Reef Glider",
+  "genreZh": "3D 深海滑翔",
+  "mechanic": "3D Coral Current Glide + Sonar Shatter + Bioluminescent Bloom Fever",
+  "mechanicZh": "三维洋流滑翔 + 声呐破雷 + 深海极光爆气",
+  "coreLoop": "Glide vertically and laterally across four 3D ocean currents (Arrow/WASD) to thread illuminated stained-glass coral rings on the beat, release Space Sonar Pulses to shatter crimson sea-urchin mines, ride amber kelp currents, and ignite Bioluminescent Bloom (Shift).",
+  "controls": "Arrow / WASD: Glide Currents · Space: Sonar Pulse · Shift: Bioluminescent Bloom · Esc: Pause",
+  "controlsZh": "方向键 / WASD：洋流滑翔 · Space：声呐破雷 · Shift：极光绽放 · Esc：暂停",
+  "foleyPlan": "Resonant aquatic harp chimes on coral rings, deep sonar ping on mine shatter, lush swell on Drops.",
+  "verseToDropShift": "Drop shifts abyssal fog into radiant emerald-violet aurora, illuminates translucent crystal jellyfish canopies, and doubles plankton glow.",
+  "antiDominanceRule": "Coral rings weave continuously across upper/lower/left/right currents with sonar mines on bar downbeats; remaining stationary misses >70% of beats.",
+  "palette": {
+    "abyssTeal": "#061821",
+    "emeraldGlass": "#2BE4A7",
+    "amberCoral": "#FFB554",
+    "crimsonUrchin": "#FF4D6D",
+    "pearlMist": "#EAFDF8"
+  }
+}

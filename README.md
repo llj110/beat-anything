@@ -25,13 +25,18 @@ English · [简体中文](README_zh.md)
 
 Every song generates its own game genre, visual world, and difficulty curve—never a reskinned lane highway.
 
-- **Real audio timing** — extracts true BPM, downbeats, energy curves, and drops directly from the waveform.
-- **Original mechanics** — bullet-hell cuts, dune sandboarding, ink duels, pixel dungeons, orbital slingshots, and more.
-- **Built to master** — 4-phase progression, 3 difficulty tiers, risk multipliers up to `×8`, and Personal Best grading.
-- **Verified before launch** — automated headless checks for beat sync, idle stakes, no-text clarity, and visual craft.
+- **Real audio timing** — Librosa on CLI + pure in-browser **WebAudio BYOS** (drop any local MP3 on the live site to play all 23 games with zero install).
+- **2D + Three.js 3D worlds** — 20 painterly 2D games plus 3 flagship WebGL 3D experiences (prism tunnels, bioluminescent coral reefs, orbital citadels).
+- **Built for feel** — 4-phase escalation, 3 difficulty tiers, Fever overdrive, risk multipliers up to `×8`, global **Audio Offset Calibration (`±250ms`)**, plus **Touch & Gamepad** support.
+- **Full studio toolchain** — **Native + Guided** creation modes, 5 modular Studio Skills, `ba mod` rule remixing, `ba export` standalone bundles, and 8-gate automated verification.
 
 <table>
 <tr>
+<td width="33%" valign="top">
+<img src="tracks/warp-corridor/qa/preview.gif" width="100%" alt="Warp Corridor 3D"><br>
+<b>Synthwave → Warp Corridor (3D)</b><br>
+Bank a 3D prism jet through a <strong>hexagonal WebGL warp tunnel</strong>, phase-dash barriers, and ignite Hyper-Fever.
+</td>
 <td width="33%" valign="top">
 <img src="tracks/anvil-monolith/qa/preview.gif" width="100%" alt="Anvil Monolith"><br>
 <b>Rock → Anvil Monolith</b><br>
@@ -42,68 +47,65 @@ Slam molten ingots to <strong>forge your own rail</strong> and split the obsidia
 <b>Eastern → Senbazuru</b><br>
 Flap through golden hoops and <strong>fold-dive through ink clouds</strong> across misty temple eaves.
 </td>
-<td width="33%" valign="top">
-<img src="tracks/dusk-glider/qa/preview.gif" width="100%" alt="Cloud Dancer"><br>
-<b>Synthpop → Cloud Dancer</b><br>
-Backflip to wind your scarf, <strong>unfurl it as a sail</strong>, grind sandstone arches, and dive-slam spires.
-</td>
 </tr>
 </table>
 
-## Eight Visual Worlds
+## Nine Visual Worlds
 
-Generated games draw from 8 cohesive style systems in [`modes/style-packs/`](modes/style-packs/):
+Generated games draw from 9 cohesive style systems in [`modes/style-packs/`](modes/style-packs/) and 5 modular skills in [`modes/skills/`](modes/skills/):
 
 <table>
 <tr>
+<td>🌀 <strong>Spatial Prism 3D</strong> — Three.js WebGL tunnels &amp; banking</td>
 <td>◼️ <strong>Bauhaus Kinetic</strong> — charcoal vector &amp; sharp cuts</td>
 <td>🌅 <strong>Monument Silhouette</strong> — dusk-to-aurora parallax</td>
 </tr>
 <tr>
 <td>🖌️ <strong>Sumi-e Ukiyo</strong> — rice-paper ink &amp; vermilion seal</td>
 <td>🕯️ <strong>Amber Noir Pixel</strong> — torchlit stone grid</td>
-</tr>
-<tr>
 <td>📐 <strong>Cyanotype Blueprint</strong> — white-line architectural draft</td>
-<td>🪟 <strong>Stained Glass &amp; Brass</strong> — leaded cathedral light</td>
 </tr>
 <tr>
+<td>🪟 <strong>Stained Glass &amp; Brass</strong> — cathedral light &amp; 3D reefs</td>
 <td>🎞️ <strong>Risograph Zine</strong> — three-ink halftone paper print</td>
-<td>🪨 <strong>Obsidian Monolith</strong> — brutalist basalt &amp; molten gold</td>
+<td>🪨 <strong>Obsidian Monolith</strong> — brutalist basalt &amp; 3D citadels</td>
 </tr>
 </table>
 
 ## BeatHub
 
-Explore all **20 standalone launch games** in [**BeatHub**](beathub/README.md) with live GIF previews, style filters, QA reports, and one-click polish.
+Explore all **23 standalone launch games** (20 bespoke 2D + 3 flagship Three.js 3D) in [**BeatHub**](beathub/README.md) with **instant in-browser BYOS MP3 remixing**, global **Audio Offset Calibration**, live GIF previews, QA reports, and **Live RL Spectator**.
 
-<img src="assets/readme/cover-wall.webp" width="100%" alt="Beat-Anything 20 Launch Games">
+<img src="assets/readme/cover-wall.webp" width="100%" alt="Beat-Anything Standalone Games">
 
 <details>
-<summary>View all 20 launch games</summary>
+<summary>View all 23 standalone games (22/23 verified 8/8)</summary>
 
 | # | Game | Style Pack | Core Mechanic | Gates |
 | ---: | --- | --- | --- | :---: |
-| 1 | **Anvil Monolith** (`巨碑为砧`) | `obsidian-monolith` | Tectonic rail-forge &amp; molten shield brace | 8/8 |
-| 2 | **Senbazuru** (`千羽鹤`) | `sumi-ukiyo` | Origami crane wind flight &amp; fold-dive rebound | 8/8 |
-| 3 | **Double Cut** (`一刀两拍`) | `bauhaus-kinetic` | Beat-dash graze cuts &amp; Overdrive shockwave | 8/8 |
-| 4 | **Cloud Dancer** (`踏云逐风`) | `monument-silhouette` | Dune sandboarding, arch grinds &amp; dive-slam | 8/8 |
-| 5 | **The Brass Meridian** (`黄铜子午线`) | `blueprint-draft` | Compass orbital slingshot &amp; satellite tether | 8/8 |
-| 6 | **Aegis of the Last Rank** (`孤盾成阵`) | `obsidian-monolith` | Shield phalanx stomps &amp; lightning spear siege | 8/8 |
-| 7 | **Vortex Breaker** (`裂界黑涡`) | `obsidian-monolith` | Singularity core breaker &amp; polarity turrets | 8/8 |
-| 8 | **Ouroboros** (`衔尾蛇`) | `blueprint-draft` | On-beat blueprint serpent &amp; loop-closure clamp | 8/8 |
-| 9 | **Before the Ink Dries** (`墨未干`) | `sumi-ukiyo` | 3-direction wet-ink sword duel &amp; arrow deflect | 8/8 |
-| 10 | **Clockwork Crypt** (`发条地宫`) | `amber-noir-pixel` | 9×7 on-beat dungeon, phase-lunge &amp; bomb chains | 8/8 |
-| 11 | **The Bell in the Rose** (`玫瑰窗里的钟`) | `botanical-stained-glass` | Stained-glass pendulum &amp; prism echo parry | 8/8 |
-| 12 | **Ripples** (`涟漪·灯鲤引潮`) | `botanical-stained-glass` | Deep-sea lantern Koi &amp; sonar reef bloom | 8/8 |
-| 13 | **Moonlight Express** (`月光特快`) | `blueprint-draft` | Swing-jazz railway switchboard &amp; freight catch | 8/8 |
-| 14 | **Digital Lemonade** (`数字柠檬汽水`) | `risograph-pop` | Rooftop skater, billboard spray &amp; wire grind | 8/8 |
-| 15 | **A Sun on the Line** (`长索系日`) | `monument-silhouette` | Desert wind-skiff &amp; Sand Leviathan harpoon | 8/8 |
-| 16 | **Scissor Rise** (`交刃登塔`) | `bauhaus-kinetic` | Vertical wall-runner &amp; blink-slash scissor trap | 8/8 |
-| 17 | **Funk Dispatch** (`放克急件`) | `risograph-pop` | Vinyl scratch, bass stamp &amp; brass horn console | 8/8 |
-| 18 | **Prism Carom** (`棱镜连撞`) | `bauhaus-kinetic` | Orbital laser billiards &amp; reverse-echo pockets | 8/8 |
-| 19 | **Bit Quest** (`铜勺炼金铺`) | `amber-noir-pixel` | On-beat pixel alchemy &amp; cauldron bank-toss | 8/8 |
-| 20 | **Disco Pizzeria** (`迪斯科披萨屋`) | `risograph-pop` | Vinyl-oven dough toss &amp; double-pie juggle | 7/8 |
+| 1 | **Warp Corridor** (`跃迁回廊 · 3D`) | `neon-spatial-3d` | Three.js 3D prism warp tunnel, 4-sector banking &amp; Hyper-Fever | 8/8 |
+| 2 | **Coral Abyss 3D** (`深海珊瑚圣殿 · 3D`) | `botanical-stained-glass` | Three.js 3D bioluminescent reef glider &amp; sonar mine shatter | 8/8 |
+| 3 | **Monolith Orbit 3D** (`黑曜星环 · 3D`) | `obsidian-monolith` | Three.js 3D orbital citadel shield &amp; solar eclipse parry | 8/8 |
+| 4 | **Anvil Monolith** (`巨碑为砧`) | `obsidian-monolith` | Tectonic rail-forge &amp; molten shield brace | 8/8 |
+| 5 | **Senbazuru** (`千羽鹤`) | `sumi-ukiyo` | Origami crane wind flight &amp; fold-dive rebound | 8/8 |
+| 6 | **Double Cut** (`一刀两拍`) | `bauhaus-kinetic` | Beat-dash graze cuts &amp; Overdrive shockwave | 8/8 |
+| 7 | **Cloud Dancer** (`踏云逐风`) | `monument-silhouette` | Dune sandboarding, arch grinds &amp; dive-slam | 8/8 |
+| 8 | **The Brass Meridian** (`黄铜子午线`) | `blueprint-draft` | Compass orbital slingshot &amp; satellite tether | 8/8 |
+| 9 | **Aegis of the Last Rank** (`孤盾成阵`) | `obsidian-monolith` | Shield phalanx stomps &amp; lightning spear siege | 8/8 |
+| 10 | **Vortex Breaker** (`裂界黑涡`) | `obsidian-monolith` | Singularity core breaker &amp; polarity turrets | 8/8 |
+| 11 | **Ouroboros** (`衔尾蛇`) | `blueprint-draft` | On-beat blueprint serpent &amp; loop-closure clamp | 8/8 |
+| 12 | **Before the Ink Dries** (`墨未干`) | `sumi-ukiyo` | 3-direction wet-ink sword duel &amp; arrow deflect | 8/8 |
+| 13 | **Clockwork Crypt** (`发条地宫`) | `amber-noir-pixel` | 9×7 on-beat dungeon, phase-lunge &amp; bomb chains | 8/8 |
+| 14 | **The Bell in the Rose** (`玫瑰窗里的钟`) | `botanical-stained-glass` | Stained-glass pendulum &amp; prism echo parry | 8/8 |
+| 15 | **Ripples** (`涟漪·灯鲤引潮`) | `botanical-stained-glass` | Deep-sea lantern Koi &amp; sonar reef bloom | 8/8 |
+| 16 | **Moonlight Express** (`月光特快`) | `blueprint-draft` | Swing-jazz railway switchboard &amp; freight catch | 8/8 |
+| 17 | **Digital Lemonade** (`数字柠檬汽水`) | `risograph-pop` | Rooftop skater, billboard spray &amp; wire grind | 8/8 |
+| 18 | **A Sun on the Line** (`长索系日`) | `monument-silhouette` | Desert wind-skiff &amp; Sand Leviathan harpoon | 8/8 |
+| 19 | **Scissor Rise** (`交刃登塔`) | `bauhaus-kinetic` | Vertical wall-runner &amp; blink-slash scissor trap | 8/8 |
+| 20 | **Funk Dispatch** (`放克急件`) | `risograph-pop` | Vinyl scratch, bass stamp &amp; brass horn console | 8/8 |
+| 21 | **Prism Carom** (`棱镜连撞`) | `bauhaus-kinetic` | Orbital laser billiards &amp; reverse-echo pockets | 8/8 |
+| 22 | **Bit Quest** (`铜勺炼金铺`) | `amber-noir-pixel` | On-beat pixel alchemy &amp; cauldron bank-toss | 8/8 |
+| 23 | **Disco Pizzeria** (`迪斯科披萨屋`) | `risograph-pop` | Vinyl-oven dough toss &amp; double-pie juggle | 7/8 |
 
 </details>
 
@@ -135,18 +137,21 @@ Open **http://127.0.0.1:4173/beathub/** to play all 20 games or drop any MP3 to 
 Or run from the CLI:
 
 ```bash
-node harness/cli/ba.mjs create "path/to/song.mp3" --style sumi-ukiyo
-node harness/cli/ba.mjs iterate pulse-geometry "Tighten dash cooldown and expand drop patterns"
+node harness/cli/ba.mjs create "path/to/song.mp3" --style neon-spatial-3d   # Native 1-shot
+node harness/cli/ba.mjs create "path/to/song.mp3" --mode guided             # Step-by-step checkpoint
+node harness/cli/ba.mjs mod warp-corridor "1.25x mirror overdrive" --fast   # Fork & mod any game
+node harness/cli/ba.mjs export warp-corridor --format bundle                # itch.io / offline export
 ```
 
-> **Static Demo:** Works out of the box on **GitHub Pages** (`.github/workflows/pages.yml` included), **Vercel** (`vercel.json`), or **Cloudflare Pages** with zero backend.
+> **Static Demo:** Works out of the box on **GitHub Pages** (`.github/workflows/pages.yml` included), **Vercel** (`vercel.json`), or **Cloudflare Pages** — including **zero-install BYOS MP3 remixing** in the browser.
 
 ## RL Arena
 
-Every track exposes a deterministic JS (`harness/agent-api/js/BeatEnv.mjs`) and Python (`harness/agent-api/python/beat_env.py`) Gym environment. Q-Learning trains on the first 60% and generalizes to the unseen final 40% (`+91.9%` average gain over random play).
+Every track exposes a deterministic JS (`harness/agent-api/js/BeatEnv.mjs`) and **Gymnasium-compatible Python** (`harness/agent-api/python/beat_env.py`) environment, plus a **Live RL Spectator** right inside BeatHub and a 4-algorithm Python benchmark (Random / Q-Learning / REINFORCE Policy Gradient / Greedy Oracle):
 
 ```bash
-node harness/cli/ba.mjs arena pulse-geometry
+node harness/cli/ba.mjs arena warp-corridor
+python harness/agent-api/python/train_baselines.py tracks/warp-corridor/chart.json
 ```
 
 ## Contributing & License

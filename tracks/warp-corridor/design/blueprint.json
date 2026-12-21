@@ -1,0 +1,25 @@
+{
+  "title": "Warp Corridor",
+  "titleZh": "跃迁回廊",
+  "tagline": "Bank a 3D prism interceptor through a reactive hexagonal warp tunnel on every downbeat.",
+  "taglineZh": "在 3D 六边形棱镜跃迁隧道中随重拍侧倾穿环、相位冲刺与蓄能爆气。",
+  "stylePack": "neon-spatial-3d",
+  "genre": "3D Tunnel Interceptor",
+  "genreZh": "3D 隧道拦截",
+  "mechanic": "4-Sector 3D Banking + Phase Dash + Hold Flux Rails + Hyper-Fever",
+  "mechanicZh": "四象限 3D 侧倾 + 相位冲刺 + 能量长按光轨 + 超频爆气",
+  "coreLoop": "Bank the 3D craft across Left/Top/Right/Bottom tunnel walls to thread illuminated Prism Gates on exact downbeats, press Space to Phase-Dash through full-ring Laser Barriers, hold sector alignment along Flux Rails, and press Shift when the diegetic wing gauge fills to ignite Hyper-Fever.",
+  "controls": "Arrow / WASD: Bank 4 Sectors · Space: Phase Dash · Shift: Fever Overdrive · Esc: Pause",
+  "controlsZh": "方向键 / WASD：四象限侧倾 · Space：相位冲刺 · Shift：超频爆气 · Esc：暂停",
+  "foleyPlan": "BeatAudioFX pitch-shifted crystalline synth locks on sector hits, phase-whoosh bursts on Space barriers, deep sub-boom on Drops.",
+  "verseToDropShift": "Drop widens 3D perspective FOV from 62 to 78 degrees, doubles tunnel vortex roll velocity, switches rib emissives to molten coral-amber, and unleashes radial starlight shockwaves.",
+  "antiDominanceRule": "Every beat spawns a distinct 3D sector gate or barrier; idling or holding one direction misses 75%+ of incoming gates and drains hull shield rapidly.",
+  "palette": {
+    "voidIndigo": "#070913",
+    "deepCobalt": "#10182E",
+    "iceCyan": "#4DF0FF",
+    "solarAmber": "#FFB648",
+    "coralPulse": "#FF4F6D",
+    "ivoryGlow": "#F4F6FF"
+  }
+}

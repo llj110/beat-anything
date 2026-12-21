@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.0.0",
-  "updatedAt": "2026-12-21T17:50:37.991Z",
-  "count": 20,
+  "updatedAt": "2026-12-21T18:45:04.074Z",
+  "count": 23,
   "tracks": [
     {
       "id": "abyssal-lantern",
@@ -210,6 +210,40 @@
         "qLearningAcc": 100,
         "randomAcc": 4.41,
         "masteryGain": 95.59,
+        "antiDominance": true
+      }
+    },
+    {
+      "id": "coral-abyss-3d",
+      "version": "2.0.0",
+      "entry": "/tracks/coral-abyss-3d/game/index.html",
+      "stylePack": "botanical-stained-glass",
+      "buildId": "b4e5c1a38d",
+      "revisions": 1,
+      "title": "Coral Abyss 3D",
+      "titleZh": "深海珊瑚圣殿 3D",
+      "genre": "3D Reef Glider",
+      "genreZh": "3D 深海滑翔",
+      "mechanic": "3D Coral Current Glide + Sonar Shatter + Bioluminescent Bloom Fever",
+      "mechanicZh": "三维洋流滑翔 + 声呐破雷 + 深海极光爆气",
+      "tagline": "Glide a bioluminescent 3D manta through stained-glass coral arches and shatter abyssal mines with sonar.",
+      "taglineZh": "驾驶发光 3D 魔鬼鱼穿梭彩绘玻璃深海珊瑚峡谷，声呐震碎水雷并唤醒高潮极光。",
+      "bpm": 99,
+      "duration": 76,
+      "key": "C major",
+      "palette": {},
+      "cover": "/tracks/coral-abyss-3d/qa/shot-drop.png",
+      "titleShot": "/tracks/coral-abyss-3d/qa/shot-title.png",
+      "previewGif": "/tracks/coral-abyss-3d/qa/preview.gif",
+      "verified": true,
+      "gatesPassed": 8,
+      "gatesTotal": 8,
+      "critic": null,
+      "verification": {
+        "syncRate": 100,
+        "qLearningAcc": 100,
+        "randomAcc": 8.28,
+        "masteryGain": 91.72,
         "antiDominance": true
       }
     },
@@ -636,6 +670,40 @@
       }
     },
     {
+      "id": "monolith-orbit-3d",
+      "version": "2.0.0",
+      "entry": "/tracks/monolith-orbit-3d/game/index.html",
+      "stylePack": "obsidian-monolith",
+      "buildId": "d3e0252a5c",
+      "revisions": 1,
+      "title": "Monolith Orbit 3D",
+      "titleZh": "黑曜星环 3D",
+      "genre": "3D Orbital Citadel Defense",
+      "genreZh": "3D 星环防御",
+      "mechanic": "360° 3D Orbital Quadrant Shield + Shockwave Parry + Eclipse Fever",
+      "mechanicZh": "四象限 3D 轨道盾阵 + 冲击波格挡 + 熔金日食爆气",
+      "tagline": "Command a 3D Brutalist orbital rail-shield around a molten planetoid, parrying crimson lances on the beat.",
+      "taglineZh": "操控 3D 黑曜石星环防御炮台，随重拍拦截四向陨石长矛并在高潮触发熔金日食。",
+      "bpm": 123,
+      "duration": 76,
+      "key": "F major",
+      "palette": {},
+      "cover": "/tracks/monolith-orbit-3d/qa/shot-drop.png",
+      "titleShot": "/tracks/monolith-orbit-3d/qa/shot-title.png",
+      "previewGif": "/tracks/monolith-orbit-3d/qa/preview.gif",
+      "verified": true,
+      "gatesPassed": 8,
+      "gatesTotal": 8,
+      "critic": null,
+      "verification": {
+        "syncRate": 100,
+        "qLearningAcc": 100,
+        "randomAcc": 8.29,
+        "masteryGain": 91.71,
+        "antiDominance": true
+      }
+    },
+    {
       "id": "moonlight-express",
       "version": "2.0.0",
       "entry": "/tracks/moonlight-express/game/index.html",
@@ -1049,6 +1117,40 @@
         "qLearningAcc": 100,
         "randomAcc": 18.07,
         "masteryGain": 81.93,
+        "antiDominance": true
+      }
+    },
+    {
+      "id": "warp-corridor",
+      "version": "2.0.0",
+      "entry": "/tracks/warp-corridor/game/index.html",
+      "stylePack": "neon-spatial-3d",
+      "buildId": "d1f53a102f",
+      "revisions": 1,
+      "title": "Warp Corridor",
+      "titleZh": "跃迁回廊",
+      "genre": "3D Tunnel Interceptor",
+      "genreZh": "3D 隧道拦截",
+      "mechanic": "4-Sector 3D Banking + Phase Dash + Hold Flux Rails + Hyper-Fever",
+      "mechanicZh": "四象限 3D 侧倾 + 相位冲刺 + 能量长按光轨 + 超频爆气",
+      "tagline": "Bank a 3D prism interceptor through a reactive hexagonal warp tunnel on every downbeat.",
+      "taglineZh": "在 3D 六边形棱镜跃迁隧道中随重拍侧倾穿环、相位冲刺与蓄能爆气。",
+      "bpm": 162,
+      "duration": 76,
+      "key": "G# major",
+      "palette": {},
+      "cover": "/tracks/warp-corridor/qa/shot-drop.png",
+      "titleShot": "/tracks/warp-corridor/qa/shot-title.png",
+      "previewGif": "/tracks/warp-corridor/qa/preview.gif",
+      "verified": true,
+      "gatesPassed": 8,
+      "gatesTotal": 8,
+      "critic": null,
+      "verification": {
+        "syncRate": 100,
+        "qLearningAcc": 100,
+        "randomAcc": 6.53,
+        "masteryGain": 93.47,
         "antiDominance": true
       }
     }

@@ -1,0 +1,164 @@
+{
+  "trackId": "warp-corridor",
+  "buildId": "d1f53a102f",
+  "version": "2.0.0",
+  "stylePack": "neon-spatial-3d",
+  "title": "Warp Corridor",
+  "verifiedAt": "2026-12-21T18:44:40.164Z",
+  "allPassed": true,
+  "gates": {
+    "blueprint": {
+      "pass": true,
+      "stylePack": "neon-spatial-3d",
+      "genre": "3D Tunnel Interceptor",
+      "hasAllFields": true
+    },
+    "sync": {
+      "pass": true,
+      "noteCount": 205,
+      "hyperNoteCount": 264,
+      "syncRate": 100,
+      "meanErrorMs": 0
+    },
+    "groundTruth": {
+      "pass": true,
+      "realSyncRate": 100,
+      "counterfactualSyncRate": 0,
+      "deltaPct": 100
+    },
+    "controls": {
+      "pass": true,
+      "consoleErrors": [],
+      "startedState": "playing",
+      "pausedState": "paused",
+      "resumedState": "playing",
+      "restartedTime": 0.176,
+      "autoPlayHits": 11
+    },
+    "antiDominance": {
+      "pass": true,
+      "idleDurationSec": 3,
+      "idleMisses": 6,
+      "idleHits": 2,
+      "idleHealth": 48.5,
+      "autoPlayHits": 11,
+      "verdict": "non-degenerate"
+    },
+    "visuals": {
+      "pass": true,
+      "frameCount": 180,
+      "animationByteDiffRatio": 0.9938,
+      "verseToDropDiffRatio": 0.9937,
+      "noTextBytes": 139068,
+      "previewGif": "qa/preview.gif",
+      "screenshots": [
+        "qa/shot-title.png",
+        "qa/shot-verse.png",
+        "qa/shot-drop.png",
+        "qa/shot-notext.png"
+      ]
+    },
+    "visualJudge": {
+      "pass": true,
+      "verdict": "approve",
+      "canvasMetrics": {
+        "meanLum": 0.157,
+        "contrastStd": 0.117,
+        "colorfulness": 0.741,
+        "litCoverage": 1
+      },
+      "verseToDropShift": 0.9937,
+      "vlmCritic": null
+    },
+    "mastery": {
+      "pass": true,
+      "deterministic": true,
+      "masteryGain": 93.47,
+      "policies": {
+        "random": {
+          "score": 18400,
+          "accuracy": 6.53,
+          "maxCombo": 3,
+          "counts": {
+            "PERFECT": 10,
+            "GREAT": 4,
+            "GOOD": 14,
+            "MISS": 27
+          },
+          "falsePresses": 465,
+          "totalNotes": 55,
+          "totalReward": -72.95
+        },
+        "reactive": {
+          "score": 40300,
+          "accuracy": 75.05,
+          "maxCombo": 55,
+          "counts": {
+            "PERFECT": 6,
+            "GREAT": 49,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 55,
+          "totalReward": 40.3
+        },
+        "qLearning": {
+          "score": 55000,
+          "accuracy": 100,
+          "maxCombo": 55,
+          "counts": {
+            "PERFECT": 55,
+            "GREAT": 0,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 55,
+          "totalReward": 55
+        },
+        "oracle": {
+          "score": 55000,
+          "accuracy": 100,
+          "maxCombo": 55,
+          "counts": {
+            "PERFECT": 55,
+            "GREAT": 0,
+            "GOOD": 0,
+            "MISS": 0
+          },
+          "falsePresses": 0,
+          "totalNotes": 55,
+          "totalReward": 55
+        }
+      },
+      "learningCurve": [
+        {
+          "episode": 0,
+          "accuracy": 0,
+          "score": 0
+        },
+        {
+          "episode": 2,
+          "accuracy": 100,
+          "score": 55000
+        },
+        {
+          "episode": 5,
+          "accuracy": 100,
+          "score": 55000
+        },
+        {
+          "episode": 10,
+          "accuracy": 100,
+          "score": 55000
+        },
+        {
+          "episode": 22,
+          "accuracy": 100,
+          "score": 55000
+        }
+      ]
+    }
+  }
+}

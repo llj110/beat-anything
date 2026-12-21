@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "2.0.0",
+  "id": "warp-corridor",
+  "title": "Warp Corridor",
+  "titleZh": "跃迁回廊",
+  "tagline": "Bank a 3D prism interceptor through a reactive hexagonal warp tunnel on every downbeat.",
+  "taglineZh": "在 3D 六边形棱镜跃迁隧道中随重拍侧倾穿环、相位冲刺与蓄能爆气。",
+  "stylePack": "neon-spatial-3d",
+  "genre": "3D Tunnel Interceptor",
+  "genreZh": "3D 隧道拦截",
+  "mechanic": "4-Sector 3D Banking + Phase Dash + Hold Flux Rails + Hyper-Fever",
+  "mechanicZh": "四象限 3D 侧倾 + 相位冲刺 + 能量长按光轨 + 超频爆气",
+  "bpm": 162,
+  "key": "G# major",
+  "duration": 76,
+  "sourceName": "[Synthwave]_Neon_Laser_Horizon.mp3",
+  "entry": "game/index.html",
+  "renderer": "Three.js WebGL 3D",
+  "createdAt": "2026-12-22T02:38:00.000Z"
+}

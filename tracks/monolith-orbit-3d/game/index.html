@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monolith Orbit 3D · Beat-Anything</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #08080a; color: #ece6db; font-family: 'Oswald', 'SF Pro Display', system-ui, sans-serif; }
+    canvas#stage { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+    .hud { position: fixed; inset: 0; pointer-events: none; z-index: 10; padding: 20px 26px; display: flex; flex-direction: column; justify-content: space-between; }
+    .hud-top { display: flex; justify-content: space-between; align-items: flex-start; }
+    .back-link { pointer-events: auto; display: inline-flex; padding: 6px 12px; border-radius: 6px; background: rgba(22, 22, 28, 0.8); border: 1px solid rgba(240, 148, 46, 0.42); color: #ece6db; text-decoration: none; font: 600 12px ui-monospace, monospace; }
+    .score { font: 700 36px ui-monospace, monospace; color: #ece6db; text-shadow: 0 0 18px rgba(240, 148, 46, 0.42); }
+    .meta { font: 600 12px ui-monospace, monospace; letter-spacing: 0.14em; color: rgba(236, 230, 219, 0.72); margin-top: 4px; }
+    .bars { display: flex; gap: 10px; margin-top: 8px; }
+    .bar { width: 150px; height: 7px; border-radius: 3px; background: rgba(255,255,255,0.12); overflow: hidden; }
+    .fill { height: 100%; transition: width 0.08s linear; }
+    #hp { width: 100%; background: linear-gradient(90deg, #f0942e, #ece6db); }
+    #fv { width: 0%; background: linear-gradient(90deg, #df2935, #f0942e); }
+    .overlay { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: radial-gradient(circle at 50% 45%, rgba(28, 20, 16, 0.62), rgba(8, 8, 10, 0.92)); text-align: center; padding: 24px; transition: opacity 0.25s; }
+    .overlay.hidden { opacity: 0; pointer-events: none; }
+    .eyebrow { font: 700 11px ui-monospace, monospace; letter-spacing: 0.26em; color: #f0942e; }
+    h1 { font-size: clamp(36px, 5vw, 58px); letter-spacing: 0.14em; text-transform: uppercase; }
+    .tagline { max-width: 520px; font: 400 14px/1.55 system-ui, sans-serif; color: rgba(236, 230, 219, 0.8); }
+    .diff-row { display: flex; gap: 10px; }
+    .diff-btn { pointer-events: auto; padding: 8px 16px; border-radius: 6px; border: 1px solid rgba(240, 148, 46, 0.4); background: rgba(22, 22, 28, 0.8); color: #ece6db; font: 600 12px ui-monospace, monospace; cursor: pointer; }
+    .diff-btn.active { background: #f0942e; color: #08080a; border-color: #f0942e; }
+    .start-btn { pointer-events: auto; padding: 13px 34px; border-radius: 6px; border: none; background: linear-gradient(90deg, #f0942e, #df2935); color: #08080a; font: 800 14px ui-monospace, monospace; letter-spacing: 0.16em; cursor: pointer; }
+    .judge { position: fixed; left: 50%; top: 26%; transform: translate(-50%, -50%); z-index: 12; font: 800 22px ui-monospace, monospace; letter-spacing: 0.2em; pointer-events: none; opacity: 0; transition: opacity 0.18s; }
+    body.ba-notext .hud, body.ba-notext .judge { opacity: 0 !important; visibility: hidden !important; }
+  </style>
+</head>
+<body>
+  <canvas id="stage"></canvas>
+  <div class="hud">
+    <div class="hud-top">
+      <div>
+        <a class="back-link" href="../../../beathub/">← BeatHub</a>
+        <div class="meta" id="hud-phase">PHASE 1 · 123 BPM · ORBITAL 3D</div>
+        <div class="bars"><div class="bar"><div class="fill" id="hp"></div></div><div class="bar"><div class="fill" id="fv"></div></div></div>
+      </div>
+      <div style="text-align:right;">
+        <div class="score" id="hud-score">000000</div>
+        <div class="meta" id="hud-combo">COMBO 0 · ×1 · ACC 100%</div>
+      </div>
+    </div>
+    <div class="meta" id="hud-foot" style="text-align:center;">WASD / ARROWS ORBIT SHIELD · SPACE PARRY METEOR · SHIFT ECLIPSE</div>
+  </div>
+  <div id="judge" class="judge"></div>
+  <div id="overlay" class="overlay">
+    <div class="eyebrow">OBSIDIAN MONOLITH 3D · THREE.JS WEBGL</div>
+    <h1 id="ov-title">MONOLITH ORBIT 3D</h1>
+    <p class="tagline" id="ov-sub">Snap the molten orbital shield across four cardinal arcs to intercept crimson lances, Space-parry heavy meteor cores, and ignite Solar Eclipse.</p>
+    <div class="diff-row">
+      <button class="diff-btn active" data-diff="standard" type="button">STANDARD 1.0×</button>
+      <button class="diff-btn" data-diff="master" type="button">MASTER 1.5×</button>
+      <button class="diff-btn" data-diff="overclock" type="button">OVERCLOCK 2.0×</button>
+    </div>
+    <button id="ba-start-btn" class="start-btn" type="button">ENGAGE ORBITAL RING</button>
+  </div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

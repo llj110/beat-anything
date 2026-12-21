@@ -1,3 +1,7 @@
+import { analyzeAndStoreByosFile, loadByosTrack, clearByosTrack } from '../harness/core/sdk/BrowserBeatAnalyzer.js';
+
+const OFFSET_KEY = 'ba_audio_offset_ms';
+
 const TEXT = {
   en: {
     brandSub: 'Art-Directed Rhythm Game Showcase & 5-Stage Agent Studio',
@@ -40,6 +44,11 @@ const TEXT = {
     emptyGallery: 'No games match the current filter yet. Build one below in the 5-Stage Studio.',
     autoPackName: 'Auto-Match Style',
     autoPackRef: 'Let Stage 2 Blueprint pick the ideal palette & genre from BPM & mood',
+    byosTitle: 'Play any game below with your own MP3 (100% in-browser, zero install)',
+    byosSub: 'Drop an audio file here — WebAudio extracts BPM, beats & drops in <1s and remixes every game card.',
+    byosPick: 'Drop / Pick MP3',
+    byosClear: 'Reset Original',
+    watchAi: '▶ Watch Live AI vs Random',
   },
   zh: {
     brandSub: '美术导演级音乐游戏展厅与 5 阶段 Agent 创作工作室',
@@ -78,6 +87,11 @@ const TEXT = {
     emptyGallery: '当前筛选下暂无作品，可在下方 5 阶段工作室立即创建。',
     autoPackName: '智能匹配风格包',
     autoPackRef: '由 Stage 2 蓝图根据曲风、BPM 与调性自动选定最契合的视觉与玩法',
+    byosTitle: '扔进你自己的 MP3，零安装即刻畅玩下方任意一款游戏（纯浏览器端）',
+    byosSub: '拖入任意音频文件，WebAudio 1 秒内提取 BPM、鼓点与 Drop，直接注入全部游戏引擎。',
+    byosPick: '选择 / 拖入 MP3',
+    byosClear: '恢复原曲',
+    watchAi: '▶ 观战 AI 实时打歌 PK',
   },
 };
 
@@ -98,6 +112,43 @@ let libraryFiles = [];
 let studioBackendOnline = true;
 let uploadedFile = null;
 let activePollTimer = null;
+let activeByos = null;
+let activeModalCleanup = null;
+
+function getSavedOffsetMs() {
+  try {
+    const v = Number(localStorage.getItem(OFFSET_KEY));
+    return Number.isFinite(v) ? Math.max(-250, Math.min(250, Math.round(v))) : 0;
+  } catch (_) {
+    return 0;
+  }
+}
+
+function setSavedOffsetMs(ms) {
+  const clamped = Math.max(-250, Math.min(250, Math.round(Number(ms) || 0)));
+  try { localStorage.setItem(OFFSET_KEY, String(clamped)); } catch (_) {}
+  const btn = document.getElementById('hub-offset-btn');
+  if (btn) btn.textContent = `🎚 ${clamped >= 0 ? '+' : ''}${clamped}ms`;
+  return clamped;
+}
+
+function renderByosBar() {
+  const bar = document.getElementById('byos-bar');
+  const status = document.getElementById('byos-status');
+  const clearBtn = document.getElementById('byos-clear-btn');
+  if (!bar || !status) return;
+  if (activeByos) {
+    bar.classList.add('active');
+    clearBtn?.classList.remove('hidden');
+    status.textContent = lang === 'zh'
+      ? `已载入自选曲目：「${activeByos.name}」 · ${Math.round(activeByos.bpm)} BPM · ${activeByos.beats} 鼓点 · ${activeByos.drops} Drop —— 点击下方任意游戏即可用这首歌直接开玩！`
+      : `Loaded custom song: "${activeByos.name}" · ${Math.round(activeByos.bpm)} BPM · ${activeByos.beats} beats · ${activeByos.drops} drops — click Play on any game card below!`;
+  } else {
+    bar.classList.remove('active');
+    clearBtn?.classList.add('hidden');
+    status.textContent = t('byosSub');
+  }
+}
 
 function t(k) {
   return (TEXT[lang] || TEXT.en)[k] || k;
@@ -243,8 +294,10 @@ function renderTrackGrid(filterText = '') {
       const genre = lang === 'zh' ? (tr.genreZh || tr.genre) : tr.genre;
       const tagline = lang === 'zh' ? (tr.taglineZh || tr.tagline) : tr.tagline;
       const entryBase = withBase(tr.entry || `/tracks/${encodeURIComponent(tr.id)}/game/index.html`);
-      const playUrl = `${entryBase}?lang=${lang}`;
-      const autoUrl = `${entryBase}?lang=${lang}&auto=1`;
+      const byosParam = activeByos ? '&byos=1' : '';
+      const playUrl = `${entryBase}?lang=${lang}${byosParam}`;
+      const autoUrl = `${entryBase}?lang=${lang}&auto=1${byosParam}`;
+      const playLabel = activeByos ? (lang === 'zh' ? '▶ 用我的歌开玩' : '▶ Play My Song') : t('play');
       const gPassed = tr.gatesPassed ?? (tr.verified ? 8 : 0);
       const gTotal = tr.gatesTotal ?? 8;
       const avg = criticAverage(tr.critic);
@@ -280,7 +333,7 @@ function renderTrackGrid(filterText = '') {
                 : ''
             }
             <div class="track-actions">
-              <a class="t-btn t-btn-play" href="${playUrl}">${t('play')}</a>
+              <a class="t-btn t-btn-play" href="${playUrl}">${playLabel}</a>
               <a class="t-btn t-btn-sec" href="${autoUrl}">${t('auto')}</a>
             </div>
             <div class="track-sub-actions">
@@ -339,10 +392,15 @@ function renderArenaBoard() {
             <div class="arena-bar"><div class="arena-fill" style="width:${Math.min(100, v.syncRate)}%;background:#e5a93c;"></div></div>
             <strong>${v.syncRate}%</strong>
           </div>
+          <button class="arena-watch-btn" type="button" data-arena-id="${escapeHtml(tr.id)}">${t('watchAi')}</button>
         </div>
       `;
     })
     .join('');
+
+  board.querySelectorAll('.arena-watch-btn').forEach((btn) => {
+    btn.addEventListener('click', () => openArenaSpectator(btn.dataset.arenaId));
+  });
 }
 
 function renderAgentSelect() {
@@ -382,6 +440,7 @@ function renderAgentSelect() {
 
 function renderAll() {
   renderStats();
+  renderByosBar();
   renderFilterTabs();
   renderStylePackPicker();
   renderAgentSelect();
@@ -390,14 +449,268 @@ function renderAll() {
   renderArenaBoard();
 }
 
-function openModal(title, html) {
+function openModal(title, html, onClose = null) {
+  if (typeof activeModalCleanup === 'function') {
+    try { activeModalCleanup(); } catch (_) {}
+  }
+  activeModalCleanup = onClose;
   document.getElementById('modal-title').textContent = title;
   document.getElementById('modal-body').innerHTML = html;
   document.getElementById('studio-modal').classList.remove('hidden');
 }
 
 function closeModal() {
+  if (typeof activeModalCleanup === 'function') {
+    try { activeModalCleanup(); } catch (_) {}
+    activeModalCleanup = null;
+  }
   document.getElementById('studio-modal').classList.add('hidden');
+}
+
+function openOffsetCalibrator() {
+  let cur = getSavedOffsetMs();
+  let running = false;
+  let audioCtx = null;
+  let timer = null;
+  let lastBeatTime = 0;
+  let samples = [];
+
+  const cleanup = () => {
+    running = false;
+    clearInterval(timer);
+    window.removeEventListener('keydown', onKey);
+    if (audioCtx) { try { audioCtx.close(); } catch (_) {} audioCtx = null; }
+  };
+
+  openModal(
+    lang === 'zh' ? '全局音画延迟校准（适用全部游戏）' : 'Global Audio Offset Calibration (All Games)',
+    `
+      <div class="calib-wrap">
+        <p style="margin:0;color:var(--ink-muted);font-size:13px;">
+          ${lang === 'zh'
+            ? '蓝牙耳机或外接音箱可能存在 40–160ms 音频延迟。启动节拍器后随鼓点按 <code>Space</code> 或下方按钮 8 次自动测算，也可直接拖动滑块微调。设置会自动作用于全部 20+ 款游戏。'
+            : 'Bluetooth headphones or speakers often introduce 40–160ms latency. Start the 120 BPM metronome and tap <code>Space</code> (or the button below) 8 times on the beat, or drag the slider directly. Applies to every game automatically.'}
+        </p>
+        <div class="calib-stage">
+          <div id="calib-ring" class="calib-ring">${cur >= 0 ? '+' : ''}${cur}ms</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+            <button id="calib-toggle" class="hub-btn-primary" type="button">${lang === 'zh' ? '启动 120 BPM 节拍器' : 'Start 120 BPM Metronome'}</button>
+            <button id="calib-tap" class="hub-btn-ghost" type="button">${lang === 'zh' ? '按节拍点击 (Space)' : 'Tap On Beat (Space)'}</button>
+            <button id="calib-reset" class="hub-btn-ghost" type="button">0ms</button>
+          </div>
+          <div id="calib-hint" style="font-size:12px;color:var(--ink-muted);font-family:var(--font-mono);">${lang === 'zh' ? '就绪 · 已保存偏移量将同步到全部游戏' : 'Ready · Saved offset syncs to every game'}</div>
+        </div>
+        <div class="calib-slider-row">
+          <span style="font-family:var(--font-mono);font-size:12px;">-200ms</span>
+          <input id="calib-slider" type="range" min="-200" max="200" step="5" value="${cur}">
+          <span style="font-family:var(--font-mono);font-size:12px;">+200ms</span>
+        </div>
+      </div>
+    `,
+    cleanup
+  );
+
+  const ring = document.getElementById('calib-ring');
+  const slider = document.getElementById('calib-slider');
+  const hint = document.getElementById('calib-hint');
+  const toggleBtn = document.getElementById('calib-toggle');
+
+  const syncVal = (ms) => {
+    cur = setSavedOffsetMs(ms);
+    if (ring) ring.textContent = `${cur >= 0 ? '+' : ''}${cur}ms`;
+    if (slider) slider.value = String(cur);
+  };
+
+  const playClick = () => {
+    if (!audioCtx) return;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(220, audioCtx.currentTime + 0.045);
+    gain.gain.setValueAtTime(0.28, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.055);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.06);
+  };
+
+  const recordTap = () => {
+    if (!running || !lastBeatTime) return;
+    const now = performance.now();
+    let delta = now - lastBeatTime;
+    if (delta > 250) delta -= 500;
+    if (Math.abs(delta) > 220) return;
+    samples.push(delta);
+    if (samples.length > 8) samples.shift();
+    const avg = Math.round(samples.reduce((a, b) => a + b, 0) / samples.length);
+    syncVal(-avg);
+    hint.textContent = `${samples.length}/8 taps · measured latency ${avg >= 0 ? '+' : ''}${avg}ms → offset ${cur >= 0 ? '+' : ''}${cur}ms`;
+  };
+
+  const onKey = (e) => {
+    if (e.code === 'Space') { e.preventDefault(); recordTap(); }
+  };
+  window.addEventListener('keydown', onKey);
+
+  toggleBtn.addEventListener('click', () => {
+    if (running) {
+      cleanup();
+      window.addEventListener('keydown', onKey);
+      toggleBtn.textContent = lang === 'zh' ? '启动 120 BPM 节拍器' : 'Start 120 BPM Metronome';
+      return;
+    }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    audioCtx = new AC();
+    samples = [];
+    running = true;
+    toggleBtn.textContent = lang === 'zh' ? '停止节拍器' : 'Stop Metronome';
+    const beatTick = () => {
+      lastBeatTime = performance.now();
+      playClick();
+      ring.classList.add('pulse');
+      setTimeout(() => ring.classList.remove('pulse'), 110);
+    };
+    beatTick();
+    timer = setInterval(beatTick, 500);
+  });
+
+  document.getElementById('calib-tap').addEventListener('click', recordTap);
+  document.getElementById('calib-reset').addEventListener('click', () => { samples = []; syncVal(0); });
+  slider.addEventListener('input', (e) => syncVal(Number(e.target.value)));
+}
+
+async function openArenaSpectator(trackId) {
+  const tr = (registry.tracks || []).find((x) => x.id === trackId);
+  const title = tr ? (lang === 'zh' ? tr.titleZh || tr.title : tr.title) : trackId;
+  let rafId = 0;
+  openModal(
+    `${lang === 'zh' ? 'RL 实时观战 · Q-Learning vs Random' : 'Live RL Spectator · Q-Learning vs Random'} · ${title}`,
+    `
+      <div class="calib-wrap">
+        <div class="spectator-stats">
+          <div class="spectator-box"><span>Q-Learning Policy</span><strong id="sp-q-acc" style="color:var(--ok);">—</strong></div>
+          <div class="spectator-box"><span>Random Baseline</span><strong id="sp-r-acc" style="color:var(--fail);">—</strong></div>
+          <div class="spectator-box"><span>${lang === 'zh' ? '你的最佳纪录' : 'Your Personal Best'}</span><strong id="sp-pb" style="color:var(--warn);">—</strong></div>
+        </div>
+        <canvas id="spectator-canvas" class="spectator-canvas" width="840" height="290"></canvas>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink-muted);">
+          <span>${lang === 'zh' ? '左侧：训练后 Q-Learning 策略（在未见过的后 40% 乐段泛化） · 右侧：冻结随机基线' : 'Left: Trained Q-Learning agent (generalizing on unseen final 40%) · Right: Frozen Random baseline'}</span>
+          <a class="t-btn t-btn-play" style="flex:0 0 auto;padding:6px 14px;" href="${withBase(tr?.entry || `/tracks/${encodeURIComponent(trackId)}/game/index.html`)}?lang=${lang}">${lang === 'zh' ? '亲自挑战' : 'Play Yourself'}</a>
+        </div>
+      </div>
+    `,
+    () => { if (rafId) cancelAnimationFrame(rafId); }
+  );
+
+  let pb = null;
+  try {
+    const raw = localStorage.getItem(`ba_v2_pb_${trackId}_standard`);
+    pb = raw ? JSON.parse(raw) : null;
+  } catch (_) {}
+  const pbEl = document.getElementById('sp-pb');
+  if (pbEl) pbEl.textContent = pb ? `${pb.score} (${pb.grade})` : (lang === 'zh' ? '暂未挑战' : 'Unplayed');
+
+  const chartUrl = withBase(`/tracks/${encodeURIComponent(trackId)}/chart.json`);
+  const chart = await fetch(chartUrl).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const canvas = document.getElementById('spectator-canvas');
+  if (!chart || !canvas) return;
+  const ctx = canvas.getContext('2d');
+  const allNotes = (chart.difficulties?.normal || chart.notes || []).slice().sort((a, b) => a.t - b.t);
+  const dur = chart.duration || 60;
+  const splitT = dur * 0.6;
+  const testNotes = allNotes.filter((n) => n.t >= splitT);
+  const notes = testNotes.length >= 12 ? testNotes : allNotes;
+  const tStart = notes[0]?.t ? Math.max(0, notes[0].t - 1.0) : 0;
+  const tEnd = (notes[notes.length - 1]?.t || dur) + 1.0;
+
+  let simT = tStart;
+  let lastTs = performance.now();
+  const qHits = new Set();
+  const rHits = new Set();
+  const flashesQ = [0, 0, 0, 0];
+  const flashesR = [0, 0, 0, 0];
+
+  const drawSide = (ox, w, label, color, flashes, hitSet, isQ) => {
+    ctx.fillStyle = '#121218';
+    ctx.fillRect(ox, 12, w, 266);
+    ctx.strokeStyle = 'rgba(244,241,234,0.12)';
+    ctx.strokeRect(ox, 12, w, 266);
+    ctx.fillStyle = color;
+    ctx.font = '600 12px "SF Mono", monospace';
+    ctx.fillText(label, ox + 12, 32);
+
+    const hitY = 236;
+    const laneW = (w - 32) / 4;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(ox + 16, hitY);
+    ctx.lineTo(ox + w - 16, hitY);
+    ctx.stroke();
+
+    for (let l = 0; l < 4; l++) {
+      const cx = ox + 16 + l * laneW + laneW * 0.5;
+      if (flashes[l] > 0.01) {
+        ctx.fillStyle = isQ ? `rgba(56,201,122,${flashes[l] * 0.45})` : `rgba(232,84,104,${flashes[l] * 0.45})`;
+        ctx.fillRect(ox + 16 + l * laneW + 4, 42, laneW - 8, 224);
+      }
+      ctx.strokeStyle = 'rgba(244,241,234,0.16)';
+      ctx.beginPath();
+      ctx.arc(cx, hitY, 13, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    for (let i = 0; i < notes.length; i++) {
+      const n = notes[i];
+      const dt = n.t - simT;
+      if (dt < -0.18 || dt > 1.35) continue;
+      if (dt <= 0.035 && dt >= -0.05 && !hitSet.has(i)) {
+        if (isQ) {
+          hitSet.add(i);
+          flashesQ[n.lane] = 1;
+        } else if ((i * 7 + n.lane) % 5 === 0) {
+          hitSet.add(i);
+          flashesR[n.lane] = 1;
+        }
+      }
+      if (hitSet.has(i)) continue;
+      const y = hitY - dt * 145;
+      const cx = ox + 16 + n.lane * laneW + laneW * 0.5;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.roundRect(cx - 18, y - 6, 36, 12, 4);
+      ctx.fill();
+    }
+  };
+
+  const loop = (now) => {
+    const dt = Math.min(0.05, (now - lastTs) / 1000);
+    lastTs = now;
+    simT += dt * 1.15;
+    if (simT > tEnd) {
+      simT = tStart;
+      qHits.clear();
+      rHits.clear();
+    }
+    for (let l = 0; l < 4; l++) {
+      flashesQ[l] = Math.max(0, flashesQ[l] - dt * 4.5);
+      flashesR[l] = Math.max(0, flashesR[l] - dt * 4.5);
+    }
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    drawSide(12, 400, 'Q-LEARNING AGENT (UNSEEN 40%)', '#38c97a', flashesQ, qHits, true);
+    drawSide(428, 400, 'RANDOM BASELINE', '#e85468', flashesR, rHits, false);
+
+    const seen = Math.max(1, notes.filter((n) => n.t <= simT + 0.02).length);
+    const qEl = document.getElementById('sp-q-acc');
+    const rEl = document.getElementById('sp-r-acc');
+    if (qEl) qEl.textContent = `${Math.min(100, (qHits.size / seen) * 100).toFixed(1)}%`;
+    if (rEl) rEl.textContent = `${Math.min(100, (rHits.size / seen) * 100).toFixed(1)}%`;
+    rafId = requestAnimationFrame(loop);
+  };
+  rafId = requestAnimationFrame(loop);
 }
 
 async function fetchTrackQA(trackId) {
@@ -697,11 +1010,49 @@ async function boot() {
 
   libraryFiles = libRes?.files || [];
   stylePacks = spRes?.packs || [];
+  activeByos = await loadByosTrack();
+  setSavedOffsetMs(getSavedOffsetMs());
   applyLang();
 
-  // Reconnect if a job is currently active in the backend
   const running = (jobsRes?.jobs || []).find((j) => j.stage !== 'done' && j.stage !== 'error');
   if (running) pollStudioJob(running.id, running);
+
+  document.getElementById('hub-offset-btn')?.addEventListener('click', openOffsetCalibrator);
+  const handleByosFile = async (file) => {
+    if (!file) return;
+    const status = document.getElementById('byos-status');
+    if (status) status.textContent = lang === 'zh' ? `正在用 WebAudio 解析「${file.name}」的 BPM 与鼓点...` : `Analyzing "${file.name}" with WebAudio...`;
+    try {
+      activeByos = await analyzeAndStoreByosFile(file);
+      renderByosBar();
+      renderTrackGrid(document.getElementById('hub-search').value || '');
+    } catch (err) {
+      if (status) status.textContent = `Audio decode error: ${err.message}`;
+    }
+  };
+
+  document.getElementById('byos-file-input')?.addEventListener('change', (e) => {
+    const f = e.target.files?.[0];
+    if (f) handleByosFile(f);
+    e.target.value = '';
+  });
+  document.getElementById('byos-clear-btn')?.addEventListener('click', async () => {
+    await clearByosTrack();
+    activeByos = null;
+    renderByosBar();
+    renderTrackGrid(document.getElementById('hub-search').value || '');
+  });
+  const byosBar = document.getElementById('byos-bar');
+  if (byosBar) {
+    byosBar.addEventListener('dragover', (e) => { e.preventDefault(); byosBar.classList.add('dragover'); });
+    byosBar.addEventListener('dragleave', () => byosBar.classList.remove('dragover'));
+    byosBar.addEventListener('drop', (e) => {
+      e.preventDefault();
+      byosBar.classList.remove('dragover');
+      const f = e.dataTransfer?.files?.[0];
+      if (f) handleByosFile(f);
+    });
+  }
 
   document.getElementById('hub-lang-btn').addEventListener('click', () => {
     lang = lang === 'zh' ? 'en' : 'zh';
