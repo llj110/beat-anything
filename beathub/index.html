@@ -18,9 +18,10 @@
         </div>
       </div>
       <nav class="hub-nav-links">
-        <a class="hub-link" href="#gallery" data-i18n="navGallery">Gallery</a>
+        <a class="hub-link" href="#gallery" data-i18n="navGallery">Solo Games</a>
+        <a class="hub-link" href="#bench" data-i18n="navBench">1v1 BeatBench</a>
         <a class="hub-link" href="#studio" data-i18n="navStudio">5-Stage Studio</a>
-        <a class="hub-link" href="#arena" data-i18n="navArena">RL Arena</a>
+        <a class="hub-link" href="#arena" data-i18n="navArena">Solo RL</a>
         <button id="hub-offset-btn" class="hub-btn-ghost" type="button" title="Audio Offset Calibration">🎚 0ms</button>
         <button id="hub-lang-btn" class="hub-btn-ghost" type="button">EN / 中文</button>
       </nav>
@@ -71,6 +72,33 @@
       </div>
 
       <div id="track-grid" class="hub-grid"></div>
+    </section>
+
+    <section id="bench" class="hub-section">
+      <div class="hub-section-head">
+        <div>
+          <div class="hub-kicker" data-i18n="benchKicker">ADVERSARIAL MULTI-AGENT BENCHMARK · NON-SATURATING ELO</div>
+          <h2 data-i18n="benchTitle">1v1 Competitive BeatBench</h2>
+          <p data-i18n="benchSub">Unlike single-player timing where lookup bots hit 100%, BeatBench pits two agents (or Human vs AI) head-to-head on live musical beats with Garbage Waves, Counter-Parries, Guard-Shatter Feints, Fog of War, and Sudden Death.</p>
+        </div>
+      </div>
+      <div id="bench-arenas" class="bench-arena-grid"></div>
+      <div class="bench-analytics-grid">
+        <div class="bench-panel">
+          <div class="bench-panel-head">
+            <h3 data-i18n="benchEloTitle">Bradley-Terry Elo Leaderboard (960 Matches)</h3>
+            <span id="bench-meta-pill" class="pill-style">Non-saturated</span>
+          </div>
+          <div id="bench-leaderboard"></div>
+        </div>
+        <div class="bench-panel">
+          <div class="bench-panel-head">
+            <h3 data-i18n="benchMatrixTitle">6×6 Head-to-Head Win-Rate Matrix</h3>
+            <span class="pill-style">Row vs Col</span>
+          </div>
+          <div id="bench-matrix" class="bench-matrix-wrap"></div>
+        </div>
+      </div>
     </section>
 
     <section id="studio" class="hub-section">

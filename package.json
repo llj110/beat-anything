@@ -1,7 +1,7 @@
 {
   "name": "beat-anything",
-  "version": "2.1.0",
-  "description": "Beat-Anything v2.1: Drop any song, play a bespoke 2D or Three.js 3D browser game — featuring zero-install WebAudio BYOS remix, 9 Style Packs, Native/Guided multi-agent harness, ba mod & export, 8-gate + VLM Critic, and Gymnasium RL Arena.",
+  "version": "2.2.0",
+  "description": "Beat-Anything v2.2: Solo 2D/3D rhythm games + 1v1 Competitive BeatBench (non-saturating Bradley-Terry Elo, 4 adversarial arenas, 6 AI agents, Human vs Boss AI, browser BYOS, multi-agent studio harness).",
   "type": "module",
   "bin": {
     "ba": "./harness/cli/ba.mjs",
@@ -14,6 +14,7 @@
     "hub": "node harness/cli/ba.mjs hub --port 4173",
     "verify": "node harness/cli/ba.mjs verify --all",
     "verify:all": "node harness/cli/ba.mjs verify --all",
+    "bench": "node harness/cli/ba.mjs bench",
     "mod": "node harness/cli/ba.mjs mod",
     "export": "node harness/cli/ba.mjs export",
     "publish": "node harness/cli/ba.mjs publish"

@@ -10,6 +10,7 @@ import { runModTrack } from '../pipeline/ModEngine.mjs';
 import { exportTrack } from '../pipeline/Exporter.mjs';
 import { buildPortableEnv, listAvailableAgents } from '../pipeline/AgentRunner.mjs';
 import { runArena } from '../agent-api/baselines/arena.mjs';
+import { runBeatBenchTournament } from '../bench/Tournament.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '../..');
@@ -523,6 +524,18 @@ async function main() {
     const id = args[1];
     const chart = JSON.parse(fs.readFileSync(path.join(ROOT, 'tracks', id, 'chart.json'), 'utf8'));
     console.log(JSON.stringify(runArena(chart), null, 2));
+  } else if (cmd === 'bench') {
+    const matchesPerPair = Number(getFlag(args, '--matches', '12')) || 12;
+    const trainEpisodes = Number(getFlag(args, '--episodes', '60')) || 60;
+    const res = runBeatBenchTournament(ROOT, { matchesPerPair, trainEpisodes });
+    fs.writeFileSync(path.join(ROOT, 'bench-results.json'), JSON.stringify(res, null, 2));
+    console.log(`\n=== BeatBench Competitive 1v1 Tournament (${res.totalMatches} matches across ${res.arenas.length} arenas) ===`);
+    console.log(`Non-saturated: ${res.nonSaturated} | Elo Spread: ${res.eloSpread}\n`);
+    for (let i = 0; i < res.leaderboard.length; i++) {
+      const r = res.leaderboard[i];
+      console.log(`  #${i + 1}  ${r.name.padEnd(20)} | Elo ${String(r.elo).padStart(4)} | WR ${String(r.winRate + '%').padStart(6)} | W/L/D ${r.wins}/${r.losses}/${r.draws} | Parries=${r.parries} Feints=${r.feints}`);
+    }
+    console.log(`\nSaved bench-results.json`);
   } else if (cmd === 'publish') {
     cmdPublish();
   } else if (cmd === 'hub') {
@@ -540,6 +553,7 @@ Usage:
   ba critic <id> [--agent auto|codex|claude|gemini]  Run Independent VLM Art & Game-Feel Critic
   ba iterate <id> "<feedback>" [--agent ...]         Run Human-in-the-Loop polish round
   ba arena <id>                                      Run JS deterministic Q-Learning RL benchmark
+  ba bench [--matches 12] [--episodes 60]            Run 4-Arena 6-Agent Competitive 1v1 Elo Tournament
   ba publish                                         Rebuild registry.json
   ba hub [--port 4173]                               Launch BeatHub + BYOS Remix + Live 5-Stage Studio`);
   }

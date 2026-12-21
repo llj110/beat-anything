@@ -146,12 +146,22 @@ node harness/cli/ba.mjs export warp-corridor --format bundle                # �
 
 > **在线静态部署**：开箱支持 **GitHub Pages**（内置 `.github/workflows/pages.yml`）、**Vercel**（`vercel.json`）或 **Cloudflare Pages**，零后端即可公网畅玩全部 23 款单品，并支持浏览器端直接拖入本地 MP3 实时游玩。
 
-## RL 竞技场
+## 1v1 竞技基准（BeatBench）与 RL 竞技场
 
-每首曲目均暴露确定性的 JS（`harness/agent-api/js/BeatEnv.mjs`）与 **Gymnasium 兼容 Python**（`harness/agent-api/python/beat_env.py`）强化学习环境；BeatHub 内置 **AI 实时打歌观战**，并配套 4 算法 Python 基准（Random / Q-Learning / REINFORCE Policy Gradient / Greedy Oracle）：
+单纯的单机踩拍容易让查表/贪心策略轻松刷到 `100%` 满分。**BeatBench** 新增 **4 个可玩的 1v1 竞技节奏博弈擂台**（`节拍博弈擂台`、`复节奏攻城战`、`迷雾截拍对决`、`日食能量争夺`），引入 **干扰波叠压、重拍弹反、虚招破防、水墨迷雾与日食骤死**，既支持 **人类 vs AI Boss 亲自对抗**，也支持 **AI vs AI 实时观战** 与 **960 场非饱和 Bradley-Terry Elo 排位**：
+
+| 排名 | 智能体 | Elo | 胜率 | 风格特征 |
+| :---: | --- | ---: | ---: | --- |
+| 1 | **Q-Learning RL** | `1333` | `70.6%` | 多对手强化学习训练（对单机贪心胜率 `84.4%`，绝非虚高 `100%`） |
+| 2 | **Aggro-Rush** | `1253` | `58.4%` | 高频干扰波强攻压制 |
+| 3 | **Expectimax-Adaptive** | `1215` | `52.2%` | 在线对手建模 + 期望收益博弈搜索（对强攻胜率 `75%`） |
+| 4 | **Turtle-Parry** | `1191` | `48.3%` | 反击铁壁（对博弈搜索胜率 `73.4%`） |
+| 5 | **Greedy-Tap** | `1179` | `46.4%` | 单机贪心打拍（在真实 1v1 对抗中明显吃瘪） |
+| 6 | **Random** | `1030` | `24.1%` | 随机合法动作基线 |
 
 ```bash
-node harness/cli/ba.mjs arena warp-corridor
+node harness/cli/ba.mjs bench                                              # 跑完 960 场 6 智能体 Elo 循环赛
+python harness/agent-api/python/beat_duel_env.py --arena tempo-clash       # Python 双智能体对抗环境
 python harness/agent-api/python/train_baselines.py tracks/warp-corridor/chart.json
 ```
 

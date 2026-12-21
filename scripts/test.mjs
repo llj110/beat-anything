@@ -6,6 +6,8 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { verifyChartMath } from '../harness/evaluation/verify-chart-math.mjs';
 import { BeatEnv } from '../harness/agent-api/js/BeatEnv.mjs';
+import { BeatDuelEnv, ARENAS } from '../harness/bench/DuelEngine.mjs';
+import { createAgentRoster } from '../harness/bench/Agents.mjs';
 import { analyzeAudioBuffer } from '../harness/core/sdk/BrowserBeatAnalyzer.js';
 import { exportTrack } from '../harness/pipeline/Exporter.mjs';
 
@@ -33,7 +35,11 @@ const jsFiles = [
   'harness/evaluation/verify-v2.mjs',
   'harness/agent-api/js/BeatEnv.mjs',
   'harness/agent-api/baselines/arena.mjs',
+  'harness/bench/DuelEngine.mjs',
+  'harness/bench/Agents.mjs',
+  'harness/bench/Tournament.mjs',
   'beathub/hub.js',
+  'beathub/arena.js',
   'scripts/test.mjs',
 ];
 for (const rel of jsFiles) checkSyntax(path.join(ROOT, rel));
@@ -132,4 +138,30 @@ const runOnce = () => {
 assert.equal(runOnce(), runOnce(), 'BeatEnv must be deterministic under fixed seed');
 checks++;
 
-console.log(`✓ Beat-Anything test suite passed (${checks} checks across ${reg.tracks.length} games, ${packFiles.length} Style Packs & ${skillDirs.length} Studio Skills).`);
+// 7. BeatBench 1v1 Competitive Duel Engine & Non-Saturation Tournament check
+{
+  const bench = JSON.parse(fs.readFileSync(path.join(ROOT, 'bench-results.json'), 'utf8'));
+  assert.equal(bench.arenas.length, ARENAS.length, 'bench-results.json arena count mismatch');
+  assert.equal(bench.leaderboard.length, 6, 'Expected 6 competitive agents in BeatBench leaderboard');
+  assert.ok(bench.nonSaturated, 'BeatBench must remain non-saturated (top win rate < 96%)');
+  assert.ok(bench.leaderboard[0].winRate < 95, `Top agent winRate too saturated: ${bench.leaderboard[0].winRate}%`);
+  assert.ok(bench.eloSpread >= 180, `Expected meaningful Elo spread >= 180, got ${bench.eloSpread}`);
+
+  // Deterministic 1v1 duel replay under fixed seed
+  const replay = () => {
+    const env = new BeatDuelEnv('tempo-clash', null, { seed: 777 });
+    const [r0, r1] = [createAgentRoster()[2], createAgentRoster()[3]];
+    r0.reset(11);
+    r1.reset(22);
+    let [o0, o1] = env.reset(777);
+    while (!env.done) {
+      const res = env.step(r0.act(o0), r1.act(o1));
+      [o0, o1] = res.obs;
+    }
+    return JSON.stringify(env.getSummary());
+  };
+  assert.equal(replay(), replay(), 'BeatDuelEnv must be deterministic under fixed seed');
+  checks += 6;
+}
+
+console.log(`✓ Beat-Anything test suite passed (${checks} checks across ${reg.tracks.length} games, ${ARENAS.length} 1v1 arenas, ${packFiles.length} Style Packs & ${skillDirs.length} Studio Skills).`);

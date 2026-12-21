@@ -5,9 +5,15 @@ const OFFSET_KEY = 'ba_audio_offset_ms';
 const TEXT = {
   en: {
     brandSub: 'Art-Directed Rhythm Game Showcase & 5-Stage Agent Studio',
-    navGallery: 'Gallery',
+    navGallery: 'Solo Games',
+    navBench: '1v1 BeatBench',
     navStudio: '5-Stage Studio',
-    navArena: 'RL Arena',
+    navArena: 'Solo RL',
+    benchKicker: 'ADVERSARIAL MULTI-AGENT BENCHMARK · NON-SATURATING ELO',
+    benchTitle: '1v1 Competitive BeatBench',
+    benchSub: 'Unlike single-player timing where lookup bots hit 100%, BeatBench pits two agents (or Human vs AI) head-to-head on live musical beats with Garbage Waves, Counter-Parries, Guard-Shatter Feints, Fog of War, and Sudden Death.',
+    benchEloTitle: 'Bradley-Terry Elo Leaderboard (960 Matches)',
+    benchMatrixTitle: '6×6 Head-to-Head Win-Rate Matrix',
     heroEyebrow: 'LIBROSA BEAT EXTRACTION · 5-STAGE AGENT HARNESS · 8-GATE + VLM ART CRITIC · STANDALONE GAMES',
     heroTitle: 'One song in. One art-directed playable game out.',
     heroDesc:
@@ -52,9 +58,15 @@ const TEXT = {
   },
   zh: {
     brandSub: '美术导演级音乐游戏展厅与 5 阶段 Agent 创作工作室',
-    navGallery: '作品展厅',
+    navGallery: '单机作品',
+    navBench: '1v1 竞技基准',
     navStudio: '5 阶段工作室',
-    navArena: 'RL 竞技场',
+    navArena: '单机 RL',
+    benchKicker: '对抗性多智能体基准 · 非饱和 ELO 排位',
+    benchTitle: '1v1 竞技博弈基准（BeatBench）',
+    benchSub: '告别单机打拍轻松 100% 满分：双智能体（或人机 1v1）在同一首曲子的实时节拍上进行干扰波压制、重拍弹反、虚招破防、水墨迷雾与骤死博弈，真实拉开策略与算法差距。',
+    benchEloTitle: 'Bradley-Terry Elo 排行榜（960 场循环赛）',
+    benchMatrixTitle: '6×6 胜率对抗热力矩阵',
     heroEyebrow: 'LIBROSA 精准节拍 · 5 阶段自研 AGENT HARNESS · 8 门禁 + VLM 美术盲审 · 独立单品游戏',
     heroTitle: '扔进任意一首歌，直出一款独立美术级音乐游戏。',
     heroDesc:
@@ -106,6 +118,7 @@ let lang = (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'e
 let styleFilter = 'all';
 let selectedStylePack = 'auto';
 let registry = { tracks: [] };
+let benchResults = null;
 let stylePacks = [];
 let availableAgents = [];
 let libraryFiles = [];
@@ -438,6 +451,92 @@ function renderAgentSelect() {
   if (prev) sel.value = prev;
 }
 
+function renderBeatBench() {
+  const arenasEl = document.getElementById('bench-arenas');
+  const lbEl = document.getElementById('bench-leaderboard');
+  const matEl = document.getElementById('bench-matrix');
+  if (!arenasEl || !lbEl || !matEl) return;
+  if (!benchResults) {
+    arenasEl.innerHTML = `<div class="empty-state">Run <code>node harness/cli/ba.mjs bench</code> to generate Elo rankings.</div>`;
+    return;
+  }
+
+  const pill = document.getElementById('bench-meta-pill');
+  if (pill) {
+    pill.textContent = lang === 'zh'
+      ? `${benchResults.totalMatches} 场 · Elo 跨度 ${benchResults.eloSpread}`
+      : `${benchResults.totalMatches} matches · Elo Δ${benchResults.eloSpread}`;
+  }
+
+  arenasEl.innerHTML = (benchResults.arenas || [])
+    .map((a) => {
+      const title = lang === 'zh' ? (a.titleZh || a.title) : a.title;
+      const mech = lang === 'zh' ? (a.mechanicZh || a.mechanic) : a.mechanic;
+      const tag = lang === 'zh' ? (a.taglineZh || a.tagline) : a.tagline;
+      const humanUrl = `./arena.html?arena=${encodeURIComponent(a.id)}&p1=human&p2=q-learning&lang=${lang}`;
+      const watchUrl = `./arena.html?arena=${encodeURIComponent(a.id)}&p1=q-learning&p2=expectimax-pro&autostart=1&lang=${lang}`;
+      return `
+        <article class="bench-arena-card">
+          <h3><span>${escapeHtml(title)}</span><span class="pill-gate ok">1v1</span></h3>
+          <div class="bench-arena-mech">${escapeHtml(mech)}</div>
+          <p>${escapeHtml(tag)}</p>
+          <div class="bench-arena-btns">
+            <a class="t-btn t-btn-play" href="${humanUrl}">${lang === 'zh' ? '⚔ 人机挑战 Boss' : '⚔ Play vs Boss AI'}</a>
+            <a class="t-btn t-btn-sec" href="${watchUrl}">${lang === 'zh' ? '🤖 观战 AI 对决' : '🤖 Watch AI Duel'}</a>
+          </div>
+        </article>
+      `;
+    })
+    .join('');
+
+  const rows = benchResults.leaderboard || [];
+  lbEl.innerHTML = `
+    <table class="bench-table">
+      <thead><tr><th>#</th><th>Agent</th><th>Elo</th><th>Win%</th><th>W-L-D</th><th>Parry/Feint</th></tr></thead>
+      <tbody>
+        ${rows
+          .map(
+            (r, i) => `
+          <tr>
+            <td>${i + 1}</td>
+            <td><strong>${escapeHtml(lang === 'zh' ? r.nameZh || r.name : r.name)}</strong></td>
+            <td style="color:${i === 0 ? 'var(--ok)' : 'var(--ink)'};font-weight:700;">${r.elo}</td>
+            <td>${r.winRate}%</td>
+            <td style="color:var(--ink-muted);">${r.wins}-${r.losses}-${r.draws}</td>
+            <td style="color:var(--ink-muted);">${r.parries} / ${r.feints}</td>
+          </tr>`
+          )
+          .join('')}
+      </tbody>
+    </table>
+  `;
+
+  const ids = rows.map((r) => r.id);
+  const shortLabel = (r) => (lang === 'zh' ? (r.nameZh || r.name) : r.name).slice(0, 8);
+  matEl.innerHTML = `
+    <table class="bench-table">
+      <thead>
+        <tr><th></th>${rows.map((r) => `<th style="text-align:center;">${escapeHtml(shortLabel(r))}</th>`).join('')}</tr>
+      </thead>
+      <tbody>
+        ${rows
+          .map((row) => {
+            const cells = ids
+              .map((colId) => {
+                if (row.id === colId) return `<td class="matrix-cell" style="color:var(--ink-dim);">—</td>`;
+                const wr = benchResults.matrix?.[row.id]?.[colId]?.winRate ?? 50;
+                const cls = wr >= 55 ? 'matrix-win' : wr <= 45 ? 'matrix-loss' : 'matrix-even';
+                return `<td class="matrix-cell ${cls}">${wr}%</td>`;
+              })
+              .join('');
+            return `<tr><td><strong>${escapeHtml(shortLabel(row))}</strong></td>${cells}</tr>`;
+          })
+          .join('')}
+      </tbody>
+    </table>
+  `;
+}
+
 function renderAll() {
   renderStats();
   renderByosBar();
@@ -446,6 +545,7 @@ function renderAll() {
   renderAgentSelect();
   renderLibrarySelect();
   renderTrackGrid(document.getElementById('hub-search').value || '');
+  renderBeatBench();
   renderArenaBoard();
 }
 
@@ -993,13 +1093,15 @@ async function startStudioBuild() {
 
 async function boot() {
   const safeJson = (u) => fetch(u, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  const [regRes, agentsRes] = await Promise.all([
+  const [regRes, agentsRes, benchRes] = await Promise.all([
     safeJson(withBase('/registry.json')),
     safeJson('/api/agents'),
+    safeJson(withBase('/bench-results.json')),
   ]);
 
   studioBackendOnline = Boolean(agentsRes && Array.isArray(agentsRes.agents));
   registry = regRes || { tracks: [] };
+  benchResults = benchRes || null;
   availableAgents = agentsRes?.agents || [];
 
   const [libRes, spRes, jobsRes] = await Promise.all([

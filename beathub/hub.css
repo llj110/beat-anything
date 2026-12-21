@@ -1134,3 +1134,64 @@ a {
   cursor: pointer;
 }
 .arena-watch-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+
+/* BeatBench 1v1 Competitive Arena & Elo Matrix */
+.bench-arena-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.bench-arena-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bench-arena-card h3 { margin: 0; font-size: 16px; display: flex; justify-content: space-between; align-items: center; }
+.bench-arena-card p { margin: 0; font-size: 12px; color: var(--ink-muted); line-height: 1.55; }
+.bench-arena-mech { font-family: var(--font-mono); font-size: 11px; color: var(--warn); }
+.bench-arena-btns { display: flex; gap: 8px; margin-top: auto; padding-top: 8px; }
+.bench-analytics-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1.15fr;
+  gap: 18px;
+}
+@media (max-width: 920px) { .bench-analytics-grid { grid-template-columns: 1fr; } }
+.bench-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  overflow-x: auto;
+}
+.bench-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  gap: 10px;
+}
+.bench-panel-head h3 { margin: 0; font-size: 14px; }
+.bench-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  font-family: var(--font-mono);
+}
+.bench-table th, .bench-table td {
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+.bench-table th { color: var(--ink-muted); font-size: 11px; font-weight: 600; }
+.bench-matrix-wrap { overflow-x: auto; }
+.matrix-cell { text-align: center !important; border-radius: 4px; font-weight: 600; }
+.matrix-win { background: rgba(56, 201, 122, 0.16); color: #67e6a1; }
+.matrix-loss { background: rgba(232, 84, 104, 0.16); color: #ff8091; }
+.matrix-even { background: rgba(229, 169, 60, 0.12); color: #f0c24b; }

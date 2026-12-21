@@ -1,5 +1,12 @@
 # Changelog
 
+## v2.2.0 — 2026-12-22
+
+- **Competitive 1v1 BeatBench (`DuelEngine.mjs`, `Agents.mjs`, `Tournament.mjs`)**: Added 4 non-saturating adversarial rhythm-strategy arenas (`tempo-clash`, `polyrhythm-siege`, `stealth-jam`, `eclipse-auction`) featuring Garbage Waves, Counter-Parries, Feint Guard-Breaks, Fog of War, and Sudden Death Overclock.
+- **6 Distinct AI Agents + 960-Match Bradley-Terry Elo Tournament (`ba bench`)**: Real competitive skill spread (`1030 → 1333 Elo`, non-transitive Rock-Paper-Scissors cycles, naive solo `Greedy-Tap` drops to `46.4%` while trained `Q-Learning RL` reaches `70.6%` — zero trivial `100%` saturation).
+- **Playable 1v1 Arena Client (`beathub/arena.html`) + BeatHub Elo Matrix**: Play **Human vs Boss AI** on live song beats or watch **AI vs AI** live clashes with full Elo Leaderboard and 6×6 Win-Rate Matrix directly inside BeatHub (localhost & GitHub Pages).
+- **Python Multi-Agent `BeatDuelEnv` (`harness/agent-api/python/beat_duel_env.py`)**: Gymnasium-compatible 2-player simultaneous rhythm-strategy environment for training and evaluating external RL/search agents.
+
 ## v2.1.0 — 2026-12-22
 
 - **Zero-Install Browser BYOS (`BrowserBeatAnalyzer.js`)**: Drop any local MP3/WAV into BeatHub (even on static GitHub Pages) to extract BPM, beats, energy curves, and drops in <1s via WebAudio + IndexedDB and remix all 23 standalone games instantly.

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BeatBench · 1v1 Competitive Rhythm Duel</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230b0b0d'/><path d='M16 44L32 16L48 44Z' fill='none' stroke='%23e85d3f' stroke-width='4'/><circle cx='32' cy='36' r='5' fill='%234df0ff'/></svg>">
+  <style>
+    :root { --bg:#090b12; --surface:#121520; --ink:#f4f1ea; --muted:#97958f; --line:rgba(244,241,234,0.11); --p1:#4df0ff; --p2:#ff4f6d; --gold:#f0c24b; --ok:#38c97a; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html, body { min-height:100%; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC",sans-serif; }
+    .shell { max-width:1180px; margin:0 auto; padding:18px 22px 44px; display:flex; flex-direction:column; gap:16px; }
+    .top-bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding-bottom:14px; border-bottom:1px solid var(--line); }
+    .back-btn { padding:7px 14px; border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--ink); text-decoration:none; font-size:12px; font-weight:600; }
+    .back-btn:hover { border-color:var(--p1); color:var(--p1); }
+    .title-group h1 { font-size:20px; letter-spacing:0.06em; }
+    .title-group p { font-size:12px; color:var(--muted); margin-top:2px; }
+    .controls-bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+    .ctrl-group { display:flex; align-items:center; gap:7px; font-size:12px; color:var(--muted); }
+    select, button.btn { font:600 12px inherit; border-radius:8px; padding:7px 12px; border:1px solid var(--line); background:#181c2b; color:var(--ink); cursor:pointer; }
+    button.btn-primary { background:linear-gradient(90deg, #e85d3f, #f0942e); color:#0b0b0d; border:none; font-weight:800; padding:8px 18px; }
+    .fighters-hud { display:grid; grid-template-columns:1fr auto 1fr; gap:16px; align-items:center; }
+    .f-card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+    .f-card.p1 { border-top:2px solid var(--p1); }
+    .f-card.p2 { border-top:2px solid var(--p2); text-align:right; }
+    .f-head { display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin-bottom:8px; }
+    .f-card.p2 .f-head { flex-direction:row-reverse; }
+    .f-name { font-size:15px; font-weight:700; }
+    .f-hp-text { font-family:ui-monospace,monospace; font-size:13px; color:var(--muted); }
+    .bar { height:10px; border-radius:99px; background:rgba(255,255,255,0.1); overflow:hidden; margin-bottom:7px; }
+    .bar-fill { height:100%; transition:width 0.14s ease-out; }
+    .hp-p1 { background:linear-gradient(90deg, #27b6d4, #4df0ff); }
+    .hp-p2 { background:linear-gradient(90deg, #ff4f6d, #ff8a3d); margin-left:auto; }
+    .en-fill { background:linear-gradient(90deg, #f0c24b, #ff8a3d); }
+    .f-card.p2 .en-fill { margin-left:auto; }
+    .f-badges { display:flex; gap:8px; flex-wrap:wrap; font-family:ui-monospace,monospace; font-size:11px; color:var(--muted); margin-top:4px; }
+    .f-card.p2 .f-badges { justify-content:flex-end; }
+    .badge { padding:2px 7px; border-radius:5px; background:rgba(255,255,255,0.06); border:1px solid var(--line); }
+    .vs-pill { font-family:ui-monospace,monospace; font-size:13px; font-weight:800; padding:8px 14px; border-radius:999px; background:rgba(232,93,63,0.15); border:1px solid rgba(232,93,63,0.45); color:#ffb648; text-align:center; }
+    .stage-wrap { position:relative; border-radius:14px; overflow:hidden; border:1px solid var(--line); background:#070910; }
+    canvas#duel-canvas { width:100%; height:340px; display:block; }
+    .action-deck { display:grid; grid-template-columns:repeat(6, 1fr); gap:10px; }
+    .act-btn { display:flex; flex-direction:column; gap:4px; align-items:flex-start; padding:11px 12px; border-radius:10px; border:1px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer; transition:transform 0.08s, border-color 0.12s, background 0.12s; text-align:left; }
+    .act-btn:hover:not(:disabled) { transform:translateY(-2px); border-color:var(--p1); }
+    .act-btn.queued { border-color:var(--gold); background:rgba(240,194,75,0.14); box-shadow:0 0 18px rgba(240,194,75,0.22); }
+    .act-btn:disabled { opacity:0.34; cursor:not-allowed; }
+    .act-key { font-family:ui-monospace,monospace; font-size:10px; padding:1px 6px; border-radius:4px; background:rgba(255,255,255,0.08); color:var(--gold); }
+    .act-name { font-size:13px; font-weight:700; }
+    .act-meta { font-size:11px; color:var(--muted); }
+    .log-box { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px 14px; font-family:ui-monospace,monospace; font-size:12px; color:#d2cec4; max-height:145px; overflow-y:auto; line-height:1.6; }
+    @media (max-width: 860px) { .action-deck { grid-template-columns:repeat(3, 1fr); } .fighters-hud { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="top-bar">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <a class="back-btn" href="./index.html#bench">← BeatHub</a>
+        <div class="title-group">
+          <h1 id="arena-title">Tempo Clash · 1v1 Competitive Duel</h1>
+          <p id="arena-sub">Real-time beat-synced tactical duel — zero 100% triviality.</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button id="lang-btn" class="btn" type="button">中文 / EN</button>
+      </div>
+    </header>
+
+    <section class="controls-bar">
+      <div class="ctrl-group">
+        <span id="lbl-arena">Arena</span>
+        <select id="arena-select"></select>
+      </div>
+      <div class="ctrl-group">
+        <span id="lbl-p1">P1</span>
+        <select id="p1-select"></select>
+      </div>
+      <div class="ctrl-group">
+        <span id="lbl-p2">P2</span>
+        <select id="p2-select"></select>
+      </div>
+      <button id="start-duel-btn" class="btn btn-primary" type="button">▶ Start 1v1 Match</button>
+      <span id="match-hint" style="margin-left:auto;font-size:12px;color:var(--muted);font-family:ui-monospace,monospace;">Tap action on the beat for 1.2× Perfect Timing</span>
+    </section>
+
+    <section class="fighters-hud">
+      <div class="f-card p1">
+        <div class="f-head"><span class="f-name" id="p1-name">Human (P1)</span><span class="f-hp-text" id="p1-hp-txt">140 / 140 HP</span></div>
+        <div class="bar"><div class="bar-fill hp-p1" id="p1-hp" style="width:100%;"></div></div>
+        <div class="bar" style="height:6px;"><div class="bar-fill en-fill" id="p1-en" style="width:35%;"></div></div>
+        <div class="f-badges" id="p1-badges"></div>
+      </div>
+      <div class="vs-pill" id="vs-pill">BEAT 0 / 72</div>
+      <div class="f-card p2">
+        <div class="f-head"><span class="f-name" id="p2-name">Q-Learning RL</span><span class="f-hp-text" id="p2-hp-txt">140 / 140 HP</span></div>
+        <div class="bar"><div class="bar-fill hp-p2" id="p2-hp" style="width:100%;"></div></div>
+        <div class="bar" style="height:6px;"><div class="bar-fill en-fill" id="p2-en" style="width:35%;"></div></div>
+        <div class="f-badges" id="p2-badges"></div>
+      </div>
+    </section>
+
+    <section class="stage-wrap">
+      <canvas id="duel-canvas" width="1120" height="340"></canvas>
+    </section>
+
+    <section class="action-deck" id="action-deck"></section>
+
+    <section class="log-box" id="duel-log">Select Human vs AI or AI vs AI above and press Start 1v1 Match.</section>
+  </div>
+  <script type="module" src="./arena.js"></script>
+</body>
+</html>

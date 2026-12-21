@@ -146,12 +146,22 @@ node harness/cli/ba.mjs export warp-corridor --format bundle                # it
 
 > **Static Demo:** Works out of the box on **GitHub Pages** (`.github/workflows/pages.yml` included), **Vercel** (`vercel.json`), or **Cloudflare Pages** — including **zero-install BYOS MP3 remixing** in the browser.
 
-## RL Arena
+## Competitive BeatBench & RL Arena
 
-Every track exposes a deterministic JS (`harness/agent-api/js/BeatEnv.mjs`) and **Gymnasium-compatible Python** (`harness/agent-api/python/beat_env.py`) environment, plus a **Live RL Spectator** right inside BeatHub and a 4-algorithm Python benchmark (Random / Q-Learning / REINFORCE Policy Gradient / Greedy Oracle):
+Single-player rhythm timing saturates quickly (`100%` for lookup bots). **BeatBench** adds **4 playable 1v1 competitive rhythm-strategy arenas** (`Tempo Clash`, `Polyrhythm Siege`, `Stealth Jam`, `Eclipse Auction`) with **Garbage Waves, Counter-Parries, Feint Guard-Breaks, Fog of War, and Sudden Death** — playable **Human vs Boss AI** or **AI vs AI** live in BeatHub, with a non-saturating **Bradley-Terry Elo Leaderboard** across 6 agent archetypes (960 matches):
+
+| Rank | Agent | Elo | Win Rate | Style |
+| :---: | --- | ---: | ---: | --- |
+| 1 | **Q-Learning RL** | `1333` | `70.6%` | Multi-opponent trained RL (beats Greedy-Tap `84.4%`, never trivially `100%`) |
+| 2 | **Aggro-Rush** | `1253` | `58.4%` | Garbage-pressure rushdown |
+| 3 | **Expectimax-Adaptive** | `1215` | `52.2%` | Online opponent-modeling + payoff search (`75%` vs Aggro) |
+| 4 | **Turtle-Parry** | `1191` | `48.3%` | Timed counter-parry specialist (`73.4%` vs Expectimax) |
+| 5 | **Greedy-Tap** | `1179` | `46.4%` | Naive solo-rhythm bot (punished by adversarial play) |
+| 6 | **Random** | `1030` | `24.1%` | Uniform legal action baseline |
 
 ```bash
-node harness/cli/ba.mjs arena warp-corridor
+node harness/cli/ba.mjs bench                                              # 960-match 6-agent Elo tournament
+python harness/agent-api/python/beat_duel_env.py --arena tempo-clash       # Python Multi-Agent Duel Env
 python harness/agent-api/python/train_baselines.py tracks/warp-corridor/chart.json
 ```
 
