@@ -1,5 +1,13 @@
 # Changelog
 
+## v3.0.0 — 2026-12-22
+
+- **Live Multi-Agent 60fps Real-Time Physics Arenas (`harness/arenas/`, `beathub/spectate.html`)**:
+  - **Beat Tank Wars (1v1 & 4-Model Battle Royale)**: Destructible bricks, steel 1-bounce ricochet bank shots, stealth bushes, beat-synced laser/spread/shield/heal crates, shrinking storm circle.
+  - **Beat Striker Soccer (1v1 & 2v2)**: Real 2D ball physics, striker/keeper roles, dash tackles, curved beat shots, Drop overdrive.
+  - **Impossible 10-Room Gauntlet**: Hard trap-dungeon benchmark with alternating beat lasers, patrolling saw-drones, key-door puzzles, and 3 lives (`0%` AI full-clear saturation).
+- **Real Multi-LLM Commander Bridge (`LLMCommander.mjs` + `/api/llm/decide`)**: Connect live **DeepSeek**, **OpenAI GPT**, **Google Gemini**, or **OpenRouter Claude** models via BYOK UI or CLI to command real-time units with live tactical thought callouts, plus 5 zero-key built-in Tactical AI Commanders (`ba arena-bench`).
+
 ## v2.2.0 — 2026-12-22
 
 - **Competitive 1v1 BeatBench (`DuelEngine.mjs`, `Agents.mjs`, `Tournament.mjs`)**: Added 4 non-saturating adversarial rhythm-strategy arenas (`tempo-clash`, `polyrhythm-siege`, `stealth-jam`, `eclipse-auction`) featuring Garbage Waves, Counter-Parries, Feint Guard-Breaks, Fog of War, and Sudden Death Overclock.

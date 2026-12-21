@@ -22,7 +22,19 @@ English · [简体中文](README_zh.md)
 
 </div>
 
-## Play by Feeling
+## Live Multi-Agent Competitive Arena (60fps Physics + Multi-LLM)
+
+Beyond solo rhythm games, **Beat-Anything v3.0** includes a real-time 60fps **Multi-Agent Esports & Hard Benchmark Studio** (`beathub/spectate.html`) where anyone can watch **AI vs AI** battles, jump in as **Human P1**, or plug in **real DeepSeek / OpenAI GPT / Google Gemini / OpenRouter Claude API keys** to pit live LLMs head-to-head:
+
+- **🛢️ Beat Tank Wars (1v1 & 4-Model Battle Royale)** — destructible brick fortresses, metallic steel **1-bounce ricochet bank shots**, stealth bushes, beat-synced laser/spread/shield crates, and a shrinking storm circle.
+- **⚽ Beat Striker Soccer (1v1 & 2v2)** — real 2D ball physics, striker/keeper roles, dash tackles, wall rebounds, and Drop overdrive shots.
+- **🏰 Impossible 10-Room Gauntlet** — brutal trap dungeon (alternating beat lasers, patrolling saw-drones, key-door puzzles, 3 lives). Even top tactical AI clears only **`2.0 / 10` rooms (`0%` full clear)** — zero trivial `100%` saturation.
+
+```bash
+node harness/cli/ba.mjs arena-bench   # 160 real-time Tank/Soccer matches + 50 Gauntlet runs
+```
+
+## Play by Feeling (23 Solo Worlds)
 
 Every song generates its own game genre, visual world, and difficulty curve—never a reskinned lane highway.
 

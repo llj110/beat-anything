@@ -1,0 +1,262 @@
+{
+  "schemaVersion": "3.0.0",
+  "generatedAt": "2026-12-21T19:54:17.953Z",
+  "totalPhysicsMatches": 160,
+  "gauntletRuns": 50,
+  "eloSpread": 218,
+  "topGauntletClearRate": 0,
+  "leaderboard": [
+    {
+      "id": "chaos-flanker",
+      "name": "Chaos-Flanker",
+      "nameZh": "游击猎手 AI",
+      "badge": "Claude Style",
+      "color": "#ef4444",
+      "desc": "Unpredictable bush ambushes, aggressive crate hunting, and tricky diagonal soccer passes.",
+      "descZh": "草丛伏击、全图扫荡空投箱与诡谲斜线打门。",
+      "tankWins": 21,
+      "tankGames": 32,
+      "soccerWins": 20.5,
+      "soccerGames": 32,
+      "ricochets": 14,
+      "goals": 83,
+      "gauntletAvgRooms": 1.4,
+      "gauntletClearRate": 0,
+      "totalWins": 41.5,
+      "totalGames": 64,
+      "elo": 1291,
+      "winRate": 64.8,
+      "tankWinRate": 65.6,
+      "soccerWinRate": 64.1
+    },
+    {
+      "id": "apex-tactician",
+      "name": "Apex-Tactician",
+      "nameZh": "战术大师 AI",
+      "badge": "GPT-5 Style",
+      "color": "#10b981",
+      "desc": "Predictive lead-aim, 1-bounce ricochet solver, real-time bullet dodging & optimal powerup control.",
+      "descZh": "弹道预判、钢墙反弹炮解算、实时躲弹与空投抢夺。",
+      "tankWins": 17,
+      "tankGames": 32,
+      "soccerWins": 23.5,
+      "soccerGames": 32,
+      "ricochets": 24,
+      "goals": 107,
+      "gauntletAvgRooms": 2,
+      "gauntletClearRate": 0,
+      "totalWins": 40.5,
+      "totalGames": 64,
+      "elo": 1279,
+      "winRate": 63.3,
+      "tankWinRate": 53.1,
+      "soccerWinRate": 73.4
+    },
+    {
+      "id": "blitz-striker",
+      "name": "Blitz-Striker",
+      "nameZh": "闪电强攻 AI",
+      "badge": "DeepSeek Style",
+      "color": "#3b82f6",
+      "desc": "High-tempo flanking rushes, aggressive dash-tackles, and relentless close-quarters pressure.",
+      "descZh": "高节奏冲刺绕后、凶狠铲断与持续近身火力压制。",
+      "tankWins": 16,
+      "tankGames": 32,
+      "soccerWins": 24,
+      "soccerGames": 32,
+      "ricochets": 20,
+      "goals": 98,
+      "gauntletAvgRooms": 1.8,
+      "gauntletClearRate": 0,
+      "totalWins": 40,
+      "totalGames": 64,
+      "elo": 1275,
+      "winRate": 62.5,
+      "tankWinRate": 50,
+      "soccerWinRate": 75
+    },
+    {
+      "id": "fortress-sniper",
+      "name": "Fortress-Sniper",
+      "nameZh": "狙击铁壁 AI",
+      "badge": "Gemini Style",
+      "color": "#f59e0b",
+      "desc": "Disciplined cover kiting, long-range snipes, bounce traps, and ironclad goal-line defense.",
+      "descZh": "严谨掩体拉扯、远程预判狙击与稳健门线防守。",
+      "tankWins": 10,
+      "tankGames": 32,
+      "soccerWins": 9.5,
+      "soccerGames": 32,
+      "ricochets": 17,
+      "goals": 62,
+      "gauntletAvgRooms": 1.7,
+      "gauntletClearRate": 0,
+      "totalWins": 19.5,
+      "totalGames": 64,
+      "elo": 1082,
+      "winRate": 30.5,
+      "tankWinRate": 31.3,
+      "soccerWinRate": 29.7
+    },
+    {
+      "id": "naive-bot",
+      "name": "Naive-Chaser",
+      "nameZh": "初级直追 AI",
+      "badge": "Baseline",
+      "color": "#94a3b8",
+      "desc": "Direct line-of-sight chaser with no dodging, no lead prediction, and basic routing.",
+      "descZh": "直线追击、无躲弹无预判的基础对照基线。",
+      "tankWins": 16,
+      "tankGames": 32,
+      "soccerWins": 2.5,
+      "soccerGames": 32,
+      "ricochets": 18,
+      "goals": 34,
+      "gauntletAvgRooms": 0.5,
+      "gauntletClearRate": 0,
+      "totalWins": 18.5,
+      "totalGames": 64,
+      "elo": 1073,
+      "winRate": 28.9,
+      "tankWinRate": 50,
+      "soccerWinRate": 7.8
+    }
+  ],
+  "matrix": {
+    "apex-tactician": {
+      "apex-tactician": {
+        "wins": 0,
+        "games": 0,
+        "winRate": null
+      },
+      "blitz-striker": {
+        "wins": 9,
+        "games": 16,
+        "winRate": 56.3
+      },
+      "fortress-sniper": {
+        "wins": 13,
+        "games": 16,
+        "winRate": 81.3
+      },
+      "chaos-flanker": {
+        "wins": 8,
+        "games": 16,
+        "winRate": 50
+      },
+      "naive-bot": {
+        "wins": 10.5,
+        "games": 16,
+        "winRate": 65.6
+      }
+    },
+    "blitz-striker": {
+      "apex-tactician": {
+        "wins": 7,
+        "games": 16,
+        "winRate": 43.8
+      },
+      "blitz-striker": {
+        "wins": 0,
+        "games": 0,
+        "winRate": null
+      },
+      "fortress-sniper": {
+        "wins": 12,
+        "games": 16,
+        "winRate": 75
+      },
+      "chaos-flanker": {
+        "wins": 9,
+        "games": 16,
+        "winRate": 56.3
+      },
+      "naive-bot": {
+        "wins": 12,
+        "games": 16,
+        "winRate": 75
+      }
+    },
+    "fortress-sniper": {
+      "apex-tactician": {
+        "wins": 3,
+        "games": 16,
+        "winRate": 18.8
+      },
+      "blitz-striker": {
+        "wins": 4,
+        "games": 16,
+        "winRate": 25
+      },
+      "fortress-sniper": {
+        "wins": 0,
+        "games": 0,
+        "winRate": null
+      },
+      "chaos-flanker": {
+        "wins": 2.5,
+        "games": 16,
+        "winRate": 15.6
+      },
+      "naive-bot": {
+        "wins": 10,
+        "games": 16,
+        "winRate": 62.5
+      }
+    },
+    "chaos-flanker": {
+      "apex-tactician": {
+        "wins": 8,
+        "games": 16,
+        "winRate": 50
+      },
+      "blitz-striker": {
+        "wins": 7,
+        "games": 16,
+        "winRate": 43.8
+      },
+      "fortress-sniper": {
+        "wins": 13.5,
+        "games": 16,
+        "winRate": 84.4
+      },
+      "chaos-flanker": {
+        "wins": 0,
+        "games": 0,
+        "winRate": null
+      },
+      "naive-bot": {
+        "wins": 13,
+        "games": 16,
+        "winRate": 81.3
+      }
+    },
+    "naive-bot": {
+      "apex-tactician": {
+        "wins": 5.5,
+        "games": 16,
+        "winRate": 34.4
+      },
+      "blitz-striker": {
+        "wins": 4,
+        "games": 16,
+        "winRate": 25
+      },
+      "fortress-sniper": {
+        "wins": 6,
+        "games": 16,
+        "winRate": 37.5
+      },
+      "chaos-flanker": {
+        "wins": 3,
+        "games": 16,
+        "winRate": 18.8
+      },
+      "naive-bot": {
+        "wins": 0,
+        "games": 0,
+        "winRate": null
+      }
+    }
+  }
+}

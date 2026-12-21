@@ -1,7 +1,7 @@
 {
   "name": "beat-anything",
-  "version": "2.2.0",
-  "description": "Beat-Anything v2.2: Solo 2D/3D rhythm games + 1v1 Competitive BeatBench (non-saturating Bradley-Terry Elo, 4 adversarial arenas, 6 AI agents, Human vs Boss AI, browser BYOS, multi-agent studio harness).",
+  "version": "3.0.0",
+  "description": "Beat-Anything v3.0: Live Multi-Agent Real-Time Physics Esports Arena (Tank Wars, 4-Model Royale, 1v1/2v2 Soccer, 10-Room Hard Gauntlet with GPT/Gemini/DeepSeek/Claude support) + 23 Solo 2D/3D Rhythm Games & Studio Harness.",
   "type": "module",
   "bin": {
     "ba": "./harness/cli/ba.mjs",
@@ -15,6 +15,7 @@
     "verify": "node harness/cli/ba.mjs verify --all",
     "verify:all": "node harness/cli/ba.mjs verify --all",
     "bench": "node harness/cli/ba.mjs bench",
+    "arena-bench": "node harness/cli/ba.mjs arena-bench",
     "mod": "node harness/cli/ba.mjs mod",
     "export": "node harness/cli/ba.mjs export",
     "publish": "node harness/cli/ba.mjs publish"

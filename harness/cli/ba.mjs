@@ -11,6 +11,8 @@ import { exportTrack } from '../pipeline/Exporter.mjs';
 import { buildPortableEnv, listAvailableAgents } from '../pipeline/AgentRunner.mjs';
 import { runArena } from '../agent-api/baselines/arena.mjs';
 import { runBeatBenchTournament } from '../bench/Tournament.mjs';
+import { runRealTimeArenaBenchmark } from '../arenas/ArenaBench.mjs';
+import { queryLLMCommander } from '../arenas/LLMCommander.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '../..');
@@ -298,6 +300,22 @@ function startServer(port = 4173, defaultRedirect = '/beathub/') {
       }
     }
 
+    if (cleanUrl === '/api/llm/decide' && req.method === 'POST') {
+      try {
+        const body = await readJsonBody(req);
+        const directive = await queryLLMCommander({
+          provider: body.provider || 'deepseek',
+          model: body.model,
+          apiKey: body.apiKey,
+          baseUrl: body.baseUrl,
+          prompt: body.prompt,
+        });
+        return sendJson(res, 200, { directive });
+      } catch (err) {
+        return sendJson(res, 502, { error: err.message });
+      }
+    }
+
     if (cleanUrl === '/api/studio/iterate' && req.method === 'POST') {
       try {
         const body = await readJsonBody(req);
@@ -536,6 +554,17 @@ async function main() {
       console.log(`  #${i + 1}  ${r.name.padEnd(20)} | Elo ${String(r.elo).padStart(4)} | WR ${String(r.winRate + '%').padStart(6)} | W/L/D ${r.wins}/${r.losses}/${r.draws} | Parries=${r.parries} Feints=${r.feints}`);
     }
     console.log(`\nSaved bench-results.json`);
+  } else if (cmd === 'arena-bench') {
+    const matchesPerPair = Number(getFlag(args, '--matches', '8')) || 8;
+    const gauntletSeeds = Number(getFlag(args, '--gauntlet', '10')) || 10;
+    const res = runRealTimeArenaBenchmark({ matchesPerPair, gauntletSeeds });
+    fs.writeFileSync(path.join(ROOT, 'arena-bench.json'), JSON.stringify(res, null, 2));
+    console.log(`\n=== Beat-Anything Real-Time Physics Arena Bench (${res.totalPhysicsMatches} matches + ${res.gauntletRuns} gauntlet runs) ===`);
+    for (let i = 0; i < res.leaderboard.length; i++) {
+      const r = res.leaderboard[i];
+      console.log(`  #${i + 1} ${r.name.padEnd(16)} | Elo ${String(r.elo).padStart(4)} | WR ${String(r.winRate + '%').padStart(6)} | Tank ${String(r.tankWinRate + '%').padStart(6)} (Rico=${r.ricochets}) | Soccer ${String(r.soccerWinRate + '%').padStart(6)} (G=${r.goals}) | Gauntlet ${r.gauntletAvgRooms}/10 (${r.gauntletClearRate}% clear)`);
+    }
+    console.log('\nSaved arena-bench.json');
   } else if (cmd === 'publish') {
     cmdPublish();
   } else if (cmd === 'hub') {
@@ -553,7 +582,8 @@ Usage:
   ba critic <id> [--agent auto|codex|claude|gemini]  Run Independent VLM Art & Game-Feel Critic
   ba iterate <id> "<feedback>" [--agent ...]         Run Human-in-the-Loop polish round
   ba arena <id>                                      Run JS deterministic Q-Learning RL benchmark
-  ba bench [--matches 12] [--episodes 60]            Run 4-Arena 6-Agent Competitive 1v1 Elo Tournament
+  ba bench [--matches 12] [--episodes 60]            Run 4-Arena 6-Agent Tactical 1v1 Elo Tournament
+  ba arena-bench [--matches 8] [--gauntlet 10]       Run 60fps Tank Wars + Soccer + 10-Room Gauntlet Bench
   ba publish                                         Rebuild registry.json
   ba hub [--port 4173]                               Launch BeatHub + BYOS Remix + Live 5-Stage Studio`);
   }

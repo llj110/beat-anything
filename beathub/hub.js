@@ -5,10 +5,16 @@ const OFFSET_KEY = 'ba_audio_offset_ms';
 const TEXT = {
   en: {
     brandSub: 'Art-Directed Rhythm Game Showcase & 5-Stage Agent Studio',
+    navLiveArena: 'Live AI Arena',
     navGallery: 'Solo Games',
-    navBench: '1v1 BeatBench',
-    navStudio: '5-Stage Studio',
+    navBench: '1v1 Bench',
+    navStudio: 'Studio',
     navArena: 'Solo RL',
+    liveArenaKicker: '60FPS REAL-TIME PHYSICS · MULTI-AGENT & MULTI-LLM ESPORTS (GPT / GEMINI / DEEPSEEK / CLAUDE)',
+    liveArenaTitle: 'Live Multi-Agent Competitive Arena',
+    liveArenaSub: 'Watch AI models battle in real-time Tank Wars (destructible walls & ricochet shots), 4-Model Battle Royale, 1v1/2v2 Physics Soccer, or attempt the 10-Room Impossible Gauntlet — or jump in as Player 1 and connect real LLM API keys.',
+    liveArenaLaunch: '▶ Open Broadcast Studio',
+    liveEloTitle: 'Real-Time Physics Elo & 10-Room Gauntlet Benchmark (Non-Saturating)',
     benchKicker: 'ADVERSARIAL MULTI-AGENT BENCHMARK · NON-SATURATING ELO',
     benchTitle: '1v1 Competitive BeatBench',
     benchSub: 'Unlike single-player timing where lookup bots hit 100%, BeatBench pits two agents (or Human vs AI) head-to-head on live musical beats with Garbage Waves, Counter-Parries, Guard-Shatter Feints, Fog of War, and Sudden Death.',
@@ -58,10 +64,16 @@ const TEXT = {
   },
   zh: {
     brandSub: '美术导演级音乐游戏展厅与 5 阶段 Agent 创作工作室',
+    navLiveArena: '实时多AI竞技',
     navGallery: '单机作品',
-    navBench: '1v1 竞技基准',
-    navStudio: '5 阶段工作室',
+    navBench: '博弈基准',
+    navStudio: '工作室',
     navArena: '单机 RL',
+    liveArenaKicker: '60FPS 真实物理引擎 · 多模型实时竞技对抗（支持接入 GPT / GEMINI / DEEPSEEK / CLAUDE）',
+    liveArenaTitle: '实时多智能体竞技场（坦克大战 · 足球 · 大逃杀 · 魔鬼闯关）',
+    liveArenaSub: '一眼看懂的真实物理对抗：可破坏掩体与钢墙反弹炮的坦克大战、4 模型同场大逃杀、1v1/2v2 物理足球，以及连最强 AI 也难以通关的 10 关魔鬼迷宫 —— 支持直接观战、人类亲自上场，以及接入真实大模型 API 同台对打。',
+    liveArenaLaunch: '▶ 打开直播观战大厅',
+    liveEloTitle: '真实物理多项目 Elo 榜与 10 关魔鬼闯关通关率（零满分饱和）',
     benchKicker: '对抗性多智能体基准 · 非饱和 ELO 排位',
     benchTitle: '1v1 竞技博弈基准（BeatBench）',
     benchSub: '告别单机打拍轻松 100% 满分：双智能体（或人机 1v1）在同一首曲子的实时节拍上进行干扰波压制、重拍弹反、虚招破防、水墨迷雾与骤死博弈，真实拉开策略与算法差距。',
@@ -119,6 +131,7 @@ let styleFilter = 'all';
 let selectedStylePack = 'auto';
 let registry = { tracks: [] };
 let benchResults = null;
+let arenaBenchResults = null;
 let stylePacks = [];
 let availableAgents = [];
 let libraryFiles = [];
@@ -537,9 +550,118 @@ function renderBeatBench() {
   `;
 }
 
+function renderLiveMultiAgentArena() {
+  const cardsEl = document.getElementById('live-arena-cards');
+  const lbEl = document.getElementById('live-arena-leaderboard');
+  if (!cardsEl || !lbEl) return;
+
+  const modes = [
+    {
+      mode: 'tanks-4',
+      icon: '🔥',
+      title: '4-Model Tank Royale',
+      titleZh: '4 模型坦克大逃杀',
+      mech: '4-Agent FFA · Destructible Bricks · Ricochet Steel · Shrinking Storm',
+      mechZh: '4 智能体混战 · 可破坏砖墙 · 钢墙反弹炮 · 缩圈吃鸡',
+      desc: 'Watch 4 tanks (GPT / DeepSeek / Gemini / Claude styles or live LLMs) flank, bank ricochet shots off steel walls, contest laser crates, and fight inside a shrinking storm.',
+      descZh: '4 辆装甲坦克同场混战：绕掩体伏击、钢墙反弹炮击杀、抢夺激光与护盾空投箱、在收缩毒圈中决出唯一胜者。',
+    },
+    {
+      mode: 'tanks-2',
+      icon: '🛢️',
+      title: 'Beat Tank Wars 1v1',
+      titleZh: '节奏坦克大战 1v1',
+      mech: '1v1 Tactical Tank Duel · Lead Aim · Beat-Boosted 1.2× Shells',
+      mechZh: '1v1 坦克对决 · 弹道预判躲弹 · 踩拍 1.2× 强化炮弹',
+      desc: 'Classic top-down armored warfare rebuilt with real 60fps ricochet physics, destructible cover, stealth bushes, and beat-charged firepower.',
+      descZh: '经典俯视角坦克大战全面升级：真实 60fps 反弹物理、可炸碎砖墙、草丛隐蔽与随鼓点充能的超级武器。',
+    },
+    {
+      mode: 'soccer-2v2',
+      icon: '⚽',
+      title: 'Beat Striker Soccer (1v1 / 2v2)',
+      titleZh: '霓虹节奏足球（1v1 / 2v2）',
+      mech: 'Real Ball Physics · Dash Tackles · Curved Shots · Drop Overdrive',
+      mechZh: '真实足球物理 · 冲刺铲断 · 弧线世界波 · 高潮球场加速',
+      desc: 'Fast-paced 2D physics stadium soccer with striker/keeper roles, tackle knockback, wall rebounds, and beat-charged super shots.',
+      descZh: '爽快直观的物理足球赛：前锋与门将配合、冲刺铲断撞飞对手、撞墙反弹传球与副歌高潮超级抽射。',
+    },
+    {
+      mode: 'gauntlet',
+      icon: '🏰',
+      title: 'Impossible 10-Room Gauntlet',
+      titleZh: '魔鬼 10 关硬核闯关基准',
+      mech: 'Beat Lasers · Saw Drones · Key-Door Routing · 0% AI Full Clear',
+      mechZh: '节拍致命激光 · 巡逻电锯 · 钥匙机关 · 最强 AI 亦难满分通关',
+      desc: 'Brutal 10-room trap dungeon benchmark with 3 lives and tight room timers. Even top tactical AI clears only ~2–3 rooms on average — zero 100% saturation.',
+      descZh: '真正极难的 10 关机关迷宫（仅 3 条命 + 限时）：哪怕顶级策略 AI 平均也只能闯过 2–3 关，彻底告别随便 100% 通关。',
+    },
+  ];
+
+  cardsEl.innerHTML = modes
+    .map(
+      (m) => `
+      <article class="bench-arena-card">
+        <h3><span>${m.icon} ${escapeHtml(lang === 'zh' ? m.titleZh : m.title)}</span><span class="pill-gate ok">60FPS</span></h3>
+        <div class="bench-arena-mech">${escapeHtml(lang === 'zh' ? m.mechZh : m.mech)}</div>
+        <p>${escapeHtml(lang === 'zh' ? m.descZh : m.desc)}</p>
+        <div class="bench-arena-btns">
+          <a class="t-btn t-btn-play" href="./spectate.html?mode=${encodeURIComponent(m.mode)}&lang=${lang}">${lang === 'zh' ? '🤖 实时观战 AI 对打' : '🤖 Watch Live AI'}</a>
+          <a class="t-btn t-btn-sec" href="./spectate.html?mode=${encodeURIComponent(m.mode)}&p1=human&lang=${lang}">${lang === 'zh' ? '🎮 我来上场' : '🎮 Play as P1'}</a>
+        </div>
+      </article>`
+    )
+    .join('');
+
+  if (!arenaBenchResults) {
+    lbEl.innerHTML = `<p style="color:var(--ink-muted);font-size:12px;">Run <code>node harness/cli/ba.mjs arena-bench</code> to generate real-time physics Elo rankings.</p>`;
+    return;
+  }
+
+  const pill = document.getElementById('live-bench-pill');
+  if (pill) {
+    pill.textContent = lang === 'zh'
+      ? `${arenaBenchResults.totalPhysicsMatches} 场实机物理对局 + ${arenaBenchResults.gauntletRuns} 次闯关 · Elo 跨度 ${arenaBenchResults.eloSpread}`
+      : `${arenaBenchResults.totalPhysicsMatches} physics matches + ${arenaBenchResults.gauntletRuns} gauntlet runs · Elo Δ${arenaBenchResults.eloSpread}`;
+  }
+
+  lbEl.innerHTML = `
+    <table class="bench-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Commander</th>
+          <th>Elo</th>
+          <th>Overall WR</th>
+          <th>Tank WR (Ricochets)</th>
+          <th>Soccer WR (Goals)</th>
+          <th>10-Room Gauntlet</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${(arenaBenchResults.leaderboard || [])
+          .map(
+            (r, idx) => `
+          <tr>
+            <td>${idx + 1}</td>
+            <td><strong style="color:${r.color};">${escapeHtml(lang === 'zh' ? r.nameZh : r.name)}</strong> <span style="color:var(--ink-muted);font-size:11px;">(${escapeHtml(r.badge)})</span></td>
+            <td style="font-weight:700;color:${idx === 0 ? 'var(--ok)' : 'var(--ink)'};">${r.elo}</td>
+            <td>${r.winRate}%</td>
+            <td>${r.tankWinRate}% <span style="color:var(--ink-muted);">(${r.ricochets} rico)</span></td>
+            <td>${r.soccerWinRate}% <span style="color:var(--ink-muted);">(${r.goals} G)</span></td>
+            <td style="color:var(--warn);">${r.gauntletAvgRooms} / 10 <span style="color:var(--ink-muted);">(${r.gauntletClearRate}% clear)</span></td>
+          </tr>`
+          )
+          .join('')}
+      </tbody>
+    </table>
+  `;
+}
+
 function renderAll() {
   renderStats();
   renderByosBar();
+  renderLiveMultiAgentArena();
   renderFilterTabs();
   renderStylePackPicker();
   renderAgentSelect();
@@ -1093,15 +1215,17 @@ async function startStudioBuild() {
 
 async function boot() {
   const safeJson = (u) => fetch(u, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  const [regRes, agentsRes, benchRes] = await Promise.all([
+  const [regRes, agentsRes, benchRes, arenaBenchRes] = await Promise.all([
     safeJson(withBase('/registry.json')),
     safeJson('/api/agents'),
     safeJson(withBase('/bench-results.json')),
+    safeJson(withBase('/arena-bench.json')),
   ]);
 
   studioBackendOnline = Boolean(agentsRes && Array.isArray(agentsRes.agents));
   registry = regRes || { tracks: [] };
   benchResults = benchRes || null;
+  arenaBenchResults = arenaBenchRes || null;
   availableAgents = agentsRes?.agents || [];
 
   const [libRes, spRes, jobsRes] = await Promise.all([

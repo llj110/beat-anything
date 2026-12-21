@@ -18,10 +18,10 @@
         </div>
       </div>
       <nav class="hub-nav-links">
+        <a class="hub-link" href="#arena-live" data-i18n="navLiveArena">Live AI Arena</a>
         <a class="hub-link" href="#gallery" data-i18n="navGallery">Solo Games</a>
-        <a class="hub-link" href="#bench" data-i18n="navBench">1v1 BeatBench</a>
-        <a class="hub-link" href="#studio" data-i18n="navStudio">5-Stage Studio</a>
-        <a class="hub-link" href="#arena" data-i18n="navArena">Solo RL</a>
+        <a class="hub-link" href="#bench" data-i18n="navBench">1v1 Bench</a>
+        <a class="hub-link" href="#studio" data-i18n="navStudio">Studio</a>
         <button id="hub-offset-btn" class="hub-btn-ghost" type="button" title="Audio Offset Calibration">🎚 0ms</button>
         <button id="hub-lang-btn" class="hub-btn-ghost" type="button">EN / 中文</button>
       </nav>
@@ -38,6 +38,25 @@
         multimodal VLM Art Critic across 8 automated verification gates.
       </p>
       <div class="hub-stats-row" id="hub-stats"></div>
+    </section>
+
+    <section id="arena-live" class="hub-section">
+      <div class="hub-section-head">
+        <div>
+          <div class="hub-kicker" data-i18n="liveArenaKicker">60FPS REAL-TIME PHYSICS · MULTI-AGENT &amp; MULTI-LLM ESPORTS (GPT / GEMINI / DEEPSEEK / CLAUDE)</div>
+          <h2 data-i18n="liveArenaTitle">Live Multi-Agent Competitive Arena</h2>
+          <p data-i18n="liveArenaSub">Watch AI models battle in real-time Tank Wars (destructible walls &amp; ricochet shots), 4-Model Battle Royale, 1v1/2v2 Physics Soccer, or attempt the 10-Room Impossible Gauntlet — or jump in as Player 1 and connect real LLM API keys.</p>
+        </div>
+        <a class="hub-btn-primary" href="./spectate.html?mode=tanks-4" data-i18n="liveArenaLaunch">▶ Open Broadcast Studio</a>
+      </div>
+      <div id="live-arena-cards" class="bench-arena-grid"></div>
+      <div class="bench-panel" style="margin-top:4px;">
+        <div class="bench-panel-head">
+          <h3 data-i18n="liveEloTitle">Real-Time Physics Elo &amp; 10-Room Gauntlet Benchmark (Non-Saturating)</h3>
+          <span id="live-bench-pill" class="pill-style">Tank + Soccer + Gauntlet</span>
+        </div>
+        <div id="live-arena-leaderboard"></div>
+      </div>
     </section>
 
     <section id="gallery" class="hub-section">

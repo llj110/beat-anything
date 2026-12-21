@@ -25,7 +25,7 @@ jobs:
       - name: Prepare static site bundle
         run: |
           mkdir -p _site
-          cp index.html registry.json style-packs.json bench-results.json _site/
+          cp index.html registry.json style-packs.json bench-results.json arena-bench.json _site/
           cp -R beathub tracks harness vendor assets _site/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5

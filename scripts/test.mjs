@@ -8,6 +8,11 @@ import { verifyChartMath } from '../harness/evaluation/verify-chart-math.mjs';
 import { BeatEnv } from '../harness/agent-api/js/BeatEnv.mjs';
 import { BeatDuelEnv, ARENAS } from '../harness/bench/DuelEngine.mjs';
 import { createAgentRoster } from '../harness/bench/Agents.mjs';
+import { TankWarsEngine } from '../harness/arenas/TankWarsEngine.mjs';
+import { SoccerEngine } from '../harness/arenas/SoccerEngine.mjs';
+import { GauntletEngine } from '../harness/arenas/GauntletEngine.mjs';
+import { decideTankAction, decideSoccerAction, decideGauntletAction } from '../harness/arenas/Commanders.mjs';
+import { parseDirectiveJson } from '../harness/arenas/LLMCommander.mjs';
 import { analyzeAudioBuffer } from '../harness/core/sdk/BrowserBeatAnalyzer.js';
 import { exportTrack } from '../harness/pipeline/Exporter.mjs';
 
@@ -38,8 +43,15 @@ const jsFiles = [
   'harness/bench/DuelEngine.mjs',
   'harness/bench/Agents.mjs',
   'harness/bench/Tournament.mjs',
+  'harness/arenas/TankWarsEngine.mjs',
+  'harness/arenas/SoccerEngine.mjs',
+  'harness/arenas/GauntletEngine.mjs',
+  'harness/arenas/Commanders.mjs',
+  'harness/arenas/LLMCommander.mjs',
+  'harness/arenas/ArenaBench.mjs',
   'beathub/hub.js',
   'beathub/arena.js',
+  'beathub/spectate.js',
   'scripts/test.mjs',
 ];
 for (const rel of jsFiles) checkSyntax(path.join(ROOT, rel));
@@ -164,4 +176,29 @@ checks++;
   checks += 6;
 }
 
-console.log(`✓ Beat-Anything test suite passed (${checks} checks across ${reg.tracks.length} games, ${ARENAS.length} 1v1 arenas, ${packFiles.length} Style Packs & ${skillDirs.length} Studio Skills).`);
+// 8. Real-Time 60fps Physics Arenas (Tank Wars 4-Way, Physics Soccer, 10-Room Gauntlet & Multi-LLM parser)
+{
+  const ab = JSON.parse(fs.readFileSync(path.join(ROOT, 'arena-bench.json'), 'utf8'));
+  assert.equal(ab.leaderboard.length, 5, 'Expected 5 commanders in arena-bench.json');
+  assert.ok(ab.eloSpread >= 150, `Expected physics Elo spread >= 150, got ${ab.eloSpread}`);
+  assert.ok(ab.topGauntletClearRate < 80, `Gauntlet must remain genuinely hard, got ${ab.topGauntletClearRate}%`);
+
+  const tk = new TankWarsEngine({ players: 4, seed: 99, durationSec: 8 });
+  for (let i = 0; i < 60; i++) tk.step(tk.tanks.map((_, idx) => decideTankAction(tk, idx, 'apex-tactician')), 1 / 30);
+  assert.ok(tk.tanks.some((t) => t.shotsFired > 0), '4-Tank Royale must fire real shells');
+
+  const sc = new SoccerEngine({ mode: '2v2', seed: 99, durationSec: 8 });
+  for (let i = 0; i < 60; i++) sc.step(sc.players.map((_, idx) => decideSoccerAction(sc, idx, 'blitz-striker')), 1 / 30);
+  assert.ok(sc.players.some((p) => p.touches > 0), '2v2 Soccer must touch and drive the ball');
+
+  const gt = new GauntletEngine({ seed: 99 });
+  for (let i = 0; i < 60; i++) gt.step(decideGauntletAction(gt, 'apex-tactician'), 1 / 30);
+  assert.ok(gt.player.x > 64, 'Gauntlet runner must advance through traps');
+
+  const parsed = parseDirectiveJson('```json\n{"targetX":420,"targetY":300,"fire":true,"dash":false,"thought":"Flank north"}\n```');
+  assert.equal(parsed.targetX, 420);
+  assert.equal(parsed.fire, true);
+  checks += 7;
+}
+
+console.log(`✓ Beat-Anything test suite passed (${checks} checks across ${reg.tracks.length} solo games, 4 live physics arenas, 4 1v1 bench arenas & ${packFiles.length} Style Packs).`);
