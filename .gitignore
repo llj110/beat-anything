@@ -10,8 +10,16 @@ __pycache__/
 *.pyc
 .venv/
 
-# Keep git clone fast (~150 MB): track only 3 lightweight starter MP3s + CREDITS.txt in music_library/
-# All 20 showcase games under tracks/*/audio.mp3 are tracked and immediately playable!
+# Local coding-agent skill copies installed by `npm run setup` / `scripts/install.sh`
+# Canonical studio skills live cleanly under `modes/`
+.agents/
+.claude/
+.codex/
+.cursor/
+.gemini/
+
+# Keep git clone lean (~165 MB): track 3 starter MP3s + CREDITS.txt in music_library/
+# All 20 showcase games under tracks/*/audio.mp3 are tracked and immediately playable
 music_library/*.mp3
 !music_library/*Voxel_Revolution.mp3
 !music_library/*Asian_Drums.mp3

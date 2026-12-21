@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "Beat-Anything: Drop Any Song. Play a Bespoke World."
+message: "If you use Beat-Anything in your research or projects, please cite this repository."
+type: software
+authors:
+  - alias: llj110
+repository-code: "https://github.com/llj110/beat-anything"
+license: MIT
+keywords:
+  - rhythm-game
+  - music-game
+  - coding-agent
+  - agent-harness
+  - audio-analysis
+  - reinforcement-learning
+  - html5-game
+version: 2.0.0
+date-released: "2026-12-22"
