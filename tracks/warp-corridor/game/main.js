@@ -114,16 +114,47 @@ const SECTOR_POS = [
 ];
 
 const shipGroup = new THREE.Group();
-const hullMat = new THREE.MeshStandardMaterial({ color: 0xf4f6ff, emissive: 0x1f6d8a, emissiveIntensity: 0.9, metalness: 0.6, roughness: 0.25 });
-const hull = new THREE.Mesh(new THREE.ConeGeometry(0.42, 1.55, 4), hullMat);
-hull.rotation.x = -Math.PI / 2;
-shipGroup.add(hull);
-const wingMat = new THREE.MeshStandardMaterial({ color: 0x4df0ff, emissive: 0x4df0ff, emissiveIntensity: 1.4 });
-const wingL = new THREE.Mesh(new THREE.BoxGeometry(1.45, 0.08, 0.45), wingMat);
-wingL.position.set(0, 0, 0.25);
-shipGroup.add(wingL);
-const shieldGeo = new THREE.TorusGeometry(0.76, 0.045, 8, 24);
-const shieldMat = new THREE.MeshBasicMaterial({ color: 0xffb648, transparent: true, opacity: 0.45 });
+const hullMat = new THREE.MeshStandardMaterial({ color: 0xf4f6ff, emissive: 0x359ec2, emissiveIntensity: 0.95, metalness: 0.7, roughness: 0.2 });
+const fuselage = new THREE.Mesh(new THREE.ConeGeometry(0.28, 2.2, 6), hullMat);
+fuselage.rotation.x = -Math.PI / 2;
+fuselage.scale.set(1.0, 1.0, 0.65);
+shipGroup.add(fuselage);
+
+const canopy = new THREE.Mesh(
+  new THREE.OctahedronGeometry(0.24, 1),
+  new THREE.MeshStandardMaterial({ color: 0x4df0ff, emissive: 0x4df0ff, emissiveIntensity: 1.5, metalness: 0.3, roughness: 0.1 })
+);
+canopy.position.set(0, 0.12, -0.15);
+canopy.scale.set(0.8, 0.55, 1.8);
+shipGroup.add(canopy);
+
+const wingMat = new THREE.MeshStandardMaterial({ color: 0x203b66, emissive: 0x4df0ff, emissiveIntensity: 0.85, metalness: 0.6, roughness: 0.3 });
+for (const side of [-1, 1]) {
+  const wing = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.06, 0.72), wingMat);
+  wing.position.set(side * 0.62, -0.02, 0.32);
+  wing.rotation.y = side * -0.42;
+  wing.rotation.z = side * -0.14;
+  shipGroup.add(wing);
+  const thr = new THREE.Mesh(
+    new THREE.ConeGeometry(0.11, 1.45, 8),
+    new THREE.MeshBasicMaterial({ color: 0x4df0ff, transparent: true, opacity: 0.82 })
+  );
+  thr.rotation.x = Math.PI / 2;
+  thr.position.set(side * 0.32, 0, 1.42);
+  shipGroup.add(thr);
+}
+const feverWingDots = [];
+for (let k = 0; k < 4; k++) {
+  const seg = new THREE.Mesh(
+    new THREE.BoxGeometry(0.18, 0.09, 0.14),
+    new THREE.MeshBasicMaterial({ color: 0xffb648, transparent: true, opacity: 0.25 })
+  );
+  seg.position.set((k < 2 ? -1 : 1) * (0.48 + (k % 2) * 0.34), 0.04, 0.36);
+  shipGroup.add(seg);
+  feverWingDots.push(seg);
+}
+const shieldGeo = new THREE.TorusGeometry(0.95, 0.04, 8, 28);
+const shieldMat = new THREE.MeshBasicMaterial({ color: 0x4df0ff, transparent: true, opacity: 0.32 });
 const shieldRing = new THREE.Mesh(shieldGeo, shieldMat);
 shipGroup.add(shieldRing);
 shipGroup.position.set(0, -2.3, 0);
@@ -338,9 +369,11 @@ function animate(now) {
     if (r.position.z > 8) r.position.z -= RING_COUNT * RING_SPACING;
     const pulse = 1 + audio.beatPulse * 0.08 + audio.sub * 0.06;
     r.scale.set(pulse, pulse, 1);
-    r.material.emissive.setHex(sdk.feverActive ? 0xffb648 : inDrop ? 0xff4f6d : i % 2 === 0 ? 0x156588 : 0x203060);
-    r.material.emissiveIntensity = 0.85 + audio.rms * 1.4 + audio.beatPulse * 0.8;
+    r.material.emissive.setHex(sdk.feverActive ? 0xd49428 : inDrop ? 0x3b2c78 : i % 2 === 0 ? 0x133c59 : 0x162447);
+    r.material.emissiveIntensity = (inDrop ? 0.85 : 0.45) + audio.rms * 0.75 + audio.beatPulse * 0.4;
   }
+  horizonCore.material.color.setHex(sdk.feverActive ? 0xffb648 : inDrop ? 0xff9b3d : 0x3cd5ff);
+  horizonCore.scale.setScalar(inDrop ? 1.8 + audio.beatPulse * 0.5 : 1.0 + audio.beatPulse * 0.2);
 
   const sp = stars.geometry.attributes.position.array;
   for (let i = 0; i < starCount; i++) {
@@ -381,9 +414,26 @@ function animate(now) {
         let mesh = eventMeshes.get(ev.id);
         if (!mesh) {
           if (ev.kind === 'barrier') {
-            mesh = new THREE.Mesh(barrierGeo, new THREE.MeshStandardMaterial({ color: 0xff4f6d, emissive: 0xff4f6d, emissiveIntensity: 1.6 }));
+            mesh = new THREE.Group();
+            const rim = new THREE.Mesh(barrierGeo, new THREE.MeshStandardMaterial({ color: 0xff4f6d, emissive: 0xff4f6d, emissiveIntensity: 1.8 }));
+            mesh.add(rim);
+            for (let b = 0; b < 3; b++) {
+              const beam = new THREE.Mesh(new THREE.BoxGeometry(TUNNEL_RADIUS * 1.4, 0.14, 0.14), new THREE.MeshBasicMaterial({ color: 0xff4f6d, transparent: true, opacity: 0.78 }));
+              beam.rotation.z = (b / 3) * Math.PI;
+              mesh.add(beam);
+            }
           } else if (ev.kind === 'hold') {
-            mesh = new THREE.Mesh(holdGeo, new THREE.MeshStandardMaterial({ color: 0xffb648, emissive: 0xffb648, emissiveIntensity: 1.4 }));
+            mesh = new THREE.Group();
+            const rMat = new THREE.MeshStandardMaterial({ color: 0xffb648, emissive: 0xffb648, emissiveIntensity: 1.65 });
+            for (const off of [-0.42, 0.42]) {
+              const rail = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.14, 8.4), rMat);
+              rail.position.set(off, 0, -4.2);
+              mesh.add(rail);
+            }
+            const endCap = new THREE.Mesh(new THREE.TorusGeometry(0.68, 0.1, 8, 6), rMat);
+            endCap.position.z = -8.4;
+            mesh.add(endCap);
+            mesh.add(new THREE.Mesh(new THREE.TorusGeometry(0.88, 0.12, 8, 6), rMat));
           } else {
             mesh = new THREE.Mesh(gateGeo, new THREE.MeshStandardMaterial({ color: 0x4df0ff, emissive: 0x4df0ff, emissiveIntensity: 1.45 }));
           }
@@ -421,7 +471,12 @@ function animate(now) {
   shipGroup.rotation.z += (target.roll - shipGroup.rotation.z) * Math.min(1, dt * 12);
   shieldMat.opacity = 0.25 + dashFlash * 0.75 + (sdk.feverActive ? 0.45 : 0);
   shieldMat.color.setHex(sdk.feverActive ? 0xffb648 : dashFlash > 0.1 ? 0xffffff : 0x4df0ff);
-  wingMat.emissive.setHex(sdk.feverActive ? 0xffb648 : sdk.feverMeter >= 1 ? 0xff4f6d : 0x4df0ff);
+  wingMat.emissive.setHex(sdk.feverActive ? 0xffb648 : 0x4df0ff);
+  for (let k = 0; k < feverWingDots.length; k++) {
+    const lit = sdk.feverActive || sdk.feverMeter >= (k + 1) * 0.25;
+    feverWingDots[k].material.opacity = lit ? 0.98 : 0.18;
+    feverWingDots[k].material.color.setHex(sdk.feverActive ? 0xffffff : 0xffb648);
+  }
 
   const targetFov = (inDrop ? 76 : 64) + (sdk.feverActive ? 6 : 0) + audio.beatPulse * 4.5;
   camera.fov += (targetFov - camera.fov) * Math.min(1, dt * 9);

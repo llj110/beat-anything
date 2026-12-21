@@ -14,6 +14,13 @@
       "note": "Gameplay depth & difficulty progression",
       "buildId": "c0680adc51",
       "verified": false
+    },
+    {
+      "rev": 3,
+      "at": "2026-12-21T19:10:11.991Z",
+      "note": "Stage the Drop clearly with both pies visible inside the frame while the fork holds the first pie, show the cracked tray matching the broken icon two beats ahead with a clear cobalt lift cue, and make Drop visual contrast unmistakably punchy.",
+      "buildId": "954b8883b7",
+      "verified": true
     }
   ]
 }

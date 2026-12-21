@@ -12,12 +12,13 @@ English · [简体中文](README_zh.md)
 
 <p><sub>一曲一世界，闻声即成游</sub></p>
 
+[![Live Demo](https://img.shields.io/badge/Play%20Live-GitHub%20Pages-e85d3f?style=flat)](https://llj110.github.io/beat-anything/)
 [![Node.js 18+](https://img.shields.io/badge/Node.js-18%2B-339933?style=flat&logo=nodedotjs&logoColor=white)](package.json)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-3776AB?style=flat&logo=python&logoColor=white)](requirements.txt)
 [![CI](https://img.shields.io/github/actions/workflow/status/llj110/beat-anything/ci.yml?style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/llj110/beat-anything/actions/workflows/ci.yml)
 [![MIT License](https://img.shields.io/badge/License-MIT-yellow?style=flat)](LICENSE)
 
-[Play](#play-by-feeling) · [BeatHub](#beathub) · [How It Works](#how-it-works) · [Quick Start](#quick-start) · [RL Arena](#rl-arena)
+[**▶ Live Demo**](https://llj110.github.io/beat-anything/) · [Play](#play-by-feeling) · [BeatHub](#beathub) · [How It Works](#how-it-works) · [Quick Start](#quick-start) · [RL Arena](#rl-arena)
 
 </div>
 
@@ -79,7 +80,7 @@ Explore all **23 standalone launch games** (20 bespoke 2D + 3 flagship Three.js 
 <img src="assets/readme/cover-wall.webp" width="100%" alt="Beat-Anything Standalone Games">
 
 <details>
-<summary>View all 23 standalone games (22/23 verified 8/8)</summary>
+<summary>View all 23 standalone games (23/23 verified 8/8)</summary>
 
 | # | Game | Style Pack | Core Mechanic | Gates |
 | ---: | --- | --- | --- | :---: |
@@ -105,7 +106,7 @@ Explore all **23 standalone launch games** (20 bespoke 2D + 3 flagship Three.js 
 | 20 | **Funk Dispatch** (`放克急件`) | `risograph-pop` | Vinyl scratch, bass stamp &amp; brass horn console | 8/8 |
 | 21 | **Prism Carom** (`棱镜连撞`) | `bauhaus-kinetic` | Orbital laser billiards &amp; reverse-echo pockets | 8/8 |
 | 22 | **Bit Quest** (`铜勺炼金铺`) | `amber-noir-pixel` | On-beat pixel alchemy &amp; cauldron bank-toss | 8/8 |
-| 23 | **Disco Pizzeria** (`迪斯科披萨屋`) | `risograph-pop` | Vinyl-oven dough toss &amp; double-pie juggle | 7/8 |
+| 23 | **Disco Pizzeria** (`迪斯科披萨屋`) | `risograph-pop` | Vinyl-oven dough toss &amp; double-pie juggle | 8/8 |
 
 </details>
 

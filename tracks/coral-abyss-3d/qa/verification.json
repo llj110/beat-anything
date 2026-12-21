@@ -1,10 +1,10 @@
 {
   "trackId": "coral-abyss-3d",
-  "buildId": "b4e5c1a38d",
+  "buildId": "006847fa02",
   "version": "2.0.0",
   "stylePack": "botanical-stained-glass",
   "title": "Coral Abyss 3D",
-  "verifiedAt": "2026-12-21T18:44:51.874Z",
+  "verifiedAt": "2026-12-21T19:18:24.680Z",
   "allPassed": true,
   "gates": {
     "blueprint": {
@@ -32,7 +32,7 @@
       "startedState": "playing",
       "pausedState": "paused",
       "resumedState": "playing",
-      "restartedTime": 0.1787,
+      "restartedTime": 0.1733,
       "autoPlayHits": 7
     },
     "antiDominance": {
@@ -46,10 +46,10 @@
     },
     "visuals": {
       "pass": true,
-      "frameCount": 197,
-      "animationByteDiffRatio": 0.9926,
-      "verseToDropDiffRatio": 0.9926,
-      "noTextBytes": 47250,
+      "frameCount": 193,
+      "animationByteDiffRatio": 0.9931,
+      "verseToDropDiffRatio": 0.9929,
+      "noTextBytes": 71734,
       "previewGif": "qa/preview.gif",
       "screenshots": [
         "qa/shot-title.png",
@@ -62,12 +62,12 @@
       "pass": true,
       "verdict": "approve",
       "canvasMetrics": {
-        "meanLum": 0.182,
-        "contrastStd": 0.152,
-        "colorfulness": 0.797,
+        "meanLum": 0.16,
+        "contrastStd": 0.113,
+        "colorfulness": 0.702,
         "litCoverage": 1
       },
-      "verseToDropShift": 0.9926,
+      "verseToDropShift": 0.9929,
       "vlmCritic": null
     },
     "mastery": {

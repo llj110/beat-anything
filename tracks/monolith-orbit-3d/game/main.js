@@ -18,47 +18,65 @@ if (isZh) {
 const renderer = new THREE.WebGLRenderer({ canvas: $('stage'), antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
 renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
 renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setClearColor(0x16141a, 1);
+renderer.setClearColor(0x0c0c10, 1);
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.FogExp2(0x16141a, 0.015);
+scene.fog = new THREE.FogExp2(0x0c0c10, 0.015);
 
 const camera = new THREE.PerspectiveCamera(54, window.innerWidth / window.innerHeight, 0.1, 160);
 camera.position.set(0, 12.2, 13.4);
 camera.lookAt(0, 0, 0);
 
-scene.add(new THREE.HemisphereLight(0xf2e4cc, 0x3b2316, 1.75));
-const moltenLight = new THREE.PointLight(0xf0942e, 9.0, 65);
+scene.add(new THREE.HemisphereLight(0xf2e4cc, 0x261a12, 1.55));
+const moltenLight = new THREE.PointLight(0xf0942e, 10.5, 68);
 moltenLight.position.set(0, 4.5, 0);
 scene.add(moltenLight);
-const rimLight = new THREE.DirectionalLight(0xece6db, 2.4);
+const rimLight = new THREE.DirectionalLight(0xece6db, 2.8);
 rimLight.position.set(-8, 16, 12);
 scene.add(rimLight);
 
 const magmaSea = new THREE.Mesh(
   new THREE.PlaneGeometry(76, 76, 20, 20),
-  new THREE.MeshStandardMaterial({ color: 0x26222a, emissive: 0x4b2714, emissiveIntensity: 0.72, roughness: 0.65, metalness: 0.45 })
+  new THREE.MeshStandardMaterial({ color: 0x121218, emissive: 0x1e130c, emissiveIntensity: 0.55, roughness: 0.72, metalness: 0.5 })
 );
 magmaSea.rotation.x = -Math.PI / 2;
 magmaSea.position.y = -3.4;
 scene.add(magmaSea);
 
-const magmaGrid = new THREE.GridHelper(64, 24, 0xf0942e, 0x4f3524);
+const magmaGrid = new THREE.GridHelper(64, 24, 0xf0942e, 0x3b2a1c);
 magmaGrid.position.y = -3.32;
 scene.add(magmaGrid);
 
 const haloDisc = new THREE.Mesh(
-  new THREE.RingGeometry(4.4, 7.6, 48),
-  new THREE.MeshBasicMaterial({ color: 0xf0942e, transparent: true, opacity: 0.24, side: THREE.DoubleSide })
+  new THREE.RingGeometry(4.35, 5.4, 48),
+  new THREE.MeshBasicMaterial({ color: 0xf0942e, transparent: true, opacity: 0.28, side: THREE.DoubleSide })
 );
 haloDisc.rotation.x = -Math.PI / 2;
 haloDisc.position.y = -0.25;
 scene.add(haloDisc);
 
+const emberRing = new THREE.Mesh(
+  new THREE.TorusGeometry(6.8, 0.14, 10, 48),
+  new THREE.MeshBasicMaterial({ color: 0xf0942e, transparent: true, opacity: 0.12 })
+);
+emberRing.rotation.x = Math.PI / 2;
+emberRing.position.y = -0.35;
+scene.add(emberRing);
+
 const ORBIT_R = 4.2;
-const coreMat = new THREE.MeshStandardMaterial({ color: 0x18181f, emissive: 0xf0942e, emissiveIntensity: 0.7, metalness: 0.8, roughness: 0.35, flatShading: true });
-const planet = new THREE.Mesh(new THREE.IcosahedronGeometry(2.15, 1), coreMat);
+const coreMat = new THREE.MeshStandardMaterial({ color: 0x241d15, emissive: 0xf0942e, emissiveIntensity: 1.25, metalness: 0.75, roughness: 0.25, flatShading: true });
+const planet = new THREE.Mesh(new THREE.IcosahedronGeometry(1.75, 1), coreMat);
 scene.add(planet);
+
+const corePlates = [];
+const plateGeo = new THREE.BoxGeometry(1.05, 1.05, 0.36);
+const plateMat = new THREE.MeshStandardMaterial({ color: 0x1e1e26, emissive: 0xf0942e, emissiveIntensity: 0.45, metalness: 0.85, roughness: 0.3 });
+for (let i = 0; i < 6; i++) {
+  const a = (i / 6) * Math.PI * 2;
+  const pl = new THREE.Mesh(plateGeo, plateMat);
+  scene.add(pl);
+  corePlates.push({ mesh: pl, baseA: a });
+}
 
 const outerRing = new THREE.Mesh(
   new THREE.TorusGeometry(ORBIT_R, 0.09, 10, 48),
@@ -249,8 +267,18 @@ function loop(now) {
   planet.rotation.x += dt * 0.18;
   const pScale = 1 + audio.beatPulse * 0.1 + audio.sub * 0.08;
   planet.scale.setScalar(pScale);
-  coreMat.emissive.setHex(sdk.feverActive ? 0xece6db : inDrop ? 0xdf2935 : 0xf0942e);
-  coreMat.emissiveIntensity = 0.65 + audio.rms * 1.6 + (inDrop ? 0.8 : 0);
+  coreMat.emissive.setHex(sdk.feverActive ? 0xfff3d6 : inDrop ? 0xffc65c : 0xf0942e);
+  coreMat.emissiveIntensity = 0.95 + audio.rms * 1.4 + (inDrop ? 1.3 : 0);
+
+  const plateR = inDrop ? 2.85 + audio.beatPulse * 0.35 : 1.92;
+  for (let i = 0; i < corePlates.length; i++) {
+    const cp = corePlates[i];
+    cp.baseA += dt * (inDrop ? 0.95 : 0.24);
+    cp.mesh.position.set(Math.cos(cp.baseA) * plateR, inDrop ? Math.sin(now * 0.004 + i) * 0.65 : 0, Math.sin(cp.baseA) * plateR);
+    cp.mesh.lookAt(0, 0, 0);
+  }
+  emberRing.material.opacity = inDrop ? 0.72 + audio.beatPulse * 0.25 : 0.12;
+  emberRing.scale.setScalar(inDrop ? 1 + audio.beatPulse * 0.16 : 0.92);
 
   for (const s of slabs) {
     s.baseA += dt * (inDrop ? 0.45 : 0.14);
@@ -295,9 +323,13 @@ function loop(now) {
       if (!ev.judged && dtEv <= 2.2 && dtEv >= -0.25) {
         let mesh = meshes.get(ev.id);
         if (!mesh) {
-          mesh = ev.kind === 'meteor'
-            ? new THREE.Mesh(meteorGeo, new THREE.MeshStandardMaterial({ color: 0xece6db, emissive: 0xdf2935, emissiveIntensity: 1.6 }))
-            : new THREE.Mesh(lanceGeo, new THREE.MeshStandardMaterial({ color: 0xdf2935, emissive: 0xdf2935, emissiveIntensity: 1.4 }));
+          if (ev.kind === 'meteor') {
+            mesh = new THREE.Group();
+            mesh.add(new THREE.Mesh(meteorGeo, new THREE.MeshStandardMaterial({ color: 0xece6db, emissive: 0xdf2935, emissiveIntensity: 1.65 })));
+            mesh.add(new THREE.Mesh(new THREE.TorusGeometry(1.18, 0.06, 8, 20), new THREE.MeshBasicMaterial({ color: 0xece6db, transparent: true, opacity: 0.88 })));
+          } else {
+            mesh = new THREE.Mesh(lanceGeo, new THREE.MeshStandardMaterial({ color: 0xdf2935, emissive: 0xdf2935, emissiveIntensity: 1.55 }));
+          }
           scene.add(mesh);
           meshes.set(ev.id, mesh);
         }

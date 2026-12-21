@@ -43,52 +43,93 @@ floor.position.set(0, -4.4, -55);
 scene.add(floor);
 
 const pillars = [];
-const pillarGeo = new THREE.CylinderGeometry(0.32, 0.9, 9.5, 7);
+const trunkGeo = new THREE.CylinderGeometry(0.18, 0.52, 6.2, 7);
+const branchGeo = new THREE.CylinderGeometry(0.08, 0.22, 3.2, 6);
 for (let i = 0; i < 28; i++) {
   const side = i % 2 === 0 ? -1 : 1;
-  const m = new THREE.Mesh(
-    pillarGeo,
-    new THREE.MeshStandardMaterial({
-      color: i % 3 === 0 ? 0x155d63 : 0x1b465c,
-      emissive: i % 3 === 0 ? 0x168068 : 0x243b68,
-      emissiveIntensity: 0.55,
-      roughness: 0.4,
+  const g = new THREE.Group();
+  const cMat = new THREE.MeshStandardMaterial({
+    color: i % 3 === 0 ? 0x124d58 : 0x1c3a5c,
+    emissive: i % 3 === 0 ? 0x126658 : 0x26266b,
+    emissiveIntensity: 0.65,
+    roughness: 0.45,
+  });
+  const trunk = new THREE.Mesh(trunkGeo, cMat);
+  trunk.position.y = -1.3;
+  g.add(trunk);
+  for (const bAng of [-0.55, 0.48]) {
+    const br = new THREE.Mesh(branchGeo, cMat);
+    br.position.set(bAng * 1.1, 1.3, 0);
+    br.rotation.z = -bAng;
+    g.add(br);
+    const tip = new THREE.Mesh(
+      new THREE.OctahedronGeometry(0.26, 0),
+      new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? 0x2be4a7 : 0x9b6bff })
+    );
+    tip.position.set(bAng * 2.2, 2.7, 0);
+    g.add(tip);
+  }
+  g.position.set(side * (6.2 + (i % 3) * 1.2), -0.8, -i * 4.2);
+  scene.add(g);
+  pillars.push({ group: g, mat: cMat });
+}
+
+const auroraCurtains = [];
+for (let i = 0; i < 6; i++) {
+  const plane = new THREE.Mesh(
+    new THREE.PlaneGeometry(24, 9),
+    new THREE.MeshBasicMaterial({
+      color: i % 2 === 0 ? 0x2be4a7 : 0x9d5cff,
+      transparent: true,
+      opacity: 0.08,
+      side: THREE.DoubleSide,
     })
   );
-  m.position.set(side * (5.2 + (i % 3) * 1.1), -0.8, -i * 4.2);
-  scene.add(m);
-  pillars.push(m);
+  plane.position.set((i - 2.5) * 4.2, 7.2, -22 - i * 11);
+  plane.rotation.y = (i % 2 === 0 ? 0.25 : -0.25);
+  scene.add(plane);
+  auroraCurtains.push(plane);
 }
 
 const jellies = [];
-const jellyGeo = new THREE.IcosahedronGeometry(0.65, 1);
-for (let i = 0; i < 16; i++) {
+const jellyGeo = new THREE.SphereGeometry(0.72, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.55);
+for (let i = 0; i < 14; i++) {
+  const side = i % 2 === 0 ? -1 : 1;
   const m = new THREE.Mesh(
     jellyGeo,
     new THREE.MeshStandardMaterial({
-      color: 0x9efbe6,
-      emissive: i % 2 === 0 ? 0x2be4a7 : 0xffb554,
-      emissiveIntensity: 1.2,
+      color: 0xc2fff0,
+      emissive: i % 2 === 0 ? 0x2be4a7 : 0xa366ff,
+      emissiveIntensity: 1.35,
       transparent: true,
       opacity: 0.72,
+      side: THREE.DoubleSide,
     })
   );
-  m.position.set((Math.random() - 0.5) * 12, 3.6 + Math.random() * 2.4, -i * 7.5 - 6);
+  m.position.set(side * (5.8 + Math.random() * 4.5), 4.6 + Math.random() * 2.2, -i * 7.5 - 8);
   scene.add(m);
   jellies.push(m);
 }
 
 const manta = new THREE.Group();
-const bodyMat = new THREE.MeshStandardMaterial({ color: 0xeafdf8, emissive: 0x2be4a7, emissiveIntensity: 0.9, roughness: 0.25 });
-const body = new THREE.Mesh(new THREE.OctahedronGeometry(0.55, 0), bodyMat);
-body.scale.set(1.9, 0.32, 1.4);
+const bodyMat = new THREE.MeshStandardMaterial({ color: 0xeafdf8, emissive: 0x2be4a7, emissiveIntensity: 1.0, roughness: 0.22 });
+const body = new THREE.Mesh(new THREE.OctahedronGeometry(0.5, 1), bodyMat);
+body.scale.set(1.5, 0.28, 1.5);
 manta.add(body);
-const tail = new THREE.Mesh(new THREE.ConeGeometry(0.14, 1.3, 5), bodyMat);
+for (const side of [-1, 1]) {
+  const fin = new THREE.Mesh(new THREE.ConeGeometry(0.45, 1.45, 4), bodyMat);
+  fin.rotation.z = side * (Math.PI / 2 - 0.16);
+  fin.rotation.y = side * -0.28;
+  fin.scale.set(0.32, 1.0, 0.78);
+  fin.position.set(side * 0.92, 0.04, 0.15);
+  manta.add(fin);
+}
+const tail = new THREE.Mesh(new THREE.ConeGeometry(0.08, 2.2, 6), new THREE.MeshBasicMaterial({ color: 0x7efbe0 }));
 tail.rotation.x = Math.PI / 2;
-tail.position.z = 1.1;
+tail.position.z = 1.65;
 manta.add(tail);
 const sonarMesh = new THREE.Mesh(
-  new THREE.TorusGeometry(0.9, 0.05, 8, 32),
+  new THREE.TorusGeometry(0.95, 0.06, 8, 32),
   new THREE.MeshBasicMaterial({ color: 0x2be4a7, transparent: true, opacity: 0 })
 );
 manta.add(sonarMesh);
@@ -244,10 +285,17 @@ function loop(now) {
 
   const speed = 26 * sdk.getDifficultyScale().speedMult * (inDrop ? 1.35 : 1.0);
   for (const p of pillars) {
-    p.position.z += speed * dt;
-    if (p.position.z > 8) p.position.z -= 28 * 4.2;
-    p.material.emissiveIntensity = 0.45 + audio.sub * 1.1 + (inDrop ? 0.6 : 0);
+    p.group.position.z += speed * dt;
+    if (p.group.position.z > 8) p.group.position.z -= 28 * 4.2;
+    p.mat.emissive.setHex(inDrop ? 0x482280 : 0x126658);
+    p.mat.emissiveIntensity = 0.55 + audio.sub * 1.1 + (inDrop ? 0.9 : 0);
   }
+  for (let i = 0; i < auroraCurtains.length; i++) {
+    auroraCurtains[i].material.opacity = inDrop ? 0.32 + audio.beatPulse * 0.2 : 0.05;
+    auroraCurtains[i].position.y = 6.8 + Math.sin(now * 0.002 + i) * 0.6;
+  }
+  scene.fog.color.setHex(inDrop ? 0x160f30 : 0x061821);
+  renderer.setClearColor(inDrop ? 0x160f30 : 0x061821, 1);
   for (let i = 0; i < jellies.length; i++) {
     const j = jellies[i];
     j.position.z += speed * 0.65 * dt;
@@ -280,9 +328,24 @@ function loop(now) {
       if (!ev.judged && dtEv <= 3.0 && dtEv >= -0.25) {
         let mesh = meshes.get(ev.id);
         if (!mesh) {
-          mesh = ev.kind === 'mine'
-            ? new THREE.Mesh(mineGeo, new THREE.MeshStandardMaterial({ color: 0xff4d6d, emissive: 0xff4d6d, emissiveIntensity: 1.4 }))
-            : new THREE.Mesh(ringGeo, new THREE.MeshStandardMaterial({ color: 0x2be4a7, emissive: 0x2be4a7, emissiveIntensity: 1.3 }));
+          if (ev.kind === 'mine') {
+            mesh = new THREE.Group();
+            const coreM = new THREE.Mesh(mineGeo, new THREE.MeshStandardMaterial({ color: 0xff4d6d, emissive: 0xff4d6d, emissiveIntensity: 1.6 }));
+            mesh.add(coreM);
+            const spineGeo = new THREE.ConeGeometry(0.14, 1.35, 4);
+            const spineMat = new THREE.MeshBasicMaterial({ color: 0xffb554 });
+            for (let s = 0; s < 6; s++) {
+              const sp = new THREE.Mesh(spineGeo, spineMat);
+              sp.rotation.z = (s / 6) * Math.PI * 2;
+              sp.rotation.x = s % 2 === 0 ? 0.5 : -0.5;
+              mesh.add(sp);
+            }
+            mesh.add(new THREE.Mesh(new THREE.TorusGeometry(1.18, 0.05, 8, 20), new THREE.MeshBasicMaterial({ color: 0xff4d6d, transparent: true, opacity: 0.78 })));
+          } else {
+            mesh = new THREE.Group();
+            mesh.add(new THREE.Mesh(ringGeo, new THREE.MeshStandardMaterial({ color: 0x2be4a7, emissive: 0x2be4a7, emissiveIntensity: 1.4 })));
+            mesh.add(new THREE.Mesh(new THREE.TorusGeometry(1.36, 0.045, 6, 8), new THREE.MeshBasicMaterial({ color: 0xffb554, transparent: true, opacity: 0.82 })));
+          }
           scene.add(mesh);
           meshes.set(ev.id, mesh);
         }

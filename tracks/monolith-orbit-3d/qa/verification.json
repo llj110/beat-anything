@@ -1,10 +1,10 @@
 {
   "trackId": "monolith-orbit-3d",
-  "buildId": "d3e0252a5c",
+  "buildId": "407e53f173",
   "version": "2.0.0",
   "stylePack": "obsidian-monolith",
   "title": "Monolith Orbit 3D",
-  "verifiedAt": "2026-12-21T18:45:04.055Z",
+  "verifiedAt": "2026-12-21T19:18:36.671Z",
   "allPassed": true,
   "gates": {
     "blueprint": {
@@ -32,7 +32,7 @@
       "startedState": "playing",
       "pausedState": "paused",
       "resumedState": "playing",
-      "restartedTime": 0.168,
+      "restartedTime": 0.1733,
       "autoPlayHits": 9
     },
     "antiDominance": {
@@ -46,10 +46,10 @@
     },
     "visuals": {
       "pass": true,
-      "frameCount": 197,
+      "frameCount": 204,
       "animationByteDiffRatio": 0.9935,
-      "verseToDropDiffRatio": 0.9931,
-      "noTextBytes": 53958,
+      "verseToDropDiffRatio": 0.9936,
+      "noTextBytes": 68236,
       "previewGif": "qa/preview.gif",
       "screenshots": [
         "qa/shot-title.png",
@@ -62,12 +62,12 @@
       "pass": true,
       "verdict": "approve",
       "canvasMetrics": {
-        "meanLum": 0.205,
-        "contrastStd": 0.084,
-        "colorfulness": 0.493,
-        "litCoverage": 1
+        "meanLum": 0.141,
+        "contrastStd": 0.149,
+        "colorfulness": 0.272,
+        "litCoverage": 0.963
       },
-      "verseToDropShift": 0.9931,
+      "verseToDropShift": 0.9936,
       "vlmCritic": null
     },
     "mastery": {

@@ -236,12 +236,13 @@ function hud(b){
 const c=ctx
 const clamp=v=>Math.max(0,Math.min(1,v))
 const beatColor={T:blue,S:red,D:gold,'-':ink}
-const dropBeats=analysis.drops.map(d=>beatAt(analysis.beats,d.t))
-const X=644
+const dropBeats=analysis.drops.map(d=>Math.round(beatAt(analysis.beats,d.t)))
+const X=644, handleX=430
 const smooth=t=>clamp(t)**2*(3-2*clamp(t))
 const mix=(a,b,t)=>a+(b-a)*t
-function pie(x,y,k,angle,spin,top=true,stretch=1){
+function pie(x,y,k,angle,spin,top=true,stretch=1,highlight=false){
   group(x,y,angle,k*stretch,k/stretch,()=>{
+    if(highlight)oval(0,4,101,46,paper,paper,13)
     oval(1,9,99,39,gold,ink,6)
     oval(-1,0,100,40,top?gold:paper,ink,5)
     if(top){
@@ -333,12 +334,13 @@ function tickets(g,b,portrait){
         burst(x+22,-24,14,5,gold,ink,2.5,.5,-Math.PI/2)
         if(move==='D' && i<order.end)box(x+29,-9,20,12,5,blue,ink,2)
       }
-      const crack=choice && order.cracked
+      // Reveal the warning with its physical tray, never over a prior delivery.
+      const crack=choice && order===g.order && crackedApproach(g,b)
       if(crack || (i===order.end && order.fuse)){
         const y=portrait?86:-84
         line(x,y*.5,x,y,ink,6)
         box(x-32,y-28,64,56,9,paper,ink,4)
-        if(crack)crackedTray(x,y+3,.27)
+        if(crack)crackedTray(x,y+5,.26)
         else cinder(x-3,y+7,.38)
       }
       c.globalAlpha=1
@@ -398,13 +400,16 @@ function oven(b,hot){
 
 function crackedTray(x,y,k){
   group(x,y,0,k,k,()=>{
-    // A paper lightning-shaped gap splits both the face and the deep lip.
-    const halves='M-89 -49L-8 -40L-32 -5L-8 1L-42 46L-99 32L-108 8Z M33 -42L87 -54L108 2L101 26L-3 46L31 0L9 -8Z'
+    // The same high-contrast lightning gap at ticket and conveyor scale.
+    const halves='M-89 -49L-10 -42L-39 -4L-14 2L-47 46L-99 32L-108 8Z M39 -42L87 -54L108 2L101 26L-1 46L35 -2L12 -8Z'
+    path('M-24 -42H49L10 44H-54Z',paper,null)
     path(halves,null,paper,17)
     path(halves,red,ink,8)
-    path('M-108 8L-32 24L-42 46L-99 32Z M13 22L108 2L101 26L-3 46Z',ink,ink,5)
+    path('M-108 8L-31 24L-47 46L-99 32Z M17 22L108 2L101 26L-1 46Z',ink,ink,5)
     path('M-81 -30L-52 -27M50 -26L76 -31',null,paper,9)
-    path('M-29 -65L-43 -87M1 -63L8 -92M32 -66L52 -84',null,ink,9)
+    const rays='M-29 -65L-43 -87M1 -63L8 -92M32 -66L52 -84'
+    path(rays,null,paper,17)
+    path(rays,null,ink,9)
   })
 }
 function flame(x,y,k){
@@ -463,7 +468,7 @@ function cinder(x,y,k,b){
 }
 function burningFuse(o,b){
   const left=clamp((o.end-b)/2)
-  const x=758+29*left, y=465-19*left
+  const x=758+(o.cracked?8:29)*left, y=465-19*left
   oval(758,502,28,8,dots(ink,4,1.5))
   cinder(x,y,1.04-.19*left+.045*Math.sin(b*tau),b)
 }
@@ -491,7 +496,7 @@ function deckLift(b){
 function contactBeat(i){
   return events.findLast(e=>e.beat===i && (e.type==='T'||e.type==='S'))?.b ?? i
 }
-const armX=838, armY=303, forkDepth=49
+const armX=864, armY=305, forkDepth=58, parkedSize=1.22
 const starDocks=[978,1194]
 function steam(x,y,b,k=1){
   for(let i=-1;i<=1;i++)group(x+i*39*k,y-64*k+5*Math.sin(b*6+i),0,k,k,()=>{
@@ -503,10 +508,14 @@ function steam(x,y,b,k=1){
 // Follow the fork through the first Slide. Its loaded tip and the delivered
 // pie use one trajectory, including when Fever prints the second copy.
 function handoff(age){
-  const wind=Math.sin(Math.PI*clamp(age/.68))
-  const swing=smooth((age-.52)/.49)
-  const drop=smooth((age-.78)/.32)
-  return {x:mix(armX,starDocks[1],swing)-65*wind,y:armY-16*wind+61*smooth(swing*3),drop}
+  // Accentuate the first Slide with an inward lift. Keep the tines under
+  // the crust for the beat between Slides, then tip onto the waiting tray.
+  const wind=Math.sin(Math.PI*clamp(age/1.12))
+  const swing=smooth((age-.86)/.46)
+  const drop=smooth((age-1.08)/.34)
+  const x=mix(armX,starDocks[1],swing)-36*wind
+  const y=armY-20*wind+51*smooth((age-.9)/.24)
+  return {x,y,drop}
 }
 function tonearm(g,b,opened,preview){
   const o=g.order
@@ -519,14 +528,14 @@ function tonearm(g,b,opened,preview){
   if(g.fork){
     x=mix(X,armX,rise)
     y=mix(464+forkDepth,armY+forkDepth,rise)-34*Math.sin(rise*Math.PI)
-  }else if(age<1.5){
-    const back=smooth((age-.86)/.64)
+  }else if(age<1.89){
+    const back=smooth((age-1.32)/.57)
     x=mix(carry.x,rest,back)
-    y=mix(carry.y+forkDepth,352,back)
+    y=mix(carry.y+forkDepth+20*carry.drop,352,back)
   }else if(preview){
-    const scoop=smooth((b-o.start-1.62)/.38)
+    const scoop=smooth((b-o.start-1.48)/.34)
     x=mix(rest,X,scoop)
-    y+=161*scoop
+    y=mix(y,464+forkDepth,scoop)
   }
   const pivotY=g.feverEnd?308:389
   group(1320,pivotY,(opened-1)*.66,1,1,()=>{
@@ -541,8 +550,11 @@ function tonearm(g,b,opened,preview){
       c.lineWidth=w;c.strokeStyle=color;c.stroke()
     }
     group(dx,dy,0,1,1,()=>{
-      path('M100 -15L36 -19L-111 -23L-78 -10L16 -6L-110 0L-78 9L19 7L-107 22L38 18L101 13Z',paper,ink,5)
-      box(81,-18,40,36,7,gold,ink,5)
+      const fork='M107 -15L62 -25L-139 -27L-114 -14L32 -11L32 -7L-135 -6L-113 6L32 8L32 12L-135 17L-107 28L62 25L107 14Z'
+      path(fork,null,paper,11)
+      path(fork,paper,ink,5)
+      box(89,-20,40,40,7,gold,ink,5)
+      line(103,-11,103,11,ink,4)
       if(preview){
         oval(0,-forkDepth,98,38,null,ink,19)
         oval(0,-forkDepth,98,38,null,paper,11)
@@ -556,13 +568,13 @@ function tonearm(g,b,opened,preview){
     line(-9,10,9,-10,ink,6)
   })
   if(g.fork){
-    const k=1+rise*.17
-    pie(x,y-forkDepth,k,-.14*Math.sin(rise*Math.PI),b*2)
-    steam(x,y-forkDepth,b,k*.94)
+    const k=mix(1,parkedSize,rise)
+    pie(x,y-forkDepth,k,-.14*Math.sin(rise*Math.PI),b*2,true,1,true)
+    steam(x,y-forkDepth,b,1)
   }
 }
 function pairBadges(filled,k){
-  group(1094,258,-.06,k,k,()=>{
+  group(1094,247,-.06,k*.85,k*.85,()=>{
     for(let i=0;i<2;i++){
       const x=i?47:-47
       oval(x,5,44,44,ink)
@@ -575,6 +587,10 @@ function pairBadges(filled,k){
 
 // A decision always has its own physical tray. Both star cuts are already
 // visible at the first toss, even on Overclock and across an olive rest.
+function crackedApproach(g,b){
+  const o=g.order
+  return o?.cracked && g.due<=o.start+2 && b>=o.start-.55
+}
 function route(g,b,hot){
   const o=g.order
   if(!o || b<o.start-.55)return
@@ -584,14 +600,14 @@ function route(g,b,hot){
   // With back-to-back orders, clear the output side before feeding the next tray.
   const latest=events.findLast(e=>e.type==='serve')
   const occupied=latest && !latest.fork && b-latest.b<(latest.pair?1.88:1.32)
-  if(occupied && b<o.start)return
+  if(occupied && b<o.start && !o.cracked)return
   if(!stars && occupied && b<o.end-2)return
   const shift=16*(1-arrive)
   const ramp=clamp((stars?d:o.end-b)/2)**g.scale.speedMult
   for(const y of rows(hot)){
-    if(choice || !stars){
-      const x=choice?897+18*ramp:940+268*ramp
-      tray(x+shift,y,.79,choice && o.cracked)
+    if((choice && !o.cracked) || !stars){
+      const x=choice?909+10*ramp:940+268*ramp
+      tray(x+shift,y,.79)
     }
     if(stars){
       const move=g.parked?smooth((b-contactBeat(g.pie.toss))*1.35):0
@@ -630,8 +646,8 @@ function deliveries(b){
       const py=mix(fromY,y-44,carry?u:u*u)-Math.sin(Math.PI*u)*(carry?0:54)
       tray(target+offset,y+stamp*5,.79,false,paired)
       if(!carry || !j || u>0){
-        pie(x,py,mix(carry?1.17:.95,.79,u),carry?0:(1-u)*-.15,b*(carry?2:3),true,1+.16*stamp)
-        if(carry && !j && age<.74)steam(x,py,b,1.1*(1-smooth((age-.55)/.19)))
+        pie(x,py,mix(carry?parkedSize:.95,.79,u),carry?0:(1-u)*-.15,b*(carry?2:3),true,1+.16*stamp,!!carry && u<.8)
+        if(carry && !j && age<1.18)steam(x,py,b,1-smooth((age-.94)/.24))
       }
       if(paired && u>.76)burst(target+offset,y+11,21,5,gold,ink,3,.52,-Math.PI/2)
       if(stamp>0)for(const side of [-1,1])line(x+side*91,py,x+side*(91+26*stamp),py-stamp*16,ink,5)
@@ -639,7 +655,51 @@ function deliveries(b){
   }
 }
 
-function stage(g,b,tier,pulse){
+function doughBall(x,y,pulse,b,forced){
+  group(x,y,0,1+pulse*.15,1-pulse*.15,()=>{
+    path('M-46 11C-61 -13 -31 -39 -7 -35C19 -42 53 -14 47 7C42 32 -37 32 -46 11Z',paper,ink,5)
+    path('M-44 9Q-10 26 46 3Q32 39 -37 19Z',dots(ink,5,1.1),null)
+    path('M-27 -12Q-20 -22 -8 -20',null,gold,5)
+  })
+  for(let i=0;i<7;i++)oval(x+(i%2?-1:1)*(51+i*5),y+14-Math.sin(i+b*5)*9,3+i*.5,4,paper,ink,1.8)
+  if(forced){
+    group(x,y-47-7*pulse,0,1,1,()=>{
+      const arrow='M-13 42V-2H-39L0 -44L39 -2H13V42Z'
+      path(arrow,null,ink,14)
+      path(arrow,blue,paper,7)
+      line(-5,-13,0,-19,paper,4)
+    })
+  }else{
+    group(x,y-73-10*pulse,0,1,1,()=>{
+      path('M-19 0L0 -19L19 0',null,paper,15)
+      path('M-19 0L0 -19L19 0',null,blue,8)
+    })
+  }
+}
+
+// A full-width, die-cut spread leaves the order strip and pads on paper.
+function dropSpread(pulse){
+  const half=portrait?710:Math.max(710,innerWidth/(2*scale))
+  group(700,432,0,half/700,1,()=>{
+    const panel='M-710 -211L-242 -190L-187 -212L224 -192L710 -225V225L218 206L136 228L-310 207L-710 232Z'
+    group(0,12,0,1,1,()=>path(panel,ink,null))
+    path(panel,blue,ink,7)
+    path('M-710 -201L-250 -181L-710 -83Z M710 -215L240 -185L710 -143Z M-710 222L-242 197L-710 125Z M710 215L293 199L710 14Z',dots(ink,6,1.6),null)
+    for(const side of [-1,1])group(0,0,0,side,1,()=>{
+      path('M710 -165L305 -76L710 -114Z M710 123L367 66L710 171Z',red,ink,5)
+      path('M710 -81L430 -55L710 -62Z M710 80L476 44L710 59Z',gold,null)
+    })
+  })
+  group(701,412,-.065,1.94,.93,()=>{
+    burst(0,0,230+5*pulse,16,red,ink,4,.7,.08)
+    burst(0,0,209+4*pulse,16,gold,ink,3,.7,.08)
+    burst(0,0,179+3*pulse,16,ink,null,0,.7,.08)
+    burst(0,0,165,16,dots(blue,5,1.55),null,0,.7,.08)
+  })
+  glint(347,287,25,paper,.12)
+  glint(970,234,18,gold)
+}
+function stage(g,b,tier,pulse,drop){
   const hot=!!g.feverEnd, speed=g.scale.speedMult
   const o=g.order, dist=g.due-b
   const miss=events.findLast(e=>e.type==='miss')
@@ -653,7 +713,9 @@ function stage(g,b,tier,pulse){
   const payoff=lastPair?1-smooth((b-lastPair.b-(lastPair.fast?.54:1.15))/.64):0
   const glow=pair?Math.max(payoff,smooth((b-o.start+.55)/.55)):payoff
   const preview=pair && !g.parked && b>=o.start-.55
-  if(opened){
+  if(drop){
+    dropSpread(pulse)
+  }else if(opened){
     group(1147,357,-.12,opened,opened,()=>{
       path('M-264 59L-196 14L-276 -19L-181 -28L-218 -105L-124 -75L-98 -153L-35 -93L22 -146L39 -87L142 -120L115 -67L249 -72L174 -19L248 3L178 23L241 101L61 55L38 85Z',dots(blue,5,1.55),null)
     })
@@ -672,7 +734,7 @@ function stage(g,b,tier,pulse){
     music(1123,339,.2+.1*pulse,1.45,blue);glint(1018,283,36,red,.19)
     glint(1223,417,27,ink)
   }
-  if((hot || time>=rush.t) && !glow){
+  if(!drop && (hot || time>=rush.t) && !glow){
     group(606,448,-.1,1.34,.86,()=>{
       burst(0,0,262+7*pulse,18,hot?gold:dots(red,5,1.45),null,0,.69)
     })
@@ -680,13 +742,14 @@ function stage(g,b,tier,pulse){
   oval(683,650,528,38,dots(ink,5,1.15))
   // The DJ keeps the quarter-note pulse throughout the shift.
   group(158,457,0,.49,.49,()=>{
+    if(drop)oval(-4,-18,276,276,paper,ink,9)
     oval(-4,-18,276,276,dots(blue,6,1.7))
     vinyl(0,228,290,89,b*tau/4)
     dancer(-5,-12,1,b*tau-Math.PI/2,hurt)
     music(-158,-302,.16+.14*pulse,1.4,red)
-    glint(94,-280,38,ink)
+    glint(94,-280,38,drop?paper:ink)
   })
-  if(hot || tier>=3){
+  if((hot || tier>=3) && !glow){
     for(let i=0;i<7;i++){
       const k=.9+.25*Math.sin(tau*b+i*2)+pulse*.14
       flame(381+i*73,hot?345:433,k*(hot?2.28:1.45))
@@ -715,26 +778,18 @@ function stage(g,b,tier,pulse){
   }
   if(opened)tonearm(g,b,opened,preview)
   route(g,b,hot)
-  if(o && g.move==='T' && dist<1.6){
-    const x=g.pie?449:X, y=460-34*Math.abs(Math.sin(dist*Math.PI))
-    group(x,y,0,1+pulse*.2,1-pulse*.2,()=>{
-      path('M-46 11C-61 -13 -31 -39 -7 -35C19 -42 53 -14 47 7C42 32 -37 32 -46 11Z',paper,ink,5)
-      path('M-44 9Q-10 26 46 3Q32 39 -37 19Z',dots(ink,5,1.1),null)
-      path('M-27 -12Q-20 -22 -8 -20',null,gold,5)
-    })
-    for(let i=0;i<7;i++)oval(x+(i%2?-1:1)*(51+i*5),y+14-Math.sin(i+b*5)*9,3+i*.5,4,paper,ink,1.8)
-    group(x,y-73-10*pulse,0,1,1,()=>{
-      path('M-19 0L0 -19L19 0',null,paper,15)
-      path('M-19 0L0 -19L19 0',null,blue,8)
-    })
+  const cracked=crackedApproach(g,b)
+  if(o && g.move==='T' && dist<1.6 && !(cracked && g.pie)){
+    doughBall(g.pie?handleX:X,460-34*Math.abs(Math.sin(dist*Math.PI)),pulse,b,false)
   }
+  if(cracked)doughBall(handleX,460-24*Math.abs(Math.sin(b*Math.PI)),pulse,b,true)
   if(g.pie){
     const p=g.pie, air=p.top===null
     const rise=clamp((b-contactBeat(p.toss))*speed)
     const fall=air?0:clamp((b-contactBeat(p.top))*speed)
     const height=air?1-(1-rise)**2:1-Math.sin(fall*Math.PI/2)
     const y=464-191*height
-    const doughX=g.parked?(air?mix(449,552,smooth(rise*1.65)):mix(X,552,height)):X
+    const doughX=g.parked?(air?mix(handleX,552,smooth(rise*1.65)):mix(X,552,height)):X
     if(o.olive && b<o.start+o.rest+.7 && b>=o.start+o.rest-1.3){
       for(let i=0;i<5;i++)box(doughX-76+i*11,396-i*17,152-i*22,16,4,i%2?paper:red,ink,3)
     }
@@ -743,7 +798,8 @@ function stage(g,b,tier,pulse){
       const split=smooth(fall*1.8)*deckLift(b)
       pie(doughX,y-116*split,.93,0,b*4,true,squash)
     }
-    pie(doughX,y,.97+.09*height,.09*Math.sin(b*4)*height,b*4,!air,squash)
+    const size=g.parked?1.09:.97
+    pie(doughX,y,size+.09*height,.09*Math.sin(b*4)*height,b*4,!air,squash,drop && g.parked)
     if(o.olive && air){
       const until=o.start+o.rest-b
       if(until<=1 && until>-.7)olive(doughX-until*295*speed,249,1,b*3)
@@ -768,8 +824,14 @@ function stage(g,b,tier,pulse){
     const t=clamp((b-delivered.b)/.72)
     group(758+128*t,465-135*Math.sin(Math.PI*t)+128*t*t,t*4,1-t,1-t,()=>cinder(0,0,1))
   }
-  deliveries(b)
   if(glow>0)pairBadges(pair && b>=o.start-.55?g.delivered:2,glow)
+  deliveries(b)
+  // In a run of consecutive doubles, the outgoing tray passes behind
+  // this one. The crack and lift stay readable for the entire two beats.
+  if(cracked){
+    const x=906+20*clamp((o.start+2-b)/2)**speed
+    for(const y of rows(hot))crackedTray(x,y,.78)
+  }
   if(hurt){
     const age=b-miss.b
     const scorch=miss.reason==='late'&&miss.order.fuse&&miss.beat===miss.order.end
@@ -792,7 +854,7 @@ function stage(g,b,tier,pulse){
     const y=e.type==='S'?274:457
     for(let i=0;i<9;i++){
       const a=i*2.4, r=(39+u*119)*(i%3===0?1.2:.76)
-      const x=(e.park?449:X)+Math.cos(a)*r, yy=y+Math.sin(a)*r*.74+u*u*55
+      const x=(e.park?handleX:X)+Math.cos(a)*r, yy=y+Math.sin(a)*r*.74+u*u*55
       if(i%4===0)glint(x,yy,17*(1-u),ink,u)
       else oval(x,yy,7*(1-u),5*(1-u),[red,gold,blue][i%3],ink,2,a)
     }
@@ -817,9 +879,10 @@ function drawKitchen(g,b,portrait,events){
   const phase=g.sdk.getIntensityPhase()
   const pulse=(1-clamp((b-Math.floor(b))*1.65))**2
   // Print heat tabs at the viewport edges, independent of stage letterboxing.
-  const heat=dropBeats.some(start=>b>=start && b<start+8) || !!g.feverEnd
+  const drop=dropBeats.some(start=>b>=start && b<start+8)
+  const heat=drop || !!g.feverEnd
   document.body.classList.toggle('chili-heat',heat)
-  if(heat){
+  if(heat && !drop && !g.parked && !crackedApproach(g,b)){
     const edge=innerWidth/(2*scale)
     for(const side of [-1,1])group(width/2+side*edge,height/2,0,-side,1,()=>{
       const inset=portrait?16:Math.min(30,19+(edge-700)*.25)
@@ -836,7 +899,7 @@ function drawKitchen(g,b,portrait,events){
   const shake=hit?.type==='miss'?Math.sin(age*27)*recoil*7:0
   const kick=hit?.type==='S'?4*recoil:hit?.type==='T'?-3*recoil:0
   group(portrait?-1:0,portrait?416:0,0,portrait?.53:1,portrait?.63:1,()=>{
-    group(shake,kick,0,1,1,()=>stage(g,b,phase.tier,pulse))
+    group(shake,kick,0,1,1,()=>stage(g,b,phase.tier,pulse,drop))
   })
   tickets(g,b,portrait)
   meters(g,b,portrait,phase)

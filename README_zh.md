@@ -12,12 +12,13 @@
 
 <p><sub>一曲一世界，闻声即成游</sub></p>
 
+[![在线试玩](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E8%AF%95%E7%8E%A9-GitHub%20Pages-e85d3f?style=flat)](https://llj110.github.io/beat-anything/)
 [![Node.js 18+](https://img.shields.io/badge/Node.js-18%2B-339933?style=flat&logo=nodedotjs&logoColor=white)](package.json)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-3776AB?style=flat&logo=python&logoColor=white)](requirements.txt)
 [![CI](https://img.shields.io/github/actions/workflow/status/llj110/beat-anything/ci.yml?style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/llj110/beat-anything/actions/workflows/ci.yml)
 [![MIT License](https://img.shields.io/badge/License-MIT-yellow?style=flat)](LICENSE)
 
-[试玩亮点](#听见律动玩进世界) · [BeatHub](#beathub) · [工作原理](#工作原理) · [快速开始](#快速开始) · [RL 竞技场](#rl-竞技场)
+[**▶ 在线试玩**](https://llj110.github.io/beat-anything/) · [试玩亮点](#听见律动玩进世界) · [BeatHub](#beathub) · [工作原理](#工作原理) · [快速开始](#快速开始) · [RL 竞技场](#rl-竞技场)
 
 </div>
 
@@ -79,7 +80,7 @@
 <img src="assets/readme/cover-wall.webp" width="100%" alt="Beat-Anything 独立单品合集">
 
 <details>
-<summary>展开查看全部 23 款独立单品（22/23 通过 8/8 门禁）</summary>
+<summary>展开查看全部 23 款独立单品（23/23 全部通过 8/8 门禁）</summary>
 
 | # | 作品 | 风格包 | 核心玩法 | 门禁 |
 | ---: | --- | --- | --- | :---: |
@@ -105,7 +106,7 @@
 | 20 | **放克急件**（Funk Dispatch） | `risograph-pop` | 黑胶搓碟、重拍压印与号角三工位 | 8/8 |
 | 21 | **棱镜连撞**（Prism Carom） | `bauhaus-kinetic` | 环轨激光台球与角袋光路倒放 | 8/8 |
 | 22 | **铜勺炼金铺**（Bit Quest） | `amber-noir-pixel` | 逐拍像素炼金与药瓶斜抛入锅 | 8/8 |
-| 23 | **迪斯科披萨屋**（Disco Pizzeria） | `risograph-pop` | 黑胶烤炉抛饼与唱臂叉双饼连出 | 7/8 |
+| 23 | **迪斯科披萨屋**（Disco Pizzeria） | `risograph-pop` | 黑胶烤炉抛饼与唱臂叉双饼连出 | 8/8 |
 
 </details>
 

@@ -1,10 +1,10 @@
 {
   "trackId": "warp-corridor",
-  "buildId": "d1f53a102f",
+  "buildId": "053636544a",
   "version": "2.0.0",
   "stylePack": "neon-spatial-3d",
   "title": "Warp Corridor",
-  "verifiedAt": "2026-12-21T18:44:40.164Z",
+  "verifiedAt": "2026-12-21T19:18:12.465Z",
   "allPassed": true,
   "gates": {
     "blueprint": {
@@ -32,8 +32,8 @@
       "startedState": "playing",
       "pausedState": "paused",
       "resumedState": "playing",
-      "restartedTime": 0.176,
-      "autoPlayHits": 11
+      "restartedTime": 0.1653,
+      "autoPlayHits": 12
     },
     "antiDominance": {
       "pass": true,
@@ -41,15 +41,15 @@
       "idleMisses": 6,
       "idleHits": 2,
       "idleHealth": 48.5,
-      "autoPlayHits": 11,
+      "autoPlayHits": 12,
       "verdict": "non-degenerate"
     },
     "visuals": {
       "pass": true,
-      "frameCount": 180,
-      "animationByteDiffRatio": 0.9938,
-      "verseToDropDiffRatio": 0.9937,
-      "noTextBytes": 139068,
+      "frameCount": 183,
+      "animationByteDiffRatio": 0.9937,
+      "verseToDropDiffRatio": 0.9938,
+      "noTextBytes": 129570,
       "previewGif": "qa/preview.gif",
       "screenshots": [
         "qa/shot-title.png",
@@ -62,12 +62,12 @@
       "pass": true,
       "verdict": "approve",
       "canvasMetrics": {
-        "meanLum": 0.157,
-        "contrastStd": 0.117,
-        "colorfulness": 0.741,
+        "meanLum": 0.149,
+        "contrastStd": 0.099,
+        "colorfulness": 0.746,
         "litCoverage": 1
       },
-      "verseToDropShift": 0.9937,
+      "verseToDropShift": 0.9938,
       "vlmCritic": null
     },
     "mastery": {
